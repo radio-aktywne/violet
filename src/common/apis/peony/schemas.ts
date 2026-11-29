@@ -8,6 +8,10 @@ import * as z from "zod";
 export const ArticleSchema = z.object({
   id: z.number(),
   title: z.string(),
+  slug: z.string().register(z.globalRegistry, {
+    description: "Created automatically, but can be changed",
+  }),
+  previousSlugs: z.array(z.string()).nullish(),
   content: z.string(),
   updatedAt: z.string(),
   createdAt: z.string(),
@@ -18,6 +22,26 @@ export const ArticleSchema = z.object({
  */
 export const ArticleQueryOperationsSchema = z.object({
   title: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  slug: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  previousSlugs: z
     .object({
       equals: z.string().optional(),
       not_equals: z.string().optional(),
@@ -91,6 +115,10 @@ export const ArticleQueryOperationsOrSchema = z.object({
 export const ArticleRequestBodySchema = z
   .object({
     title: z.string(),
+    slug: z.string().register(z.globalRegistry, {
+      description: "Created automatically, but can be changed",
+    }),
+    previousSlugs: z.array(z.string()).nullish(),
     content: z.string(),
   })
   .register(z.globalRegistry, {
@@ -105,6 +133,13 @@ export const ArticleRequestBodySchema = z
 export const ArticlePatchRequestBodySchema = z
   .object({
     title: z.string().optional(),
+    slug: z
+      .string()
+      .register(z.globalRegistry, {
+        description: "Created automatically, but can be changed",
+      })
+      .optional(),
+    previousSlugs: z.array(z.string()).nullish(),
     content: z.string().optional(),
   })
   .register(z.globalRegistry, {
@@ -218,6 +253,10 @@ export const ZListArticlesQuery = z.object({
     .enum([
       "title",
       "-title",
+      "slug",
+      "-slug",
+      "previousSlugs",
+      "-previousSlugs",
       "updatedAt",
       "-updatedAt",
       "createdAt",

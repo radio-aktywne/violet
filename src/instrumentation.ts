@@ -1,3 +1,5 @@
+import { stringify } from "qs-esm";
+
 import { createClient as createICanHazDadJokeClient } from "./common/apis/icanhazdadjoke/client";
 import { Sdk as ICanHazDadJokeSDK } from "./common/apis/icanhazdadjoke/sdk";
 import { createClient as createPeonyClient } from "./common/apis/peony/client";
@@ -29,6 +31,7 @@ export async function register() {
           port: config.apis.peony.port,
           scheme: config.apis.peony.scheme,
         }).url,
+        querySerializer: (query) => stringify(query),
       }),
     }),
   };

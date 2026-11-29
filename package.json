@@ -32,6 +32,7 @@
     "es-toolkit": "~1.52",
     "flat": "~6.0",
     "next": "16.3.8",
+    "qs-esm": "~8.0",
     "react": "~19.3",
     "react-dom": "~19.3",
     "react-icons": "~5.7",
