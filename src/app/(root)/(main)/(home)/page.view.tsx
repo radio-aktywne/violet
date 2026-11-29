@@ -7,10 +7,9 @@ import { ListArticlesWidget } from "../../../../client/core/components/list-arti
 import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../server/query/lib/get-query-client";
 
-export async function HomePageView({}: PageViewInput<
-  typeof Schemas.Path,
-  typeof Schemas.Query
->) {
+export async function HomePageView({
+  queryParameters,
+}: PageViewInput<typeof Schemas.Path, typeof Schemas.Query>) {
   const { queryClient } = getQueryClient();
 
   const limit = 10 as const;
@@ -18,13 +17,17 @@ export async function HomePageView({}: PageViewInput<
 
   void queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.articles.list.queryOptions({
-      input: { limit: limit, sort: sort },
+      input: { limit: limit, page: queryParameters.page, sort: sort },
     }),
   );
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ListArticlesWidget limit={limit} sort={sort} />
+      <ListArticlesWidget
+        limit={limit}
+        page={queryParameters.page}
+        sort={sort}
+      />
     </HydrationBoundary>
   );
 }

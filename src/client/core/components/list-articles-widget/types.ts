@@ -4,5 +4,6 @@ type ListArticlesQuery = NonNullable<ListArticlesRequest["query"]>;
 
 export type ListArticlesWidgetInput = {
   limit: number;
+  page: number;
   sort: ListArticlesQuery["sort"];
 };
