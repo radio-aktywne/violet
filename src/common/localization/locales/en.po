@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: violet\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"MIME-Version: 1.0\n"
+"X-Generator: @lingui/cli\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/client/core/components/list-articles-widget/main.tsx:45
+msgid "{remaining, plural, other {...and # more.}}"
+msgstr "{remaining, plural, other {...and # more.}}"
+
+#: src/common/routing/constants.ts:5
+msgid "/"
+msgstr "/"
+
+#: src/client/example/components/example-widget/main.tsx:50
+msgid "An unexpected error occurred"
+msgstr "An unexpected error occurred"
+
+#: src/client/core/components/list-articles-widget/main.tsx:29
+msgid "Articles"
+msgstr "Articles"
+
+#: src/client/example/components/example-widget/components/example-form/main.tsx:34
+msgid "Enter some value"
+msgstr "Enter some value"
+
+#: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
+msgid "Error"
+msgstr "Error"
+
+#: src/app/(root)/error.tsx:11
+msgid "Error • violet"
+msgstr "Error • violet"
+
+#: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
+msgid "Info"
+msgstr "Info"
+
+#: src/client/example/components/example-widget/main.tsx:39
+#: src/client/example/components/example-widget/main.tsx:60
+msgid "Invalid input"
+msgstr "Invalid input"
+
+#: src/client/core/components/list-articles-widget/main.tsx:33
+msgid "No articles"
+msgstr "No articles"
+
+#: src/app/(root)/not-found.tsx:15
+msgid "Not Found • violet"
+msgstr "Not Found • violet"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+msgid "Page not found"
+msgstr "Page not found"
+
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+msgid "Retry"
+msgstr "Retry"
+
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#: src/client/example/components/example-widget/components/example-form/main.tsx:40
+msgid "Submit"
+msgstr "Submit"
+
+#: src/isomorphic/notifications/hooks/use-notifications/main.ts:62
+msgid "Success"
+msgstr "Success"
+
+#: src/app/(root)/(main)/(home)/page.tsx:20
+#: src/app/(root)/layout.tsx:43
+msgid "violet"
+msgstr "violet"
+
+#: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
+msgid "Warning"
+msgstr "Warning"
+
+#: src/app/(root)/layout.tsx:37
+msgid "Website public app 🌐"
+msgstr "Website public app 🌐"
+
+#: src/server/orpc/vars/procedures/vars/example/vars/validate/main.ts:27
+msgid "Why did the chicken cross the road? To get to the other side."
+msgstr "Why did the chicken cross the road? To get to the other side."

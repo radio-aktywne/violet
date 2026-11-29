@@ -1,0 +1,376 @@
+openapi: "3.1.0"
+info:
+  title: peony
+  version: "0.1.0"
+paths:
+  /api/articles:
+    get:
+      operationId: listArticles
+      summary: Retrieve a list of Articles
+      tags:
+        - Articles
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - title
+              - -title
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/ArticleQueryOperations"
+                  - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
+                  - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/ArticleListResponse"
+      security:
+        - ApiKey: []
+    post:
+      operationId: createArticle
+      summary: Create a new Article
+      tags:
+        - Articles
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/ArticleRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateArticleResponse"
+      security:
+        - ApiKey: []
+  /api/articles/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Article
+        required: true
+        schema:
+          type: number
+    get:
+      operationId: findArticleById
+      summary: Find a Article by ID
+      tags:
+        - Articles
+      responses:
+        "200":
+          $ref: "#/components/responses/MutateArticleResponse"
+      security:
+        - ApiKey: []
+    patch:
+      operationId: updateArticle
+      summary: Update a Article
+      tags:
+        - Articles
+      requestBody:
+        $ref: "#/components/requestBodies/ArticlePatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/ArticleResponse"
+        "404":
+          $ref: "#/components/responses/ArticleNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteArticle
+      summary: Delete a Article
+      tags:
+        - Articles
+      responses:
+        "200":
+          $ref: "#/components/responses/ArticleResponse"
+        "404":
+          $ref: "#/components/responses/ArticleNotFoundResponse"
+      security:
+        - ApiKey: []
+components:
+  securitySchemes:
+    ApiKey:
+      type: oauth2
+      flows:
+        password:
+          tokenUrl: /api/openapi-auth
+          scopes: {}
+  schemas:
+    supportedTimezones:
+      type: string
+      example: Europe/Prague
+    Article:
+      type: object
+      additionalProperties: false
+      title: Article
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        content:
+          type: string
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - content
+        - updatedAt
+        - createdAt
+    ArticleQueryOperations:
+      title: Article query operations
+      type: object
+      properties:
+        title:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+    ArticleQueryOperationsAnd:
+      title: Article query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ArticleQueryOperations"
+              - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
+              - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+      required:
+        - and
+    ArticleQueryOperationsOr:
+      title: Article query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ArticleQueryOperations"
+              - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
+              - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+      required:
+        - or
+  requestBodies:
+    ArticleRequestBody:
+      description: Article
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Article
+            properties:
+              title:
+                type: string
+              content:
+                type: string
+            required:
+              - title
+              - content
+    ArticlePatchRequestBody:
+      description: Article
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Article
+            properties:
+              title:
+                type: string
+              content:
+                type: string
+            required: []
+  responses:
+    ArticleResponse:
+      description: Article object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Article"
+    MutateArticleResponse:
+      description: Article object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Article"
+                  - type: object
+                    properties:
+                      id:
+                        type: number
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    ArticleNotFoundResponse:
+      description: Article not found
+    ArticleListResponse:
+      description: List of Articles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
