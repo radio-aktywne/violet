@@ -13,10 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/client/core/components/list-articles-widget/main.tsx:45
-msgid "{remaining, plural, other {...and # more.}}"
-msgstr "{remaining, plural, other {...and # more.}}"
-
 #: src/common/routing/constants.ts:5
 msgid "/"
 msgstr "/"
@@ -25,7 +21,7 @@ msgstr "/"
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
-#: src/client/core/components/list-articles-widget/main.tsx:29
+#: src/client/core/components/list-articles-widget/main.tsx:63
 msgid "Articles"
 msgstr "Articles"
 
@@ -50,7 +46,7 @@ msgstr "Info"
 msgid "Invalid input"
 msgstr "Invalid input"
 
-#: src/client/core/components/list-articles-widget/main.tsx:33
+#: src/client/core/components/list-articles-widget/main.tsx:67
 msgid "No articles"
 msgstr "No articles"
 
