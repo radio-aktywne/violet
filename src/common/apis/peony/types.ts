@@ -10,6 +10,11 @@ export type ClientOptions = {
 export type Article = {
   id: number;
   title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
   content: string;
   updatedAt: string;
   createdAt: string;
@@ -20,6 +25,22 @@ export type Article = {
  */
 export type ArticleQueryOperations = {
   title?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  slug?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  previousSlugs?: {
     equals?: string;
     not_equals?: string;
     in?: string;
@@ -78,6 +99,11 @@ export type ArticleQueryOperationsOr = {
  */
 export type ArticleRequestBody = {
   title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
   content: string;
 };
 
@@ -88,6 +114,11 @@ export type ArticleRequestBody = {
  */
 export type ArticlePatchRequestBody = {
   title?: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug?: string;
+  previousSlugs?: Array<string> | null;
   content?: string;
 };
 
@@ -103,6 +134,10 @@ export type ListArticlesRequest = {
     sort?:
       | "title"
       | "-title"
+      | "slug"
+      | "-slug"
+      | "previousSlugs"
+      | "-previousSlugs"
       | "updatedAt"
       | "-updatedAt"
       | "createdAt"

@@ -13,9 +13,21 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/(root)/(main)/articles/[slug]/page.tsx:46
+msgid "{title} • violet"
+msgstr "{title} • violet"
+
 #: src/common/routing/constants.ts:5
 msgid "/"
 msgstr "/"
+
+#: src/common/routing/constants.ts:6
+msgid "/articles"
+msgstr "/artykuly"
+
+#: src/common/routing/constants.ts:7
+msgid "/articles/[slug]"
+msgstr "/artykuly/[slug]"
 
 #: src/client/example/components/example-widget/main.tsx:50
 msgid "An unexpected error occurred"
@@ -24,6 +36,10 @@ msgstr "Wystąpił nieoczekiwany błąd"
 #: src/client/core/components/list-articles-widget/main.tsx:63
 msgid "Articles"
 msgstr "Artykuły"
+
+#: src/app/(root)/(main)/articles/page.tsx:20
+msgid "Articles • violet"
+msgstr "Artykuły • violet"
 
 #: src/client/example/components/example-widget/components/example-form/main.tsx:34
 msgid "Enter some value"
@@ -74,7 +90,6 @@ msgstr "Wyślij"
 msgid "Success"
 msgstr "Sukces"
 
-#: src/app/(root)/(main)/(home)/page.tsx:20
 #: src/app/(root)/layout.tsx:43
 msgid "violet"
 msgstr "violet"

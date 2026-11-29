@@ -10,14 +10,14 @@ import type { Keys } from "./types";
 
 import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
-import { HomePageView } from "./page.view";
+import { ArticlesPageView } from "./page.view";
 import { Schemas } from "./schemas";
 
 async function getTitle({}: PageMetadataUtilityInput<
   typeof Schemas.Path,
   typeof Schemas.Query
 >) {
-  return msg({ message: "violet" });
+  return msg({ message: "Articles • violet" });
 }
 
 export async function generateMetadata({
@@ -30,7 +30,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function HomePage({
+export default async function ArticlesPage({
   searchParams,
 }: PageInput<Keys.Path, Keys.Query>) {
   await connection();
@@ -40,7 +40,7 @@ export default async function HomePage({
   return (
     <>
       <Metadata title={await getTitle({ queryParameters: queryParameters })} />
-      <HomePageView queryParameters={queryParameters} />
+      <ArticlesPageView queryParameters={queryParameters} />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { ListArticlesWidget } from "../../../../client/core/components/list-arti
 import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../server/query/lib/get-query-client";
 
-export async function HomePageView({
+export async function ArticlesPageView({
   queryParameters,
 }: PageViewInput<typeof Schemas.Path, typeof Schemas.Query>) {
   const { queryClient } = getQueryClient();
