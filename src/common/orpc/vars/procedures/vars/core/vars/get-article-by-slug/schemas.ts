@@ -1,6 +1,6 @@
 import * as z from "zod";
 
-import { ArticleSchema } from "../../../../../../../../../apis/peony/schemas";
+import { ArticleSchema } from "../../../../../../../apis/peony/schemas";
 
 export const Schemas = {
   Input: z.object({

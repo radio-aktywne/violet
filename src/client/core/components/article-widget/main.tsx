@@ -5,11 +5,18 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import type { ArticleWidgetInput } from "./types";
 
+import { dayjs } from "../../../../common/dates/vars/dayjs";
+import { Hydrated } from "../../../../isomorphic/generic/components/hydrated";
+import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
+import { ArticleContent } from "./components/article-content";
+import { ArticleImage } from "./components/article-image";
 
 export function ArticleWidget({ slug }: ArticleWidgetInput) {
+  const { localization } = useLocalization();
+
   const articleQuery = useSuspenseQuery(
-    orpcClientSideQueryClient.core.composites.getArticleBySlug.queryOptions({
+    orpcClientSideQueryClient.core.getArticleBySlug.queryOptions({
       input: { slug: slug },
     }),
   );
@@ -19,7 +26,28 @@ export function ArticleWidget({ slug }: ArticleWidgetInput) {
   return (
     <Stack h="100%" w="100%">
       <Title ta="center">{article.title}</Title>
-      <Text>{article.content}</Text>
+      {article.publishedAt && (
+        <Hydrated
+          fallback={
+            <Text aria-hidden={true} opacity={0} size="sm" ta="center">
+              {dayjs
+                .utc(article.publishedAt)
+                .locale(localization.locale)
+                .format("LL")}
+            </Text>
+          }
+        >
+          <Text size="sm" ta="center">
+            {dayjs(article.publishedAt)
+              .locale(localization.locale)
+              .format("LL")}
+          </Text>
+        </Hydrated>
+      )}
+      {typeof article.cover === "object" && article.cover && (
+        <ArticleImage image={article.cover} />
+      )}
+      <ArticleContent nodes={article.content.root.children} />
     </Stack>
   );
 }

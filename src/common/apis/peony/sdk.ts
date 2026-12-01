@@ -10,28 +10,50 @@ import type {
 import {
   CreateArticleRequestSchema,
   CreateArticleResponseSchema,
+  CreateImageRequestSchema,
+  CreateImageResponseSchema,
   DeleteArticleRequestSchema,
   DeleteArticleResponseSchema,
+  DeleteImageRequestSchema,
+  DeleteImageResponseSchema,
   FindArticleByIdRequestSchema,
   FindArticleByIdResponseSchema,
+  FindImageByIdRequestSchema,
+  FindImageByIdResponseSchema,
   ListArticlesRequestSchema,
   ListArticlesResponseSchema,
+  ListImagesRequestSchema,
+  ListImagesResponseSchema,
   UpdateArticleRequestSchema,
   UpdateArticleResponseSchema,
+  UpdateImageRequestSchema,
+  UpdateImageResponseSchema,
 } from "./schemas";
 import type {
   CreateArticleRequest,
   CreateArticleResponses,
+  CreateImageRequest,
+  CreateImageResponses,
   DeleteArticleErrors,
   DeleteArticleRequest,
   DeleteArticleResponses,
+  DeleteImageErrors,
+  DeleteImageRequest,
+  DeleteImageResponses,
   FindArticleByIdRequest,
   FindArticleByIdResponses,
+  FindImageByIdRequest,
+  FindImageByIdResponses,
   ListArticlesRequest,
   ListArticlesResponses,
+  ListImagesRequest,
+  ListImagesResponses,
   UpdateArticleErrors,
   UpdateArticleRequest,
   UpdateArticleResponses,
+  UpdateImageErrors,
+  UpdateImageRequest,
+  UpdateImageResponses,
 } from "./types";
 
 export type Options<
@@ -194,6 +216,117 @@ export class Sdk extends HeyApiClient {
         await UpdateArticleResponseSchema.parseAsync(data),
       security: [{ scheme: "bearer", type: "http" }],
       url: "/api/articles/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
+  }
+
+  /**
+   * Retrieve a list of Images
+   */
+  public listImages<ThrowOnError extends boolean = false>(
+    options?: Options<ListImagesRequest, ThrowOnError>,
+  ): RequestResult<ListImagesResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListImagesResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListImagesRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListImagesResponseSchema.parseAsync(data),
+      url: "/api/images",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Image
+   */
+  public createImage<ThrowOnError extends boolean = false>(
+    options?: Options<CreateImageRequest, ThrowOnError>,
+  ): RequestResult<CreateImageResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateImageResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateImageRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateImageResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/images",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Image
+   */
+  public deleteImage<ThrowOnError extends boolean = false>(
+    options: Options<DeleteImageRequest, ThrowOnError>,
+  ): RequestResult<DeleteImageResponses, DeleteImageErrors, ThrowOnError> {
+    return (options.client ?? this.client).delete<
+      DeleteImageResponses,
+      DeleteImageErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteImageRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteImageResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/images/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Image by ID
+   */
+  public findImageById<ThrowOnError extends boolean = false>(
+    options: Options<FindImageByIdRequest, ThrowOnError>,
+  ): RequestResult<FindImageByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindImageByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindImageByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindImageByIdResponseSchema.parseAsync(data),
+      url: "/api/images/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Image
+   */
+  public updateImage<ThrowOnError extends boolean = false>(
+    options: Options<UpdateImageRequest, ThrowOnError>,
+  ): RequestResult<UpdateImageResponses, UpdateImageErrors, ThrowOnError> {
+    return (options.client ?? this.client).patch<
+      UpdateImageResponses,
+      UpdateImageErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateImageRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateImageResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/images/{id}",
       ...options,
       headers: {
         "Content-Type": "application/json",

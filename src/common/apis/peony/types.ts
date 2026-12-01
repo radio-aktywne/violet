@@ -8,16 +8,66 @@ export type ClientOptions = {
  * Article
  */
 export type Article = {
-  id: number;
+  id: string;
   title: string;
   /**
    * Created automatically, but can be changed
    */
   slug: string;
   previousSlugs?: Array<string> | null;
-  content: string;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  cover?: string | null | Image;
+  content: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  };
   updatedAt: string;
   createdAt: string;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Image
+ */
+export type Image = {
+  id: string;
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 };
 
 /**
@@ -48,6 +98,16 @@ export type ArticleQueryOperations = {
     like?: string;
     contains?: string;
   };
+  publishedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
   updatedAt?: {
     equals?: string;
     not_equals?: string;
@@ -67,6 +127,12 @@ export type ArticleQueryOperations = {
     greater_than_equal?: string;
     less_than?: string;
     less_than_equal?: string;
+  };
+  _status?: {
+    equals?: "draft" | "published";
+    not_equals?: "draft" | "published";
+    in?: string;
+    not_in?: string;
   };
 };
 
@@ -93,6 +159,156 @@ export type ArticleQueryOperationsOr = {
 };
 
 /**
+ * Image query operations
+ */
+export type ImageQueryOperations = {
+  alt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  prefix?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  _objectKey?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  url?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  thumbnailURL?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  filename?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  mimeType?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  filesize?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  width?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  height?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  focalX?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  focalY?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+};
+
+/**
+ * Image query conjunction
+ */
+export type ImageQueryOperationsAnd = {
+  and: Array<
+    ImageQueryOperations | ImageQueryOperationsAnd | ImageQueryOperationsOr
+  >;
+};
+
+/**
+ * Image query disjunction
+ */
+export type ImageQueryOperationsOr = {
+  or: Array<
+    ImageQueryOperations | ImageQueryOperationsAnd | ImageQueryOperationsOr
+  >;
+};
+
+/**
  * Article
  *
  * Article
@@ -104,7 +320,26 @@ export type ArticleRequestBody = {
    */
   slug: string;
   previousSlugs?: Array<string> | null;
-  content: string;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  cover?: string | null | Image;
+  content: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  };
+  _status?: "draft" | "published";
 };
 
 /**
@@ -119,7 +354,86 @@ export type ArticlePatchRequestBody = {
    */
   slug?: string;
   previousSlugs?: Array<string> | null;
-  content?: string;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  cover?: string | null | Image;
+  content?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  };
+  _status?: "draft" | "published";
+};
+
+/**
+ * Image
+ *
+ * Image
+ */
+export type ImageRequestBody = {
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+};
+
+/**
+ * Image
+ *
+ * Image
+ */
+export type ImagePatchRequestBody = {
+  alt?: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 };
 
 export type ListArticlesRequest = {
@@ -138,6 +452,8 @@ export type ListArticlesRequest = {
       | "-slug"
       | "previousSlugs"
       | "-previousSlugs"
+      | "publishedAt"
+      | "-publishedAt"
       | "updatedAt"
       | "-updatedAt"
       | "createdAt"
@@ -194,7 +510,7 @@ export type CreateArticleResponses = {
   201: {
     message: string;
     doc: Article & {
-      id: number;
+      id: string;
       createdAt: string;
       updatedAt: string;
     };
@@ -210,7 +526,7 @@ export type DeleteArticleRequest = {
     /**
      * ID of the Article
      */
-    id: number;
+    id: string;
   };
   query?: {
     depth?: number;
@@ -243,7 +559,7 @@ export type FindArticleByIdRequest = {
     /**
      * ID of the Article
      */
-    id: number;
+    id: string;
   };
   query?: {
     depth?: number;
@@ -260,7 +576,7 @@ export type FindArticleByIdResponses = {
   200: {
     message: string;
     doc: Article & {
-      id: number;
+      id: string;
       createdAt: string;
       updatedAt: string;
     };
@@ -279,7 +595,7 @@ export type UpdateArticleRequest = {
     /**
      * ID of the Article
      */
-    id: number;
+    id: string;
   };
   query?: {
     depth?: number;
@@ -305,3 +621,202 @@ export type UpdateArticleResponses = {
 
 export type UpdateArticleResponse =
   UpdateArticleResponses[keyof UpdateArticleResponses];
+
+export type ListImagesRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "alt"
+      | "-alt"
+      | "prefix"
+      | "-prefix"
+      | "_objectKey"
+      | "-_objectKey"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt"
+      | "url"
+      | "-url"
+      | "thumbnailURL"
+      | "-thumbnailURL"
+      | "filename"
+      | "-filename"
+      | "mimeType"
+      | "-mimeType"
+      | "filesize"
+      | "-filesize"
+      | "width"
+      | "-width"
+      | "height"
+      | "-height"
+      | "focalX"
+      | "-focalX"
+      | "focalY"
+      | "-focalY";
+    where?: {
+      [key: string]: unknown;
+    } & (
+      ImageQueryOperations | ImageQueryOperationsAnd | ImageQueryOperationsOr
+    );
+  };
+  url: "/api/images";
+};
+
+export type ListImagesResponses = {
+  /**
+   * List of Images
+   */
+  200: {
+    docs: Array<Image>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListImagesResponse = ListImagesResponses[keyof ListImagesResponses];
+
+export type CreateImageRequest = {
+  /**
+   * Image
+   */
+  body?: ImageRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/images";
+};
+
+export type CreateImageResponses = {
+  /**
+   * Image object
+   */
+  201: {
+    message: string;
+    doc: Image & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateImageResponse =
+  CreateImageResponses[keyof CreateImageResponses];
+
+export type DeleteImageRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Image
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/images/{id}";
+};
+
+export type DeleteImageErrors = {
+  /**
+   * Image not found
+   */
+  404: unknown;
+};
+
+export type DeleteImageResponses = {
+  /**
+   * Image object
+   */
+  200: Image;
+};
+
+export type DeleteImageResponse =
+  DeleteImageResponses[keyof DeleteImageResponses];
+
+export type FindImageByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Image
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/images/{id}";
+};
+
+export type FindImageByIdResponses = {
+  /**
+   * Image object
+   */
+  200: {
+    message: string;
+    doc: Image & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type FindImageByIdResponse =
+  FindImageByIdResponses[keyof FindImageByIdResponses];
+
+export type UpdateImageRequest = {
+  /**
+   * Image
+   */
+  body?: ImagePatchRequestBody;
+  path: {
+    /**
+     * ID of the Image
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/images/{id}";
+};
+
+export type UpdateImageErrors = {
+  /**
+   * Image not found
+   */
+  404: unknown;
+};
+
+export type UpdateImageResponses = {
+  /**
+   * Image object
+   */
+  200: Image;
+};
+
+export type UpdateImageResponse =
+  UpdateImageResponses[keyof UpdateImageResponses];

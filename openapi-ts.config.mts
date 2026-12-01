@@ -77,6 +77,18 @@ export default defineConfig(
 
           // Generate Zod schemas
           {
+            $resolvers: {
+              // Keep additional properties in objects that allow them
+              object: (ctx) =>
+                ctx.schema.properties &&
+                ctx.schema.additionalProperties?.type === "unknown"
+                  ? ctx
+                      .$(ctx.plugin.imports.z)
+                      .attr("looseObject")
+                      .call(ctx.nodes.shape(ctx))
+                  : undefined,
+            },
+
             // Use PascalCase for schema names
             case: "PascalCase",
 
