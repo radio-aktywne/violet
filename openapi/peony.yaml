@@ -1,7 +1,7 @@
 openapi: "3.1.0"
 info:
   title: peony
-  version: "0.2.0"
+  version: "0.3.0"
 paths:
   /api/articles:
     get:
@@ -41,6 +41,8 @@ paths:
               - -slug
               - previousSlugs
               - -previousSlugs
+              - publishedAt
+              - -publishedAt
               - updatedAt
               - -updatedAt
               - createdAt
@@ -100,7 +102,7 @@ paths:
         description: ID of the Article
         required: true
         schema:
-          type: number
+          type: string
     get:
       operationId: findArticleById
       summary: Find a Article by ID
@@ -137,6 +139,156 @@ paths:
           $ref: "#/components/responses/ArticleNotFoundResponse"
       security:
         - ApiKey: []
+  /api/images:
+    get:
+      operationId: listImages
+      summary: Retrieve a list of Images
+      tags:
+        - Images
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - alt
+              - -alt
+              - prefix
+              - -prefix
+              - _objectKey
+              - -_objectKey
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+              - url
+              - -url
+              - thumbnailURL
+              - -thumbnailURL
+              - filename
+              - -filename
+              - mimeType
+              - -mimeType
+              - filesize
+              - -filesize
+              - width
+              - -width
+              - height
+              - -height
+              - focalX
+              - -focalX
+              - focalY
+              - -focalY
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/ImageQueryOperations"
+                  - $ref: "#/components/schemas/ImageQueryOperationsAnd"
+                  - $ref: "#/components/schemas/ImageQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/ImageListResponse"
+      security: []
+    post:
+      operationId: createImage
+      summary: Create a new Image
+      tags:
+        - Images
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/ImageRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateImageResponse"
+      security:
+        - ApiKey: []
+  /api/images/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Image
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findImageById
+      summary: Find a Image by ID
+      tags:
+        - Images
+      responses:
+        "200":
+          $ref: "#/components/responses/MutateImageResponse"
+      security: []
+    patch:
+      operationId: updateImage
+      summary: Update a Image
+      tags:
+        - Images
+      requestBody:
+        $ref: "#/components/requestBodies/ImagePatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/ImageResponse"
+        "404":
+          $ref: "#/components/responses/ImageNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteImage
+      summary: Delete a Image
+      tags:
+        - Images
+      responses:
+        "200":
+          $ref: "#/components/responses/ImageResponse"
+        "404":
+          $ref: "#/components/responses/ImageNotFoundResponse"
+      security:
+        - ApiKey: []
 components:
   securitySchemes:
     ApiKey:
@@ -155,7 +307,7 @@ components:
       title: Article
       properties:
         id:
-          type: number
+          type: string
         title:
           type: string
         slug:
@@ -167,17 +319,182 @@ components:
             - "null"
           items:
             type: string
+        publishedAt:
+          description: >-
+            Set automatically when first published, but can be changed
+          type:
+            - string
+            - "null"
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
         content:
-          type: string
+          type: object
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
         updatedAt:
           type: string
         createdAt:
           type: string
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
       required:
         - id
         - title
         - slug
         - content
+        - updatedAt
+        - createdAt
+    Image:
+      type: object
+      additionalProperties: false
+      title: Image
+      properties:
+        id:
+          type: string
+        alt:
+          type: string
+        prefix:
+          type:
+            - string
+            - "null"
+        _objectKey:
+          type:
+            - string
+            - "null"
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        url:
+          type:
+            - string
+            - "null"
+        thumbnailURL:
+          type:
+            - string
+            - "null"
+        filename:
+          type:
+            - string
+            - "null"
+        mimeType:
+          type:
+            - string
+            - "null"
+        filesize:
+          type:
+            - number
+            - "null"
+        width:
+          type:
+            - number
+            - "null"
+        height:
+          type:
+            - number
+            - "null"
+        focalX:
+          type:
+            - number
+            - "null"
+        focalY:
+          type:
+            - number
+            - "null"
+        sizes:
+          type: object
+          additionalProperties: false
+          properties:
+            thumbnail:
+              type: object
+              additionalProperties: false
+              properties:
+                url:
+                  type:
+                    - string
+                    - "null"
+                width:
+                  type:
+                    - number
+                    - "null"
+                height:
+                  type:
+                    - number
+                    - "null"
+                mimeType:
+                  type:
+                    - string
+                    - "null"
+                filesize:
+                  type:
+                    - number
+                    - "null"
+                filename:
+                  type:
+                    - string
+                    - "null"
+              required: []
+          required: []
+      required:
+        - id
+        - alt
         - updatedAt
         - createdAt
     ArticleQueryOperations:
@@ -229,6 +546,31 @@ components:
               type: string
             contains:
               type: string
+        publishedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
         updatedAt:
           type: object
           properties:
@@ -279,6 +621,23 @@ components:
             less_than_equal:
               type: string
               format: date-time
+        _status:
+          type: object
+          properties:
+            equals:
+              type: string
+              enum:
+                - draft
+                - published
+            not_equals:
+              type: string
+              enum:
+                - draft
+                - published
+            in:
+              type: string
+            not_in:
+              type: string
     ArticleQueryOperationsAnd:
       title: Article query conjunction
       type: object
@@ -305,6 +664,286 @@ components:
               - $ref: "#/components/schemas/ArticleQueryOperationsOr"
       required:
         - or
+    ImageQueryOperations:
+      title: Image query operations
+      type: object
+      properties:
+        alt:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        prefix:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        _objectKey:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        url:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        thumbnailURL:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        filename:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        mimeType:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        filesize:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        width:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        height:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        focalX:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        focalY:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+    ImageQueryOperationsAnd:
+      title: Image query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ImageQueryOperations"
+              - $ref: "#/components/schemas/ImageQueryOperationsAnd"
+              - $ref: "#/components/schemas/ImageQueryOperationsOr"
+      required:
+        - and
+    ImageQueryOperationsOr:
+      title: Image query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ImageQueryOperations"
+              - $ref: "#/components/schemas/ImageQueryOperationsAnd"
+              - $ref: "#/components/schemas/ImageQueryOperationsOr"
+      required:
+        - or
   requestBodies:
     ArticleRequestBody:
       description: Article
@@ -326,8 +965,77 @@ components:
                   - "null"
                 items:
                   type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
               content:
-                type: string
+                type: object
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
             required:
               - title
               - slug
@@ -352,8 +1060,258 @@ components:
                   - "null"
                 items:
                   type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
               content:
+                type: object
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required: []
+    ImageRequestBody:
+      description: Image
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Image
+            properties:
+              alt:
                 type: string
+              prefix:
+                type:
+                  - string
+                  - "null"
+              _objectKey:
+                type:
+                  - string
+                  - "null"
+              url:
+                type:
+                  - string
+                  - "null"
+              thumbnailURL:
+                type:
+                  - string
+                  - "null"
+              filename:
+                type:
+                  - string
+                  - "null"
+              mimeType:
+                type:
+                  - string
+                  - "null"
+              filesize:
+                type:
+                  - number
+                  - "null"
+              width:
+                type:
+                  - number
+                  - "null"
+              height:
+                type:
+                  - number
+                  - "null"
+              focalX:
+                type:
+                  - number
+                  - "null"
+              focalY:
+                type:
+                  - number
+                  - "null"
+              sizes:
+                type: object
+                additionalProperties: false
+                properties:
+                  thumbnail:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      url:
+                        type:
+                          - string
+                          - "null"
+                      width:
+                        type:
+                          - number
+                          - "null"
+                      height:
+                        type:
+                          - number
+                          - "null"
+                      mimeType:
+                        type:
+                          - string
+                          - "null"
+                      filesize:
+                        type:
+                          - number
+                          - "null"
+                      filename:
+                        type:
+                          - string
+                          - "null"
+                    required: []
+                required: []
+            required:
+              - alt
+    ImagePatchRequestBody:
+      description: Image
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Image
+            properties:
+              alt:
+                type: string
+              prefix:
+                type:
+                  - string
+                  - "null"
+              _objectKey:
+                type:
+                  - string
+                  - "null"
+              url:
+                type:
+                  - string
+                  - "null"
+              thumbnailURL:
+                type:
+                  - string
+                  - "null"
+              filename:
+                type:
+                  - string
+                  - "null"
+              mimeType:
+                type:
+                  - string
+                  - "null"
+              filesize:
+                type:
+                  - number
+                  - "null"
+              width:
+                type:
+                  - number
+                  - "null"
+              height:
+                type:
+                  - number
+                  - "null"
+              focalX:
+                type:
+                  - number
+                  - "null"
+              focalY:
+                type:
+                  - number
+                  - "null"
+              sizes:
+                type: object
+                additionalProperties: false
+                properties:
+                  thumbnail:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      url:
+                        type:
+                          - string
+                          - "null"
+                      width:
+                        type:
+                          - number
+                          - "null"
+                      height:
+                        type:
+                          - number
+                          - "null"
+                      mimeType:
+                        type:
+                          - string
+                          - "null"
+                      filesize:
+                        type:
+                          - number
+                          - "null"
+                      filename:
+                        type:
+                          - string
+                          - "null"
+                    required: []
+                required: []
             required: []
   responses:
     ArticleResponse:
@@ -377,7 +1335,7 @@ components:
                   - type: object
                     properties:
                       id:
-                        type: number
+                        type: string
                       createdAt:
                         type: string
                         format: date-time
@@ -404,6 +1362,87 @@ components:
                 type: array
                 items:
                   $ref: "#/components/schemas/Article"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
+    ImageResponse:
+      description: Image object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Image"
+    MutateImageResponse:
+      description: Image object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Image"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    ImageNotFoundResponse:
+      description: Image not found
+    ImageListResponse:
+      description: List of Images
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Image"
               totalDocs:
                 type: integer
               limit:

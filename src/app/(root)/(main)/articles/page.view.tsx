@@ -12,22 +12,15 @@ export async function ArticlesPageView({
 }: PageViewInput<typeof Schemas.Path, typeof Schemas.Query>) {
   const { queryClient } = getQueryClient();
 
-  const limit = 10 as const;
-  const sort = "-createdAt" as const;
-
   void queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.articles.list.queryOptions({
-      input: { limit: limit, page: queryParameters.page, sort: sort },
+    orpcServerSideQueryClient.core.listArticles.queryOptions({
+      input: { page: queryParameters.page },
     }),
   );
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ListArticlesWidget
-        limit={limit}
-        page={queryParameters.page}
-        sort={sort}
-      />
+      <ListArticlesWidget page={queryParameters.page} />
     </HydrationBoundary>
   );
 }

@@ -1,4 +1,4 @@
-import { orpcContractRootBase } from "../../../../../../../bases/root";
+import { orpcContractRootBase } from "../../../../../bases/root";
 import { Schemas } from "./schemas";
 
 export const getArticleBySlug = orpcContractRootBase

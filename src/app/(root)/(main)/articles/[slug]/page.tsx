@@ -26,11 +26,9 @@ async function getTitle({
   const article = await (async () => {
     try {
       return await queryClient.fetchQuery(
-        orpcServerSideQueryClient.core.composites.getArticleBySlug.queryOptions(
-          {
-            input: { slug: pathParameters.slug },
-          },
-        ),
+        orpcServerSideQueryClient.core.getArticleBySlug.queryOptions({
+          input: { slug: pathParameters.slug },
+        }),
       );
     } catch (error) {
       if (isOrpcDefinedError(error) && error.code === "NOT_FOUND") notFound();

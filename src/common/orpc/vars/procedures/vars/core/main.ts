@@ -1,7 +1,7 @@
-import { articles } from "./vars/articles";
-import { composites } from "./vars/composites";
+import { getArticleBySlug } from "./vars/get-article-by-slug";
+import { listArticles } from "./vars/list-articles";
 
 export const core = {
-  articles: articles,
-  composites: composites,
+  getArticleBySlug: getArticleBySlug,
+  listArticles: listArticles,
 };

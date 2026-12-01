@@ -16,11 +16,7 @@ import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
 import { ArticleItem } from "./components/article-item";
 import { Controls } from "./components/controls";
 
-export function ListArticlesWidget({
-  limit,
-  page,
-  sort,
-}: ListArticlesWidgetInput) {
+export function ListArticlesWidget({ page }: ListArticlesWidgetInput) {
   const { router } = useLocalizedRouter();
   const { pathname: path } = useDelocalizedPathname();
   const queryParameters = useSearchParams();
@@ -28,8 +24,8 @@ export function ListArticlesWidget({
   const { localization } = useLocalization();
 
   const articlesListQuery = useSuspenseQuery(
-    orpcClientSideQueryClient.core.articles.list.queryOptions({
-      input: { limit: limit, page: page, sort: sort },
+    orpcClientSideQueryClient.core.listArticles.queryOptions({
+      input: { page: page },
     }),
   );
 

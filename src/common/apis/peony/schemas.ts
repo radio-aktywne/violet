@@ -3,18 +3,78 @@
 import * as z from "zod";
 
 /**
+ * Image
+ */
+export const ImageSchema = z.object({
+  id: z.string(),
+  alt: z.string(),
+  prefix: z.string().nullish(),
+  _objectKey: z.string().nullish(),
+  updatedAt: z.string(),
+  createdAt: z.string(),
+  url: z.string().nullish(),
+  thumbnailURL: z.string().nullish(),
+  filename: z.string().nullish(),
+  mimeType: z.string().nullish(),
+  filesize: z.number().nullish(),
+  width: z.number().nullish(),
+  height: z.number().nullish(),
+  focalX: z.number().nullish(),
+  focalY: z.number().nullish(),
+  sizes: z
+    .object({
+      thumbnail: z
+        .object({
+          url: z.string().nullish(),
+          width: z.number().nullish(),
+          height: z.number().nullish(),
+          mimeType: z.string().nullish(),
+          filesize: z.number().nullish(),
+          filename: z.string().nullish(),
+        })
+        .optional(),
+    })
+    .optional(),
+});
+
+/**
  * Article
  */
 export const ArticleSchema = z.object({
-  id: z.number(),
+  id: z.string(),
   title: z.string(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
   previousSlugs: z.array(z.string()).nullish(),
-  content: z.string(),
+  publishedAt: z.string().nullish(),
+  cover: z.union([z.string(), ImageSchema]).nullish(),
+  content: z.object({
+    root: z.object({
+      type: z.string(),
+      children: z.array(
+        z.looseObject({
+          type: z.string(),
+          version: z.int(),
+        }),
+      ),
+      direction: z.union([z.literal("ltr"), z.literal("rtl")]).nullable(),
+      format: z.enum([
+        "left",
+        "start",
+        "center",
+        "right",
+        "end",
+        "justify",
+        "",
+      ]),
+      indent: z.int(),
+      version: z.int(),
+    }),
+  }),
   updatedAt: z.string(),
   createdAt: z.string(),
+  _status: z.enum(["draft", "published"]).optional(),
 });
 
 /**
@@ -42,6 +102,92 @@ export const ArticleQueryOperationsSchema = z.object({
     })
     .optional(),
   previousSlugs: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  publishedAt: z
+    .object({
+      equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      not_equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      greater_than_equal: z.iso
+        .datetime({ offset: true, local: true })
+        .optional(),
+      less_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
+    })
+    .optional(),
+  updatedAt: z
+    .object({
+      equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      not_equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      greater_than_equal: z.iso
+        .datetime({ offset: true, local: true })
+        .optional(),
+      less_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
+    })
+    .optional(),
+  createdAt: z
+    .object({
+      equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      not_equals: z.iso.datetime({ offset: true, local: true }).optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      greater_than_equal: z.iso
+        .datetime({ offset: true, local: true })
+        .optional(),
+      less_than: z.iso.datetime({ offset: true, local: true }).optional(),
+      less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
+    })
+    .optional(),
+  _status: z
+    .object({
+      equals: z.enum(["draft", "published"]).optional(),
+      not_equals: z.enum(["draft", "published"]).optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+    })
+    .optional(),
+});
+
+/**
+ * Image query operations
+ */
+export const ImageQueryOperationsSchema = z.object({
+  alt: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  prefix: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  _objectKey: z
     .object({
       equals: z.string().optional(),
       not_equals: z.string().optional(),
@@ -79,6 +225,106 @@ export const ArticleQueryOperationsSchema = z.object({
       less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
     })
     .optional(),
+  url: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  thumbnailURL: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  filename: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  mimeType: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  filesize: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
+  width: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
+  height: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
+  focalX: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
+  focalY: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
 });
 
 /**
@@ -108,6 +354,32 @@ export const ArticleQueryOperationsOrSchema = z.object({
 });
 
 /**
+ * Image query conjunction
+ */
+export const ImageQueryOperationsAndSchema = z.object({
+  and: z.array(
+    z.union([
+      ImageQueryOperationsSchema,
+      z.lazy((): any => ImageQueryOperationsAndSchema),
+      z.lazy((): any => ImageQueryOperationsOrSchema),
+    ]),
+  ),
+});
+
+/**
+ * Image query disjunction
+ */
+export const ImageQueryOperationsOrSchema = z.object({
+  or: z.array(
+    z.union([
+      ImageQueryOperationsSchema,
+      ImageQueryOperationsAndSchema,
+      z.lazy((): any => ImageQueryOperationsOrSchema),
+    ]),
+  ),
+});
+
+/**
  * Article
  *
  * Article
@@ -119,7 +391,32 @@ export const ArticleRequestBodySchema = z
       description: "Created automatically, but can be changed",
     }),
     previousSlugs: z.array(z.string()).nullish(),
-    content: z.string(),
+    publishedAt: z.string().nullish(),
+    cover: z.union([z.string(), ImageSchema]).nullish(),
+    content: z.object({
+      root: z.object({
+        type: z.string(),
+        children: z.array(
+          z.looseObject({
+            type: z.string(),
+            version: z.int(),
+          }),
+        ),
+        direction: z.union([z.literal("ltr"), z.literal("rtl")]).nullable(),
+        format: z.enum([
+          "left",
+          "start",
+          "center",
+          "right",
+          "end",
+          "justify",
+          "",
+        ]),
+        indent: z.int(),
+        version: z.int(),
+      }),
+    }),
+    _status: z.enum(["draft", "published"]).optional(),
   })
   .register(z.globalRegistry, {
     description: "Article",
@@ -140,10 +437,113 @@ export const ArticlePatchRequestBodySchema = z
       })
       .optional(),
     previousSlugs: z.array(z.string()).nullish(),
-    content: z.string().optional(),
+    publishedAt: z.string().nullish(),
+    cover: z.union([z.string(), ImageSchema]).nullish(),
+    content: z
+      .object({
+        root: z.object({
+          type: z.string(),
+          children: z.array(
+            z.looseObject({
+              type: z.string(),
+              version: z.int(),
+            }),
+          ),
+          direction: z.union([z.literal("ltr"), z.literal("rtl")]).nullable(),
+          format: z.enum([
+            "left",
+            "start",
+            "center",
+            "right",
+            "end",
+            "justify",
+            "",
+          ]),
+          indent: z.int(),
+          version: z.int(),
+        }),
+      })
+      .optional(),
+    _status: z.enum(["draft", "published"]).optional(),
   })
   .register(z.globalRegistry, {
     description: "Article",
+  });
+
+/**
+ * Image
+ *
+ * Image
+ */
+export const ImageRequestBodySchema = z
+  .object({
+    alt: z.string(),
+    prefix: z.string().nullish(),
+    _objectKey: z.string().nullish(),
+    url: z.string().nullish(),
+    thumbnailURL: z.string().nullish(),
+    filename: z.string().nullish(),
+    mimeType: z.string().nullish(),
+    filesize: z.number().nullish(),
+    width: z.number().nullish(),
+    height: z.number().nullish(),
+    focalX: z.number().nullish(),
+    focalY: z.number().nullish(),
+    sizes: z
+      .object({
+        thumbnail: z
+          .object({
+            url: z.string().nullish(),
+            width: z.number().nullish(),
+            height: z.number().nullish(),
+            mimeType: z.string().nullish(),
+            filesize: z.number().nullish(),
+            filename: z.string().nullish(),
+          })
+          .optional(),
+      })
+      .optional(),
+  })
+  .register(z.globalRegistry, {
+    description: "Image",
+  });
+
+/**
+ * Image
+ *
+ * Image
+ */
+export const ImagePatchRequestBodySchema = z
+  .object({
+    alt: z.string().optional(),
+    prefix: z.string().nullish(),
+    _objectKey: z.string().nullish(),
+    url: z.string().nullish(),
+    thumbnailURL: z.string().nullish(),
+    filename: z.string().nullish(),
+    mimeType: z.string().nullish(),
+    filesize: z.number().nullish(),
+    width: z.number().nullish(),
+    height: z.number().nullish(),
+    focalX: z.number().nullish(),
+    focalY: z.number().nullish(),
+    sizes: z
+      .object({
+        thumbnail: z
+          .object({
+            url: z.string().nullish(),
+            width: z.number().nullish(),
+            height: z.number().nullish(),
+            mimeType: z.string().nullish(),
+            filesize: z.number().nullish(),
+            filename: z.string().nullish(),
+          })
+          .optional(),
+      })
+      .optional(),
+  })
+  .register(z.globalRegistry, {
+    description: "Image",
   });
 
 /**
@@ -164,7 +564,7 @@ export const CreateArticleResponseSchema = z
     message: z.string(),
     doc: ArticleSchema.and(
       z.object({
-        id: z.number(),
+        id: z.string(),
         createdAt: z.iso.datetime({ offset: true, local: true }),
         updatedAt: z.iso.datetime({ offset: true, local: true }),
       }),
@@ -175,7 +575,7 @@ export const CreateArticleResponseSchema = z
   });
 
 export const ZDeleteArticlePath = z.object({
-  id: z.number().register(z.globalRegistry, {
+  id: z.string().register(z.globalRegistry, {
     description: "ID of the Article",
   }),
 });
@@ -192,7 +592,7 @@ export const ZDeleteArticleQuery = z.object({
 export const DeleteArticleResponseSchema = ArticleSchema;
 
 export const ZFindArticleByIdPath = z.object({
-  id: z.number().register(z.globalRegistry, {
+  id: z.string().register(z.globalRegistry, {
     description: "ID of the Article",
   }),
 });
@@ -211,7 +611,7 @@ export const FindArticleByIdResponseSchema = z
     message: z.string(),
     doc: ArticleSchema.and(
       z.object({
-        id: z.number(),
+        id: z.string(),
         createdAt: z.iso.datetime({ offset: true, local: true }),
         updatedAt: z.iso.datetime({ offset: true, local: true }),
       }),
@@ -227,7 +627,7 @@ export const FindArticleByIdResponseSchema = z
 export const ZUpdateArticleBody = ArticlePatchRequestBodySchema;
 
 export const ZUpdateArticlePath = z.object({
-  id: z.number().register(z.globalRegistry, {
+  id: z.string().register(z.globalRegistry, {
     description: "ID of the Article",
   }),
 });
@@ -243,6 +643,103 @@ export const ZUpdateArticleQuery = z.object({
  */
 export const UpdateArticleResponseSchema = ArticleSchema;
 
+/**
+ * Image
+ */
+export const ZCreateImageBody = ImageRequestBodySchema;
+
+export const ZCreateImageQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+});
+
+/**
+ * Image object
+ */
+export const CreateImageResponseSchema = z
+  .object({
+    message: z.string(),
+    doc: ImageSchema.and(
+      z.object({
+        id: z.string(),
+        createdAt: z.iso.datetime({ offset: true, local: true }),
+        updatedAt: z.iso.datetime({ offset: true, local: true }),
+      }),
+    ),
+  })
+  .register(z.globalRegistry, {
+    description: "Image object",
+  });
+
+export const ZDeleteImagePath = z.object({
+  id: z.string().register(z.globalRegistry, {
+    description: "ID of the Image",
+  }),
+});
+
+export const ZDeleteImageQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+});
+
+/**
+ * Image object
+ */
+export const DeleteImageResponseSchema = ImageSchema;
+
+export const ZFindImageByIdPath = z.object({
+  id: z.string().register(z.globalRegistry, {
+    description: "ID of the Image",
+  }),
+});
+
+export const ZFindImageByIdQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+});
+
+/**
+ * Image object
+ */
+export const FindImageByIdResponseSchema = z
+  .object({
+    message: z.string(),
+    doc: ImageSchema.and(
+      z.object({
+        id: z.string(),
+        createdAt: z.iso.datetime({ offset: true, local: true }),
+        updatedAt: z.iso.datetime({ offset: true, local: true }),
+      }),
+    ),
+  })
+  .register(z.globalRegistry, {
+    description: "Image object",
+  });
+
+/**
+ * Image
+ */
+export const ZUpdateImageBody = ImagePatchRequestBodySchema;
+
+export const ZUpdateImagePath = z.object({
+  id: z.string().register(z.globalRegistry, {
+    description: "ID of the Image",
+  }),
+});
+
+export const ZUpdateImageQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+});
+
+/**
+ * Image object
+ */
+export const UpdateImageResponseSchema = ImageSchema;
+
 export const ZListArticlesQuery = z.object({
   page: z.number().optional(),
   limit: z.number().optional(),
@@ -257,6 +754,8 @@ export const ZListArticlesQuery = z.object({
       "-slug",
       "previousSlugs",
       "-previousSlugs",
+      "publishedAt",
+      "-publishedAt",
       "updatedAt",
       "-updatedAt",
       "createdAt",
@@ -295,6 +794,76 @@ export const ListArticlesResponseSchema = z
     description: "List of Articles",
   });
 
+export const ZListImagesQuery = z.object({
+  page: z.number().optional(),
+  limit: z.number().optional(),
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+  sort: z
+    .enum([
+      "alt",
+      "-alt",
+      "prefix",
+      "-prefix",
+      "_objectKey",
+      "-_objectKey",
+      "updatedAt",
+      "-updatedAt",
+      "createdAt",
+      "-createdAt",
+      "url",
+      "-url",
+      "thumbnailURL",
+      "-thumbnailURL",
+      "filename",
+      "-filename",
+      "mimeType",
+      "-mimeType",
+      "filesize",
+      "-filesize",
+      "width",
+      "-width",
+      "height",
+      "-height",
+      "focalX",
+      "-focalX",
+      "focalY",
+      "-focalY",
+    ])
+    .optional(),
+  where: z
+    .record(z.string(), z.unknown())
+    .and(
+      z.union([
+        ImageQueryOperationsSchema,
+        ImageQueryOperationsAndSchema,
+        ImageQueryOperationsOrSchema,
+      ]),
+    )
+    .optional(),
+});
+
+/**
+ * List of Images
+ */
+export const ListImagesResponseSchema = z
+  .object({
+    docs: z.array(ImageSchema),
+    totalDocs: z.int(),
+    limit: z.int(),
+    totalPages: z.int(),
+    page: z.int(),
+    pagingCounter: z.int(),
+    hasPrevPage: z.boolean(),
+    hasNextPage: z.boolean(),
+    prevPage: z.int().nullable(),
+    nextPage: z.int().nullable(),
+  })
+  .register(z.globalRegistry, {
+    description: "List of Images",
+  });
+
 export const ListArticlesRequestSchema = z.object({
   body: z.never().optional(),
   path: z.never().optional(),
@@ -323,4 +892,34 @@ export const UpdateArticleRequestSchema = z.object({
   body: ZUpdateArticleBody.optional(),
   path: ZUpdateArticlePath,
   query: ZUpdateArticleQuery.optional(),
+});
+
+export const ListImagesRequestSchema = z.object({
+  body: z.never().optional(),
+  path: z.never().optional(),
+  query: ZListImagesQuery.optional(),
+});
+
+export const CreateImageRequestSchema = z.object({
+  body: ZCreateImageBody.optional(),
+  path: z.never().optional(),
+  query: ZCreateImageQuery.optional(),
+});
+
+export const DeleteImageRequestSchema = z.object({
+  body: z.never().optional(),
+  path: ZDeleteImagePath,
+  query: ZDeleteImageQuery.optional(),
+});
+
+export const FindImageByIdRequestSchema = z.object({
+  body: z.never().optional(),
+  path: ZFindImageByIdPath,
+  query: ZFindImageByIdQuery.optional(),
+});
+
+export const UpdateImageRequestSchema = z.object({
+  body: ZUpdateImageBody.optional(),
+  path: ZUpdateImagePath,
+  query: ZUpdateImageQuery.optional(),
 });
