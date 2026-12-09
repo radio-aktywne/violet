@@ -1,5 +1,4 @@
 import { Stack, Text, UnstyledButton } from "@mantine/core";
-import { ListItem } from "@radio-aktywne/ui";
 
 import type { ArticleItemInput } from "./types";
 
@@ -16,29 +15,27 @@ export function ArticleItem({ article }: ArticleItemInput) {
       component={LocalizedLink}
       href={`/articles/${article.slug}`}
     >
-      <ListItem>
-        <Stack gap="xs">
-          <Text fw="bold">{article.title}</Text>
-          {article.publishedAt && (
-            <Hydrated
-              fallback={
-                <Text aria-hidden={true} opacity={0} size="sm">
-                  {dayjs
-                    .utc(article.publishedAt)
-                    .locale(localization.locale)
-                    .format("LL")}
-                </Text>
-              }
-            >
-              <Text size="sm">
-                {dayjs(article.publishedAt)
+      <Stack gap="xs">
+        <Text fw="bold">{article.title}</Text>
+        {article.publishedAt && (
+          <Hydrated
+            fallback={
+              <Text aria-hidden={true} opacity={0} size="sm">
+                {dayjs
+                  .utc(article.publishedAt)
                   .locale(localization.locale)
                   .format("LL")}
               </Text>
-            </Hydrated>
-          )}
-        </Stack>
-      </ListItem>
+            }
+          >
+            <Text size="sm">
+              {dayjs(article.publishedAt)
+                .locale(localization.locale)
+                .format("LL")}
+            </Text>
+          </Hydrated>
+        )}
+      </Stack>
     </UnstyledButton>
   );
 }

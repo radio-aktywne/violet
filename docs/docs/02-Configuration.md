@@ -34,6 +34,9 @@ You can configure the app at runtime using various environment variables:
 - `VIOLET__DEBUG` -
   enable debug mode
   (default: `true`)
+- `VIOLET__LOCALIZATION__LOCALES__DEFAULT` -
+  locale to use when the client accepts none of the supported locales
+  (default: `pl`)
 - `VIOLET__SERVER__HOST` -
   host to run the server on
   (default: `0.0.0.0`)

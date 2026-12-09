@@ -1,6 +1,8 @@
 import "server-only";
 import * as z from "zod";
 
+import { commonLocalizationConstants } from "../../common/localization/constants";
+
 export const ConfigSchemas = {
   Config: z
     .object({
@@ -30,6 +32,17 @@ export const ConfigSchemas = {
         })
         .prefault({}),
       debug: z.stringbool().default(true),
+      localization: z
+        .object({
+          locales: z
+            .object({
+              default: z
+                .enum(commonLocalizationConstants.locales.supported)
+                .default("pl"),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
       server: z
         .object({
           host: z.string().default("0.0.0.0"),

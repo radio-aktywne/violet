@@ -2,7 +2,6 @@
 
 import { msg } from "@lingui/core/macro";
 import { Stack, Text, Title } from "@mantine/core";
-import { List } from "@radio-aktywne/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect } from "react";
@@ -63,11 +62,11 @@ export function ListArticlesWidget({ page }: ListArticlesWidgetInput) {
           {localization.localize(msg({ message: "No articles" }))}
         </Text>
       ) : (
-        <List style={{ overflowY: "auto" }}>
+        <Stack>
           {articles.map((article) => (
             <ArticleItem article={article} key={article.id} />
           ))}
-        </List>
+        </Stack>
       )}
       {maxPage > 1 && (
         <Controls getPageHref={getPageHref} page={page} pages={maxPage} />
