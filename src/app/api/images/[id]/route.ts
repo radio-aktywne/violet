@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 
+import { pick } from "es-toolkit/object";
 import { STATUS_CODES } from "http";
 import { connection } from "next/server";
 
@@ -8,6 +9,7 @@ import type { Keys } from "./types";
 
 import { createUrl } from "../../../../common/generic/lib/create-url";
 import { state } from "../../../../server/state/vars/state";
+import { constants } from "./constants";
 import { Schemas } from "./schemas";
 
 export async function GET(
@@ -36,16 +38,21 @@ export async function GET(
     scheme: state.current.config.apis.peony.scheme,
   });
 
-  const fileResponse = await fetch(peonyUrl + image.url);
+  const fileResponse = await fetch(peonyUrl + image.url, {
+    headers: pick(
+      Object.fromEntries(request.headers),
+      constants.headers.request,
+    ),
+  });
 
-  if (!fileResponse.ok) return new Response(STATUS_CODES[500], { status: 500 });
+  if (fileResponse.status !== 200 && fileResponse.status !== 304)
+    return new Response(STATUS_CODES[500], { status: 500 });
 
   return new Response(fileResponse.body, {
-    headers: {
-      "Content-Length": fileResponse.headers.get("Content-Length")!,
-      "Content-Type": fileResponse.headers.get("Content-Type")!,
-      ETag: fileResponse.headers.get("ETag")!,
-    },
-    status: 200,
+    headers: pick(
+      Object.fromEntries(fileResponse.headers),
+      constants.headers.response,
+    ),
+    status: fileResponse.status,
   });
 }

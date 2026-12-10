@@ -6,10 +6,16 @@ export const listArticles = orpcServerRootBase.core.listArticles.handler(
     const { data: listArticlesData } =
       await state.current.apis.peony.listArticles({
         query: {
-          limit: 10,
+          limit: 9,
           page: input.page,
           sort: "-publishedAt",
-          where: { _status: { equals: "published" } },
+          where: {
+            _status: { equals: "published" },
+            ...(input.author
+              ? { "authors.slug": { equals: input.author } }
+              : {}),
+            ...(input.query ? { title: { like: input.query } } : {}),
+          },
         },
       });
 

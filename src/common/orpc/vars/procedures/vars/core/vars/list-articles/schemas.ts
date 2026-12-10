@@ -1,10 +1,17 @@
 import * as z from "zod";
 
-import { ListArticlesResponseSchema } from "../../../../../../../apis/peony/schemas";
+import {
+  ArticleQueryOperationsSchema,
+  ListArticlesRequestSchema,
+  ListArticlesResponseSchema,
+  MemberSchema,
+} from "../../../../../../../apis/peony/schemas";
 
 export const Schemas = {
   Input: z.object({
-    page: z.int().positive(),
+    author: MemberSchema.shape.slug.optional(),
+    page: ListArticlesRequestSchema.shape.query.unwrap().shape.page,
+    query: ArticleQueryOperationsSchema.shape.title.unwrap().shape.like,
   }),
   Output: ListArticlesResponseSchema,
 };

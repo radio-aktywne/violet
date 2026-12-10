@@ -3,7 +3,7 @@ import { useCallback } from "react";
 
 import type { ControlsInput } from "./types";
 
-import { LocalizedLink } from "../../../../../../isomorphic/routing/components/localized-link";
+import { LocalizedLink } from "../../../../../routing/components/localized-link";
 
 export function Controls({ getPageHref, page, pages }: ControlsInput) {
   const getItemProps = useCallback(
