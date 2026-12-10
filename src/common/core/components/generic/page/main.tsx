@@ -1,7 +1,9 @@
-import { Page as UiPage } from "@radio-aktywne/ui";
+import { Box } from "@mantine/core";
 
 import type { PageInput } from "./types";
 
-export function Page(input: PageInput) {
-  return <UiPage {...input} />;
+import classes from "./styles.module.css";
+
+export function Page({ children }: PageInput) {
+  return <Box className={classes.box}>{children}</Box>;
 }

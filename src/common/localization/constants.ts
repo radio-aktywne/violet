@@ -1,11 +1,9 @@
 import dayjs from "dayjs";
-import enDayjsData from "dayjs/locale/en";
 import plDayjsData from "dayjs/locale/pl";
-import { en as enZodDataLoader, pl as plZodDataLoader } from "zod/locales";
+import { pl as plZodDataLoader } from "zod/locales";
 
 import type { LocaleData, SupportedLocale } from "./types";
 
-import * as enLinguiData from "./locales/en.po";
 import * as plLinguiData from "./locales/pl.po";
 
 // Reset dayjs to its default locale because importing locales mutates global state
@@ -14,17 +12,12 @@ dayjs.locale("en");
 export const commonLocalizationConstants = {
   locales: {
     data: {
-      en: {
-        dayjs: enDayjsData,
-        lingui: enLinguiData,
-        zod: enZodDataLoader(),
-      },
       pl: {
         dayjs: plDayjsData,
         lingui: plLinguiData,
         zod: plZodDataLoader(),
       },
     } satisfies { [Locale in SupportedLocale]: LocaleData },
-    supported: ["en", "pl"] satisfies SupportedLocale[],
+    supported: ["pl"] satisfies SupportedLocale[],
   },
 } as const;

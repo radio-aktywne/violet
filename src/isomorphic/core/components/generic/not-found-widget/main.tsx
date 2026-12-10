@@ -1,42 +1,36 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Button, EmptyState, useMantineTheme } from "@mantine/core";
-import { PageHeader, Panel } from "@radio-aktywne/ui";
+import { Stack, Text, Title } from "@mantine/core";
+import { Kicker, Section } from "@radio-aktywne/ui";
 
 import type { NotFoundWidgetInput } from "./types";
 
 import { useLocalization } from "../../../../localization/hooks/use-localization";
 import { LocalizedLink } from "../../../../routing/components/localized-link";
+import classes from "./styles.module.css";
 
 export function NotFoundWidget({ message }: NotFoundWidgetInput) {
   const { localization } = useLocalization();
-  const theme = useMantineTheme();
 
   return (
-    <>
-      <PageHeader
-        title={localization.localize(msg({ message: "Error 404" }))}
-      />
-      <Panel
-        color={theme.other.colors.error}
-        title={localization.localize(msg({ message: "Error" }))}
-      >
-        <EmptyState
-          description={localization.localize(
-            msg({ message: "This page doesn't exist" }),
+    <Section className={classes.section}>
+      <Stack>
+        <Kicker>{localization.localize(msg({ message: "Error 404" }))}</Kicker>
+        <Title>
+          {localization.localize(
+            message ?? msg({ message: "There is no such page" }),
           )}
-          title={localization.localize(
-            message ?? msg({ message: "Page not found" }),
+        </Title>
+        <Text size="xl">
+          {localization.localize(
+            msg({ message: "This page doesn't exist or has been moved." }),
           )}
-        >
-          <EmptyState.Actions>
-            <Button component={LocalizedLink} href="/" variant="outline">
-              {localization.localize(msg({ message: "Home page" }))}
-            </Button>
-          </EmptyState.Actions>
-        </EmptyState>
-      </Panel>
-    </>
+        </Text>
+        <Text component={LocalizedLink} href="/" variant="meta">
+          {localization.localize(msg({ message: "Home page" }))} →
+        </Text>
+      </Stack>
+    </Section>
   );
 }

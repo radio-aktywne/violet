@@ -10,10 +10,7 @@ export default {
       path: "<rootDir>/src/common/localization/locales/{locale}",
     },
   ],
-  fallbackLocales: {
-    default: "en",
-  },
   format: formatter(),
-  locales: ["en", "pl"],
+  locales: ["pl"],
   sourceLocale: "en",
 } satisfies LinguiConfig;

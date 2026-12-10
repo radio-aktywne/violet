@@ -40,7 +40,7 @@ async function getDescription({}: LayoutMetadataUtilityInput<
 async function getTitle({}: LayoutMetadataUtilityInput<
   typeof Schemas.Path
 > = {}) {
-  return msg({ message: "violet" });
+  return msg({ message: "Radio Aktywne" });
 }
 
 async function getColorScheme({}: LayoutViewportUtilityInput<

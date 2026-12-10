@@ -1,8 +1,148 @@
 openapi: "3.1.0"
 info:
   title: peony
-  version: "0.3.0"
+  version: "0.4.0"
 paths:
+  /api/albums:
+    get:
+      operationId: listAlbums
+      summary: Retrieve a list of Albums
+      tags:
+        - Albums
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - title
+              - -title
+              - artist
+              - -artist
+              - slug
+              - -slug
+              - previousSlugs
+              - -previousSlugs
+              - publishedAt
+              - -publishedAt
+              - url
+              - -url
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/AlbumQueryOperations"
+                  - $ref: "#/components/schemas/AlbumQueryOperationsAnd"
+                  - $ref: "#/components/schemas/AlbumQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/AlbumListResponse"
+      security:
+        - ApiKey: []
+    post:
+      operationId: createAlbum
+      summary: Create a new Album
+      tags:
+        - Albums
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/AlbumRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateAlbumResponse"
+      security:
+        - ApiKey: []
+  /api/albums/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Album
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findAlbumById
+      summary: Find a Album by ID
+      tags:
+        - Albums
+      responses:
+        "200":
+          $ref: "#/components/responses/AlbumResponse"
+      security:
+        - ApiKey: []
+    patch:
+      operationId: updateAlbum
+      summary: Update a Album
+      tags:
+        - Albums
+      requestBody:
+        $ref: "#/components/requestBodies/AlbumPatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/AlbumResponse"
+        "404":
+          $ref: "#/components/responses/AlbumNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteAlbum
+      summary: Delete a Album
+      tags:
+        - Albums
+      responses:
+        "200":
+          $ref: "#/components/responses/AlbumResponse"
+        "404":
+          $ref: "#/components/responses/AlbumNotFoundResponse"
+      security:
+        - ApiKey: []
   /api/articles:
     get:
       operationId: listArticles
@@ -110,7 +250,7 @@ paths:
         - Articles
       responses:
         "200":
-          $ref: "#/components/responses/MutateArticleResponse"
+          $ref: "#/components/responses/ArticleResponse"
       security:
         - ApiKey: []
     patch:
@@ -137,6 +277,154 @@ paths:
           $ref: "#/components/responses/ArticleResponse"
         "404":
           $ref: "#/components/responses/ArticleNotFoundResponse"
+      security:
+        - ApiKey: []
+  /api/audio:
+    get:
+      operationId: listAudio
+      summary: Retrieve a list of Audio
+      tags:
+        - Audio
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - prefix
+              - -prefix
+              - _objectKey
+              - -_objectKey
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+              - url
+              - -url
+              - thumbnailURL
+              - -thumbnailURL
+              - filename
+              - -filename
+              - mimeType
+              - -mimeType
+              - filesize
+              - -filesize
+              - width
+              - -width
+              - height
+              - -height
+              - focalX
+              - -focalX
+              - focalY
+              - -focalY
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/AudioQueryOperations"
+                  - $ref: "#/components/schemas/AudioQueryOperationsAnd"
+                  - $ref: "#/components/schemas/AudioQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/AudioListResponse"
+      security: []
+    post:
+      operationId: createAudio
+      summary: Create a new Audio
+      tags:
+        - Audio
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/AudioRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateAudioResponse"
+      security:
+        - ApiKey: []
+  /api/audio/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Audio
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findAudioById
+      summary: Find a Audio by ID
+      tags:
+        - Audio
+      responses:
+        "200":
+          $ref: "#/components/responses/AudioResponse"
+      security: []
+    patch:
+      operationId: updateAudio
+      summary: Update a Audio
+      tags:
+        - Audio
+      requestBody:
+        $ref: "#/components/requestBodies/AudioPatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/AudioResponse"
+        "404":
+          $ref: "#/components/responses/AudioNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteAudio
+      summary: Delete a Audio
+      tags:
+        - Audio
+      responses:
+        "200":
+          $ref: "#/components/responses/AudioResponse"
+        "404":
+          $ref: "#/components/responses/AudioNotFoundResponse"
       security:
         - ApiKey: []
   /api/images:
@@ -261,7 +549,7 @@ paths:
         - Images
       responses:
         "200":
-          $ref: "#/components/responses/MutateImageResponse"
+          $ref: "#/components/responses/ImageResponse"
       security: []
     patch:
       operationId: updateImage
@@ -289,6 +577,481 @@ paths:
           $ref: "#/components/responses/ImageNotFoundResponse"
       security:
         - ApiKey: []
+  /api/members:
+    get:
+      operationId: listMembers
+      summary: Retrieve a list of Members
+      tags:
+        - Members
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - _order
+              - -_order
+              - name
+              - -name
+              - slug
+              - -slug
+              - previousSlugs
+              - -previousSlugs
+              - role
+              - -role
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/MemberQueryOperations"
+                  - $ref: "#/components/schemas/MemberQueryOperationsAnd"
+                  - $ref: "#/components/schemas/MemberQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/MemberListResponse"
+      security:
+        - ApiKey: []
+    post:
+      operationId: createMember
+      summary: Create a new Member
+      tags:
+        - Members
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/MemberRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateMemberResponse"
+      security:
+        - ApiKey: []
+  /api/members/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Member
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findMemberById
+      summary: Find a Member by ID
+      tags:
+        - Members
+      responses:
+        "200":
+          $ref: "#/components/responses/MemberResponse"
+      security:
+        - ApiKey: []
+    patch:
+      operationId: updateMember
+      summary: Update a Member
+      tags:
+        - Members
+      requestBody:
+        $ref: "#/components/requestBodies/MemberPatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/MemberResponse"
+        "404":
+          $ref: "#/components/responses/MemberNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteMember
+      summary: Delete a Member
+      tags:
+        - Members
+      responses:
+        "200":
+          $ref: "#/components/responses/MemberResponse"
+        "404":
+          $ref: "#/components/responses/MemberNotFoundResponse"
+      security:
+        - ApiKey: []
+  /api/recordings:
+    get:
+      operationId: listRecordings
+      summary: Retrieve a list of Recordings
+      tags:
+        - Recordings
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - title
+              - -title
+              - slug
+              - -slug
+              - previousSlugs
+              - -previousSlugs
+              - publishedAt
+              - -publishedAt
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/RecordingQueryOperations"
+                  - $ref: "#/components/schemas/RecordingQueryOperationsAnd"
+                  - $ref: "#/components/schemas/RecordingQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/RecordingListResponse"
+      security:
+        - ApiKey: []
+    post:
+      operationId: createRecording
+      summary: Create a new Recording
+      tags:
+        - Recordings
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/RecordingRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateRecordingResponse"
+      security:
+        - ApiKey: []
+  /api/recordings/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Recording
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findRecordingById
+      summary: Find a Recording by ID
+      tags:
+        - Recordings
+      responses:
+        "200":
+          $ref: "#/components/responses/RecordingResponse"
+      security:
+        - ApiKey: []
+    patch:
+      operationId: updateRecording
+      summary: Update a Recording
+      tags:
+        - Recordings
+      requestBody:
+        $ref: "#/components/requestBodies/RecordingPatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/RecordingResponse"
+        "404":
+          $ref: "#/components/responses/RecordingNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteRecording
+      summary: Delete a Recording
+      tags:
+        - Recordings
+      responses:
+        "200":
+          $ref: "#/components/responses/RecordingResponse"
+        "404":
+          $ref: "#/components/responses/RecordingNotFoundResponse"
+      security:
+        - ApiKey: []
+  /api/shows:
+    get:
+      operationId: listShows
+      summary: Retrieve a list of Shows
+      tags:
+        - Shows
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum:
+              - title
+              - -title
+              - slug
+              - -slug
+              - previousSlugs
+              - -previousSlugs
+              - updatedAt
+              - -updatedAt
+              - createdAt
+              - -createdAt
+        - in: query
+          name: where
+          style: deepObject
+          schema:
+            allOf:
+              - type: object
+              - anyOf:
+                  - $ref: "#/components/schemas/ShowQueryOperations"
+                  - $ref: "#/components/schemas/ShowQueryOperationsAnd"
+                  - $ref: "#/components/schemas/ShowQueryOperationsOr"
+      responses:
+        "200":
+          $ref: "#/components/responses/ShowListResponse"
+      security:
+        - ApiKey: []
+    post:
+      operationId: createShow
+      summary: Create a new Show
+      tags:
+        - Shows
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+      requestBody:
+        $ref: "#/components/requestBodies/ShowRequestBody"
+      responses:
+        "201":
+          $ref: "#/components/responses/MutateShowResponse"
+      security:
+        - ApiKey: []
+  /api/shows/{id}:
+    parameters:
+      - in: query
+        name: depth
+        schema:
+          type: number
+      - in: query
+        name: locale
+        schema:
+          type: string
+      - in: query
+        name: fallback-locale
+        schema:
+          type: string
+      - in: path
+        name: id
+        description: ID of the Show
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: findShowById
+      summary: Find a Show by ID
+      tags:
+        - Shows
+      responses:
+        "200":
+          $ref: "#/components/responses/ShowResponse"
+      security:
+        - ApiKey: []
+    patch:
+      operationId: updateShow
+      summary: Update a Show
+      tags:
+        - Shows
+      requestBody:
+        $ref: "#/components/requestBodies/ShowPatchRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/ShowResponse"
+        "404":
+          $ref: "#/components/responses/ShowNotFoundResponse"
+      security:
+        - ApiKey: []
+    delete:
+      operationId: deleteShow
+      summary: Delete a Show
+      tags:
+        - Shows
+      responses:
+        "200":
+          $ref: "#/components/responses/ShowResponse"
+        "404":
+          $ref: "#/components/responses/ShowNotFoundResponse"
+      security:
+        - ApiKey: []
+  /api/globals/about:
+    get:
+      summary: Get the About Us
+      tags:
+        - About Us
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/AboutUsResponse"
+      security:
+        - ApiKey: []
+    post:
+      summary: Update the About Us
+      tags:
+        - About Us
+      requestBody:
+        $ref: "#/components/requestBodies/AboutUsRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/AboutUsResponse"
+      security:
+        - ApiKey: []
+  /api/globals/settings:
+    get:
+      summary: Get the Site settings
+      tags:
+        - Site settings
+      parameters:
+        - in: query
+          name: depth
+          schema:
+            type: number
+        - in: query
+          name: locale
+          schema:
+            type: string
+        - in: query
+          name: fallback-locale
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/SiteSettingsResponse"
+      security: []
+    post:
+      summary: Update the Site settings
+      tags:
+        - Site settings
+      requestBody:
+        $ref: "#/components/requestBodies/SiteSettingsRequestBody"
+      responses:
+        "200":
+          $ref: "#/components/responses/SiteSettingsResponse"
+      security:
+        - ApiKey: []
 components:
   securitySchemes:
     ApiKey:
@@ -301,6 +1064,126 @@ components:
     supportedTimezones:
       type: string
       example: Europe/Prague
+    Album:
+      type: object
+      additionalProperties: false
+      title: Album
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        artist:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+        previousSlugs:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+        publishedAt:
+          description: >-
+            Set automatically when first published, but can be changed
+          type:
+            - string
+            - "null"
+        reviewers:
+          type:
+            - array
+            - "null"
+          items:
+            oneOf:
+              - type: string
+              - $ref: "#/components/schemas/MemberReference"
+        url:
+          type:
+            - string
+            - "null"
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
+        lead:
+          description: A short summary of the content
+          type: string
+        description:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+      required:
+        - id
+        - title
+        - artist
+        - slug
+        - lead
+        - updatedAt
+        - createdAt
     Article:
       type: object
       additionalProperties: false
@@ -325,12 +1208,23 @@ components:
           type:
             - string
             - "null"
+        authors:
+          type:
+            - array
+            - "null"
+          items:
+            oneOf:
+              - type: string
+              - $ref: "#/components/schemas/MemberReference"
         cover:
           oneOf:
             - type:
                 - string
                 - "null"
             - $ref: "#/components/schemas/Image"
+        lead:
+          description: A short summary of the content
+          type: string
         content:
           type: object
           properties:
@@ -398,7 +1292,67 @@ components:
         - id
         - title
         - slug
+        - lead
         - content
+        - updatedAt
+        - createdAt
+    Audio:
+      type: object
+      additionalProperties: false
+      title: Audio
+      properties:
+        id:
+          type: string
+        prefix:
+          type:
+            - string
+            - "null"
+        _objectKey:
+          type:
+            - string
+            - "null"
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        url:
+          type:
+            - string
+            - "null"
+        thumbnailURL:
+          type:
+            - string
+            - "null"
+        filename:
+          type:
+            - string
+            - "null"
+        mimeType:
+          type:
+            - string
+            - "null"
+        filesize:
+          type:
+            - number
+            - "null"
+        width:
+          type:
+            - number
+            - "null"
+        height:
+          type:
+            - number
+            - "null"
+        focalX:
+          type:
+            - number
+            - "null"
+        focalY:
+          type:
+            - number
+            - "null"
+      required:
+        - id
         - updatedAt
         - createdAt
     Image:
@@ -497,6 +1451,562 @@ components:
         - alt
         - updatedAt
         - createdAt
+    Member:
+      type: object
+      additionalProperties: false
+      title: Member
+      properties:
+        id:
+          type: string
+        _order:
+          type:
+            - string
+            - "null"
+        name:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+        previousSlugs:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+        former:
+          description: >-
+            Not shown among current members, but links elsewhere still work
+          type:
+            - boolean
+            - "null"
+        role:
+          type:
+            - string
+            - "null"
+        photo:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
+        bio:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+      required:
+        - id
+        - name
+        - slug
+        - updatedAt
+        - createdAt
+    Recording:
+      type: object
+      additionalProperties: false
+      title: Recording
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+        previousSlugs:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+        publishedAt:
+          description: >-
+            Set automatically when first published, but can be changed
+          type:
+            - string
+            - "null"
+        audio:
+          oneOf:
+            - type: string
+            - $ref: "#/components/schemas/Audio"
+        show:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/ShowReference"
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
+        lead:
+          description: A short summary of the content
+          type: string
+        description:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+      required:
+        - id
+        - title
+        - slug
+        - audio
+        - lead
+        - updatedAt
+        - createdAt
+    Show:
+      type: object
+      additionalProperties: false
+      title: Show
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+        previousSlugs:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+        ended:
+          description: No longer on air
+          type:
+            - boolean
+            - "null"
+        hosts:
+          type:
+            - array
+            - "null"
+          items:
+            oneOf:
+              - type: string
+              - $ref: "#/components/schemas/MemberReference"
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
+        lead:
+          description: A short summary of the content
+          type: string
+        description:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        updatedAt:
+          type: string
+        createdAt:
+          type: string
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+      required:
+        - id
+        - title
+        - slug
+        - lead
+        - updatedAt
+        - createdAt
+    AlbumQueryOperations:
+      title: Album query operations
+      type: object
+      properties:
+        title:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        artist:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        slug:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        previousSlugs:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        publishedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        url:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        _status:
+          type: object
+          properties:
+            equals:
+              type: string
+              enum:
+                - draft
+                - published
+            not_equals:
+              type: string
+              enum:
+                - draft
+                - published
+            in:
+              type: string
+            not_in:
+              type: string
+        reviewers:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+        cover:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+    AlbumQueryOperationsAnd:
+      title: Album query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/AlbumQueryOperations"
+              - $ref: "#/components/schemas/AlbumQueryOperationsAnd"
+              - $ref: "#/components/schemas/AlbumQueryOperationsOr"
+      required:
+        - and
+    AlbumQueryOperationsOr:
+      title: Album query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/AlbumQueryOperations"
+              - $ref: "#/components/schemas/AlbumQueryOperationsAnd"
+              - $ref: "#/components/schemas/AlbumQueryOperationsOr"
+      required:
+        - or
     ArticleQueryOperations:
       title: Article query operations
       type: object
@@ -638,6 +2148,28 @@ components:
               type: string
             not_in:
               type: string
+        authors:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+        cover:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
     ArticleQueryOperationsAnd:
       title: Article query conjunction
       type: object
@@ -662,6 +2194,271 @@ components:
               - $ref: "#/components/schemas/ArticleQueryOperations"
               - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
               - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+      required:
+        - or
+    AudioQueryOperations:
+      title: Audio query operations
+      type: object
+      properties:
+        prefix:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        _objectKey:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        url:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        thumbnailURL:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        filename:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        mimeType:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        filesize:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        width:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        height:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        focalX:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+        focalY:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
+    AudioQueryOperationsAnd:
+      title: Audio query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/AudioQueryOperations"
+              - $ref: "#/components/schemas/AudioQueryOperationsAnd"
+              - $ref: "#/components/schemas/AudioQueryOperationsOr"
+      required:
+        - and
+    AudioQueryOperationsOr:
+      title: Audio query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/AudioQueryOperations"
+              - $ref: "#/components/schemas/AudioQueryOperationsAnd"
+              - $ref: "#/components/schemas/AudioQueryOperationsOr"
       required:
         - or
     ImageQueryOperations:
@@ -944,7 +2741,1471 @@ components:
               - $ref: "#/components/schemas/ImageQueryOperationsOr"
       required:
         - or
+    MemberQueryOperations:
+      title: Member query operations
+      type: object
+      properties:
+        _order:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        name:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        slug:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        previousSlugs:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        former:
+          type: object
+          properties:
+            equals:
+              type: boolean
+            not_equals:
+              type: boolean
+            in:
+              type: string
+            not_in:
+              type: string
+        role:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        _status:
+          type: object
+          properties:
+            equals:
+              type: string
+              enum:
+                - draft
+                - published
+            not_equals:
+              type: string
+              enum:
+                - draft
+                - published
+            in:
+              type: string
+            not_in:
+              type: string
+        photo:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+    MemberQueryOperationsAnd:
+      title: Member query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/MemberQueryOperations"
+              - $ref: "#/components/schemas/MemberQueryOperationsAnd"
+              - $ref: "#/components/schemas/MemberQueryOperationsOr"
+      required:
+        - and
+    MemberQueryOperationsOr:
+      title: Member query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/MemberQueryOperations"
+              - $ref: "#/components/schemas/MemberQueryOperationsAnd"
+              - $ref: "#/components/schemas/MemberQueryOperationsOr"
+      required:
+        - or
+    RecordingQueryOperations:
+      title: Recording query operations
+      type: object
+      properties:
+        title:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        slug:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        previousSlugs:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        publishedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        _status:
+          type: object
+          properties:
+            equals:
+              type: string
+              enum:
+                - draft
+                - published
+            not_equals:
+              type: string
+              enum:
+                - draft
+                - published
+            in:
+              type: string
+            not_in:
+              type: string
+        audio:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+        show:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+        cover:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+    RecordingQueryOperationsAnd:
+      title: Recording query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/RecordingQueryOperations"
+              - $ref: "#/components/schemas/RecordingQueryOperationsAnd"
+              - $ref: "#/components/schemas/RecordingQueryOperationsOr"
+      required:
+        - and
+    RecordingQueryOperationsOr:
+      title: Recording query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/RecordingQueryOperations"
+              - $ref: "#/components/schemas/RecordingQueryOperationsAnd"
+              - $ref: "#/components/schemas/RecordingQueryOperationsOr"
+      required:
+        - or
+    ShowQueryOperations:
+      title: Show query operations
+      type: object
+      properties:
+        title:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        slug:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        previousSlugs:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        ended:
+          type: object
+          properties:
+            equals:
+              type: boolean
+            not_equals:
+              type: boolean
+            in:
+              type: string
+            not_in:
+              type: string
+        updatedAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        createdAt:
+          type: object
+          properties:
+            equals:
+              type: string
+              format: date-time
+            not_equals:
+              type: string
+              format: date-time
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: string
+              format: date-time
+            greater_than_equal:
+              type: string
+              format: date-time
+            less_than:
+              type: string
+              format: date-time
+            less_than_equal:
+              type: string
+              format: date-time
+        _status:
+          type: object
+          properties:
+            equals:
+              type: string
+              enum:
+                - draft
+                - published
+            not_equals:
+              type: string
+              enum:
+                - draft
+                - published
+            in:
+              type: string
+            not_in:
+              type: string
+        hosts:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+        cover:
+          properties:
+            equals:
+              type: string
+            in:
+              type: string
+            not_equals:
+              type: string
+            not_in:
+              type: string
+          type: object
+    ShowQueryOperationsAnd:
+      title: Show query conjunction
+      type: object
+      properties:
+        and:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ShowQueryOperations"
+              - $ref: "#/components/schemas/ShowQueryOperationsAnd"
+              - $ref: "#/components/schemas/ShowQueryOperationsOr"
+      required:
+        - and
+    ShowQueryOperationsOr:
+      title: Show query disjunction
+      type: object
+      properties:
+        or:
+          type: array
+          items:
+            anyOf:
+              - $ref: "#/components/schemas/ShowQueryOperations"
+              - $ref: "#/components/schemas/ShowQueryOperationsAnd"
+              - $ref: "#/components/schemas/ShowQueryOperationsOr"
+      required:
+        - or
+    AboutUs:
+      type: object
+      additionalProperties: false
+      title: About Us
+      properties:
+        id:
+          type: string
+        content:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+        updatedAt:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+    AboutUsRead:
+      title: About Us (if present)
+      oneOf:
+        - type: object
+          additionalProperties: false
+          title: About
+          properties:
+            id:
+              type: string
+            content:
+              type:
+                - object
+                - "null"
+              properties:
+                root:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    type:
+                      type: string
+                    children:
+                      type: array
+                      items:
+                        type: object
+                        additionalProperties: true
+                        properties:
+                          type:
+                            type: string
+                            tsType: any
+                          version:
+                            type: integer
+                        required:
+                          - type
+                          - version
+                    direction:
+                      oneOf:
+                        - enum:
+                            - ltr
+                            - rtl
+                        - type: "null"
+                    format:
+                      type: string
+                      enum:
+                        - left
+                        - start
+                        - center
+                        - right
+                        - end
+                        - justify
+                        - ""
+                    indent:
+                      type: integer
+                    version:
+                      type: integer
+                  required:
+                    - children
+                    - direction
+                    - format
+                    - indent
+                    - type
+                    - version
+              required:
+                - root
+            _status:
+              type:
+                - string
+                - "null"
+              enum:
+                - draft
+                - published
+            updatedAt:
+              type:
+                - string
+                - "null"
+            createdAt:
+              type:
+                - string
+                - "null"
+          required:
+            - id
+        - type: object
+          properties: {}
+    AboutUsWrite:
+      type: object
+      additionalProperties: false
+      title: About Us (writable fields)
+      properties:
+        id:
+          type: string
+        content:
+          type:
+            - object
+            - "null"
+          properties:
+            root:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                children:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      type:
+                        type: string
+                        tsType: any
+                      version:
+                        type: integer
+                    required:
+                      - type
+                      - version
+                direction:
+                  oneOf:
+                    - enum:
+                        - ltr
+                        - rtl
+                    - type: "null"
+                format:
+                  type: string
+                  enum:
+                    - left
+                    - start
+                    - center
+                    - right
+                    - end
+                    - justify
+                    - ""
+                indent:
+                  type: integer
+                version:
+                  type: integer
+              required:
+                - children
+                - direction
+                - format
+                - indent
+                - type
+                - version
+          required:
+            - root
+        _status:
+          type:
+            - string
+            - "null"
+          enum:
+            - draft
+            - published
+        updatedAt:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+    SiteSettings:
+      type: object
+      additionalProperties: false
+      title: Site settings
+      properties:
+        id:
+          type: string
+        socials:
+          type:
+            - array
+            - "null"
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              icon:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Image"
+              url:
+                type: string
+              id:
+                type:
+                  - string
+                  - "null"
+            required:
+              - name
+              - icon
+              - url
+        partners:
+          type:
+            - array
+            - "null"
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              logo:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Image"
+              url:
+                type:
+                  - string
+                  - "null"
+              id:
+                type:
+                  - string
+                  - "null"
+            required:
+              - name
+              - logo
+        contact:
+          type: object
+          additionalProperties: false
+          properties:
+            emails:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  label:
+                    type: string
+                  email:
+                    type: string
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - label
+                  - email
+            addresses:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  label:
+                    type: string
+                  street:
+                    type: string
+                  details:
+                    type:
+                      - string
+                      - "null"
+                  postalCode:
+                    type: string
+                  city:
+                    type: string
+                  country:
+                    type: string
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - label
+                  - street
+                  - postalCode
+                  - city
+                  - country
+          required: []
+        updatedAt:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+    SiteSettingsRead:
+      title: Site settings (if present)
+      oneOf:
+        - type: object
+          additionalProperties: false
+          title: Setting
+          properties:
+            id:
+              type: string
+            socials:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  name:
+                    type: string
+                  icon:
+                    oneOf:
+                      - type: string
+                      - $ref: "#/components/schemas/Image"
+                  url:
+                    type: string
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - name
+                  - icon
+                  - url
+            partners:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  name:
+                    type: string
+                  logo:
+                    oneOf:
+                      - type: string
+                      - $ref: "#/components/schemas/Image"
+                  url:
+                    type:
+                      - string
+                      - "null"
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - name
+                  - logo
+            contact:
+              type: object
+              additionalProperties: false
+              properties:
+                emails:
+                  type:
+                    - array
+                    - "null"
+                  items:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      label:
+                        type: string
+                      email:
+                        type: string
+                      id:
+                        type:
+                          - string
+                          - "null"
+                    required:
+                      - label
+                      - email
+                addresses:
+                  type:
+                    - array
+                    - "null"
+                  items:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      label:
+                        type: string
+                      street:
+                        type: string
+                      details:
+                        type:
+                          - string
+                          - "null"
+                      postalCode:
+                        type: string
+                      city:
+                        type: string
+                      country:
+                        type: string
+                      id:
+                        type:
+                          - string
+                          - "null"
+                    required:
+                      - label
+                      - street
+                      - postalCode
+                      - city
+                      - country
+              required: []
+            updatedAt:
+              type:
+                - string
+                - "null"
+            createdAt:
+              type:
+                - string
+                - "null"
+          required:
+            - id
+        - type: object
+          properties: {}
+    SiteSettingsWrite:
+      type: object
+      additionalProperties: false
+      title: Site settings (writable fields)
+      properties:
+        id:
+          type: string
+        socials:
+          type:
+            - array
+            - "null"
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              icon:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Image"
+              url:
+                type: string
+              id:
+                type:
+                  - string
+                  - "null"
+            required:
+              - name
+              - icon
+              - url
+        partners:
+          type:
+            - array
+            - "null"
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              logo:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Image"
+              url:
+                type:
+                  - string
+                  - "null"
+              id:
+                type:
+                  - string
+                  - "null"
+            required:
+              - name
+              - logo
+        contact:
+          type: object
+          additionalProperties: false
+          properties:
+            emails:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  label:
+                    type: string
+                  email:
+                    type: string
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - label
+                  - email
+            addresses:
+              type:
+                - array
+                - "null"
+              items:
+                type: object
+                additionalProperties: false
+                properties:
+                  label:
+                    type: string
+                  street:
+                    type: string
+                  details:
+                    type:
+                      - string
+                      - "null"
+                  postalCode:
+                    type: string
+                  city:
+                    type: string
+                  country:
+                    type: string
+                  id:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - label
+                  - street
+                  - postalCode
+                  - city
+                  - country
+          required: []
+        updatedAt:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+    AlbumReference:
+      type: object
+      additionalProperties: false
+      title: Album reference
+      properties:
+        id:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+      required:
+        - id
+        - slug
+    ArticleReference:
+      type: object
+      additionalProperties: false
+      title: Article reference
+      properties:
+        id:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+      required:
+        - id
+        - slug
+    MemberReference:
+      type: object
+      additionalProperties: false
+      title: Member reference
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+      required:
+        - id
+        - name
+        - slug
+    RecordingReference:
+      type: object
+      additionalProperties: false
+      title: Recording reference
+      properties:
+        id:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+      required:
+        - id
+        - slug
+    ShowReference:
+      type: object
+      additionalProperties: false
+      title: Show reference
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        slug:
+          description: Created automatically, but can be changed
+          type: string
+      required:
+        - id
+        - title
+        - slug
   requestBodies:
+    AlbumRequestBody:
+      description: Album
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Album
+            properties:
+              title:
+                type: string
+              artist:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              reviewers:
+                type: string
+                description: ID of the members
+              url:
+                type:
+                  - string
+                  - "null"
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required:
+              - title
+              - artist
+              - slug
+              - lead
+    AlbumPatchRequestBody:
+      description: Album
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Album
+            properties:
+              title:
+                type: string
+              artist:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              reviewers:
+                type: string
+                description: ID of the members
+              url:
+                type:
+                  - string
+                  - "null"
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required: []
     ArticleRequestBody:
       description: Article
       content:
@@ -971,12 +4232,18 @@ components:
                 type:
                   - string
                   - "null"
+              authors:
+                type: string
+                description: ID of the members
               cover:
                 oneOf:
                   - type:
                       - string
                       - "null"
                   - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
               content:
                 type: object
                 properties:
@@ -1039,6 +4306,7 @@ components:
             required:
               - title
               - slug
+              - lead
               - content
     ArticlePatchRequestBody:
       description: Article
@@ -1066,12 +4334,18 @@ components:
                 type:
                   - string
                   - "null"
+              authors:
+                type: string
+                description: ID of the members
               cover:
                 oneOf:
                   - type:
                       - string
                       - "null"
                   - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
               content:
                 type: object
                 properties:
@@ -1131,6 +4405,114 @@ components:
                 enum:
                   - draft
                   - published
+            required: []
+    AudioRequestBody:
+      description: Audio
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Audio
+            properties:
+              prefix:
+                type:
+                  - string
+                  - "null"
+              _objectKey:
+                type:
+                  - string
+                  - "null"
+              url:
+                type:
+                  - string
+                  - "null"
+              thumbnailURL:
+                type:
+                  - string
+                  - "null"
+              filename:
+                type:
+                  - string
+                  - "null"
+              mimeType:
+                type:
+                  - string
+                  - "null"
+              filesize:
+                type:
+                  - number
+                  - "null"
+              width:
+                type:
+                  - number
+                  - "null"
+              height:
+                type:
+                  - number
+                  - "null"
+              focalX:
+                type:
+                  - number
+                  - "null"
+              focalY:
+                type:
+                  - number
+                  - "null"
+            required: []
+    AudioPatchRequestBody:
+      description: Audio
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Audio
+            properties:
+              prefix:
+                type:
+                  - string
+                  - "null"
+              _objectKey:
+                type:
+                  - string
+                  - "null"
+              url:
+                type:
+                  - string
+                  - "null"
+              thumbnailURL:
+                type:
+                  - string
+                  - "null"
+              filename:
+                type:
+                  - string
+                  - "null"
+              mimeType:
+                type:
+                  - string
+                  - "null"
+              filesize:
+                type:
+                  - number
+                  - "null"
+              width:
+                type:
+                  - number
+                  - "null"
+              height:
+                type:
+                  - number
+                  - "null"
+              focalX:
+                type:
+                  - number
+                  - "null"
+              focalY:
+                type:
+                  - number
+                  - "null"
             required: []
     ImageRequestBody:
       description: Image
@@ -1313,7 +4695,721 @@ components:
                     required: []
                 required: []
             required: []
+    MemberRequestBody:
+      description: Member
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Member
+            properties:
+              _order:
+                type:
+                  - string
+                  - "null"
+              name:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              former:
+                description: >-
+                  Not shown among current members, but links elsewhere still
+                  work
+                type:
+                  - boolean
+                  - "null"
+              role:
+                type:
+                  - string
+                  - "null"
+              photo:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              bio:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required:
+              - name
+              - slug
+    MemberPatchRequestBody:
+      description: Member
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Member
+            properties:
+              _order:
+                type:
+                  - string
+                  - "null"
+              name:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              former:
+                description: >-
+                  Not shown among current members, but links elsewhere still
+                  work
+                type:
+                  - boolean
+                  - "null"
+              role:
+                type:
+                  - string
+                  - "null"
+              photo:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              bio:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required: []
+    RecordingRequestBody:
+      description: Recording
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Recording
+            properties:
+              title:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              audio:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Audio"
+              show:
+                type: string
+                description: ID of the shows
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required:
+              - title
+              - slug
+              - audio
+              - lead
+    RecordingPatchRequestBody:
+      description: Recording
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Recording
+            properties:
+              title:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              publishedAt:
+                description: >-
+                  Set automatically when first published, but can be changed
+                type:
+                  - string
+                  - "null"
+              audio:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/Audio"
+              show:
+                type: string
+                description: ID of the shows
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required: []
+    ShowRequestBody:
+      description: Show
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Show
+            properties:
+              title:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              ended:
+                description: No longer on air
+                type:
+                  - boolean
+                  - "null"
+              hosts:
+                type: string
+                description: ID of the members
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required:
+              - title
+              - slug
+              - lead
+    ShowPatchRequestBody:
+      description: Show
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            title: Show
+            properties:
+              title:
+                type: string
+              slug:
+                description: Created automatically, but can be changed
+                type: string
+              previousSlugs:
+                type:
+                  - array
+                  - "null"
+                items:
+                  type: string
+              ended:
+                description: No longer on air
+                type:
+                  - boolean
+                  - "null"
+              hosts:
+                type: string
+                description: ID of the members
+              cover:
+                oneOf:
+                  - type:
+                      - string
+                      - "null"
+                  - $ref: "#/components/schemas/Image"
+              lead:
+                description: A short summary of the content
+                type: string
+              description:
+                type:
+                  - object
+                  - "null"
+                properties:
+                  root:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      type:
+                        type: string
+                      children:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            type:
+                              type: string
+                              tsType: any
+                            version:
+                              type: integer
+                          required:
+                            - type
+                            - version
+                      direction:
+                        oneOf:
+                          - enum:
+                              - ltr
+                              - rtl
+                          - type: "null"
+                      format:
+                        type: string
+                        enum:
+                          - left
+                          - start
+                          - center
+                          - right
+                          - end
+                          - justify
+                          - ""
+                      indent:
+                        type: integer
+                      version:
+                        type: integer
+                    required:
+                      - children
+                      - direction
+                      - format
+                      - indent
+                      - type
+                      - version
+                required:
+                  - root
+              _status:
+                type:
+                  - string
+                  - "null"
+                enum:
+                  - draft
+                  - published
+            required: []
+    AboutUsRequestBody:
+      description: About Us
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AboutUsWrite"
+    SiteSettingsRequestBody:
+      description: Site settings
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SiteSettingsWrite"
   responses:
+    AlbumResponse:
+      description: Album object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Album"
+    MutateAlbumResponse:
+      description: Album object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Album"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    AlbumNotFoundResponse:
+      description: Album not found
+    AlbumListResponse:
+      description: List of Albums
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Album"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
     ArticleResponse:
       description: Article object
       content:
@@ -1362,6 +5458,87 @@ components:
                 type: array
                 items:
                   $ref: "#/components/schemas/Article"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
+    AudioResponse:
+      description: Audio object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Audio"
+    MutateAudioResponse:
+      description: Audio object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Audio"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    AudioNotFoundResponse:
+      description: Audio not found
+    AudioListResponse:
+      description: List of Audio
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Audio"
               totalDocs:
                 type: integer
               limit:
@@ -1476,3 +5653,258 @@ components:
               - hasNextPage
               - prevPage
               - nextPage
+    MemberResponse:
+      description: Member object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Member"
+    MutateMemberResponse:
+      description: Member object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Member"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    MemberNotFoundResponse:
+      description: Member not found
+    MemberListResponse:
+      description: List of Members
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Member"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
+    RecordingResponse:
+      description: Recording object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Recording"
+    MutateRecordingResponse:
+      description: Recording object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Recording"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    RecordingNotFoundResponse:
+      description: Recording not found
+    RecordingListResponse:
+      description: List of Recordings
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recording"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
+    ShowResponse:
+      description: Show object
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Show"
+    MutateShowResponse:
+      description: Show object
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              doc:
+                allOf:
+                  - $ref: "#/components/schemas/Show"
+                  - type: object
+                    properties:
+                      id:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - id
+                      - createdAt
+                      - updatedAt
+            required:
+              - message
+              - doc
+    ShowNotFoundResponse:
+      description: Show not found
+    ShowListResponse:
+      description: List of Shows
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              docs:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Show"
+              totalDocs:
+                type: integer
+              limit:
+                type: integer
+              totalPages:
+                type: integer
+              page:
+                type: integer
+              pagingCounter:
+                type: integer
+              hasPrevPage:
+                type: boolean
+              hasNextPage:
+                type: boolean
+              prevPage:
+                type:
+                  - integer
+                  - "null"
+              nextPage:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - docs
+              - totalDocs
+              - limit
+              - totalPages
+              - page
+              - pagingCounter
+              - hasPrevPage
+              - hasNextPage
+              - prevPage
+              - nextPage
+    AboutUsResponse:
+      description: About Us
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AboutUsRead"
+    SiteSettingsResponse:
+      description: Site settings
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SiteSettingsRead"

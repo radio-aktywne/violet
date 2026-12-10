@@ -10,12 +10,12 @@ function getDescription({}: ErrorMetadataUtilityInput = {}) {
 }
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return "Error • violet";
+  return "Błąd • Radio Aktywne";
 }
 
 export default function GlobalError({ reset }: ErrorInput) {
   return (
-    <html lang="en">
+    <html lang="pl">
       <head>
         <title>{getTitle()}</title>
         <meta content={getDescription()} name="description" />

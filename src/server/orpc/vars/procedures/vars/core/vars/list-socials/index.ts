@@ -1,0 +1,1 @@
+export { listSocials } from "./main";

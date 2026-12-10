@@ -1,0 +1,8 @@
+.box {
+  background-color: currentcolor;
+  height: 1em;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  width: 1em;
+}

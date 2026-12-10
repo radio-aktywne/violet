@@ -5,6 +5,48 @@ export type ClientOptions = {
 };
 
 /**
+ * Album
+ */
+export type Album = {
+  id: string;
+  title: string;
+  artist: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  reviewers?: Array<string | MemberReference> | null;
+  url?: string | null;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: "draft" | "published";
+};
+
+/**
  * Article
  */
 export type Article = {
@@ -19,7 +61,12 @@ export type Article = {
    * Set automatically when first published, but can be changed
    */
   publishedAt?: string | null;
+  authors?: Array<string | MemberReference> | null;
   cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   content: {
     root: {
       type: string;
@@ -37,6 +84,26 @@ export type Article = {
   updatedAt: string;
   createdAt: string;
   _status?: "draft" | "published";
+};
+
+/**
+ * Audio
+ */
+export type Audio = {
+  id: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 };
 
 /**
@@ -68,6 +135,236 @@ export type Image = {
       filename?: string | null;
     };
   };
+};
+
+/**
+ * Member
+ */
+export type Member = {
+  id: string;
+  _order?: string | null;
+  name: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Not shown among current members, but links elsewhere still work
+   */
+  former?: boolean | null;
+  role?: string | null;
+  photo?: string | null | Image;
+  bio?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Recording
+ */
+export type Recording = {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  audio: string | Audio;
+  show?: string | null | ShowReference;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Show
+ */
+export type Show = {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * No longer on air
+   */
+  ended?: boolean | null;
+  hosts?: Array<string | MemberReference> | null;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Album query operations
+ */
+export type AlbumQueryOperations = {
+  title?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  artist?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  slug?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  previousSlugs?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  publishedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  url?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  _status?: {
+    equals?: "draft" | "published";
+    not_equals?: "draft" | "published";
+    in?: string;
+    not_in?: string;
+  };
+  reviewers?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+  cover?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+};
+
+/**
+ * Album query conjunction
+ */
+export type AlbumQueryOperationsAnd = {
+  and: Array<
+    AlbumQueryOperations | AlbumQueryOperationsAnd | AlbumQueryOperationsOr
+  >;
+};
+
+/**
+ * Album query disjunction
+ */
+export type AlbumQueryOperationsOr = {
+  or: Array<
+    AlbumQueryOperations | AlbumQueryOperationsAnd | AlbumQueryOperationsOr
+  >;
 };
 
 /**
@@ -134,6 +431,18 @@ export type ArticleQueryOperations = {
     in?: string;
     not_in?: string;
   };
+  authors?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+  cover?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
 };
 
 /**
@@ -155,6 +464,148 @@ export type ArticleQueryOperationsOr = {
     | ArticleQueryOperations
     | ArticleQueryOperationsAnd
     | ArticleQueryOperationsOr
+  >;
+};
+
+/**
+ * Audio query operations
+ */
+export type AudioQueryOperations = {
+  prefix?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  _objectKey?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  url?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  thumbnailURL?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  filename?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  mimeType?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  filesize?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  width?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  height?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  focalX?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+  focalY?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
+};
+
+/**
+ * Audio query conjunction
+ */
+export type AudioQueryOperationsAnd = {
+  and: Array<
+    AudioQueryOperations | AudioQueryOperationsAnd | AudioQueryOperationsOr
+  >;
+};
+
+/**
+ * Audio query disjunction
+ */
+export type AudioQueryOperationsOr = {
+  or: Array<
+    AudioQueryOperations | AudioQueryOperationsAnd | AudioQueryOperationsOr
   >;
 };
 
@@ -309,6 +760,549 @@ export type ImageQueryOperationsOr = {
 };
 
 /**
+ * Member query operations
+ */
+export type MemberQueryOperations = {
+  _order?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  name?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  slug?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  previousSlugs?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  former?: {
+    equals?: boolean;
+    not_equals?: boolean;
+    in?: string;
+    not_in?: string;
+  };
+  role?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  _status?: {
+    equals?: "draft" | "published";
+    not_equals?: "draft" | "published";
+    in?: string;
+    not_in?: string;
+  };
+  photo?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+};
+
+/**
+ * Member query conjunction
+ */
+export type MemberQueryOperationsAnd = {
+  and: Array<
+    MemberQueryOperations | MemberQueryOperationsAnd | MemberQueryOperationsOr
+  >;
+};
+
+/**
+ * Member query disjunction
+ */
+export type MemberQueryOperationsOr = {
+  or: Array<
+    MemberQueryOperations | MemberQueryOperationsAnd | MemberQueryOperationsOr
+  >;
+};
+
+/**
+ * Recording query operations
+ */
+export type RecordingQueryOperations = {
+  title?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  slug?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  previousSlugs?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  publishedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  _status?: {
+    equals?: "draft" | "published";
+    not_equals?: "draft" | "published";
+    in?: string;
+    not_in?: string;
+  };
+  audio?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+  show?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+  cover?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+};
+
+/**
+ * Recording query conjunction
+ */
+export type RecordingQueryOperationsAnd = {
+  and: Array<
+    | RecordingQueryOperations
+    | RecordingQueryOperationsAnd
+    | RecordingQueryOperationsOr
+  >;
+};
+
+/**
+ * Recording query disjunction
+ */
+export type RecordingQueryOperationsOr = {
+  or: Array<
+    | RecordingQueryOperations
+    | RecordingQueryOperationsAnd
+    | RecordingQueryOperationsOr
+  >;
+};
+
+/**
+ * Show query operations
+ */
+export type ShowQueryOperations = {
+  title?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  slug?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  previousSlugs?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  ended?: {
+    equals?: boolean;
+    not_equals?: boolean;
+    in?: string;
+    not_in?: string;
+  };
+  updatedAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  createdAt?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    greater_than?: string;
+    greater_than_equal?: string;
+    less_than?: string;
+    less_than_equal?: string;
+  };
+  _status?: {
+    equals?: "draft" | "published";
+    not_equals?: "draft" | "published";
+    in?: string;
+    not_in?: string;
+  };
+  hosts?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+  cover?: {
+    equals?: string;
+    in?: string;
+    not_equals?: string;
+    not_in?: string;
+  };
+};
+
+/**
+ * Show query conjunction
+ */
+export type ShowQueryOperationsAnd = {
+  and: Array<
+    ShowQueryOperations | ShowQueryOperationsAnd | ShowQueryOperationsOr
+  >;
+};
+
+/**
+ * Show query disjunction
+ */
+export type ShowQueryOperationsOr = {
+  or: Array<
+    ShowQueryOperations | ShowQueryOperationsAnd | ShowQueryOperationsOr
+  >;
+};
+
+/**
+ * About Us (if present)
+ */
+export type AboutUsRead =
+  | {
+      id: string;
+      content?: {
+        root: {
+          type: string;
+          children: Array<{
+            type: string;
+            version: number;
+            [key: string]: unknown;
+          }>;
+          direction: "ltr" | "rtl" | null;
+          format:
+            "left" | "start" | "center" | "right" | "end" | "justify" | "";
+          indent: number;
+          version: number;
+        };
+      } | null;
+      _status?: "draft" | "published";
+      updatedAt?: string | null;
+      createdAt?: string | null;
+    }
+  | {
+      [key: string]: unknown;
+    };
+
+/**
+ * About Us (writable fields)
+ */
+export type AboutUsWrite = {
+  id: string;
+  content?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+  updatedAt?: string | null;
+  createdAt?: string | null;
+};
+
+/**
+ * Site settings (if present)
+ */
+export type SiteSettingsRead =
+  | {
+      id: string;
+      socials?: Array<{
+        name: string;
+        icon: string | Image;
+        url: string;
+        id?: string | null;
+      }> | null;
+      partners?: Array<{
+        name: string;
+        logo: string | Image;
+        url?: string | null;
+        id?: string | null;
+      }> | null;
+      contact?: {
+        emails?: Array<{
+          label: string;
+          email: string;
+          id?: string | null;
+        }> | null;
+        addresses?: Array<{
+          label: string;
+          street: string;
+          details?: string | null;
+          postalCode: string;
+          city: string;
+          country: string;
+          id?: string | null;
+        }> | null;
+      };
+      updatedAt?: string | null;
+      createdAt?: string | null;
+    }
+  | {
+      [key: string]: unknown;
+    };
+
+/**
+ * Site settings (writable fields)
+ */
+export type SiteSettingsWrite = {
+  id: string;
+  socials?: Array<{
+    name: string;
+    icon: string | Image;
+    url: string;
+    id?: string | null;
+  }> | null;
+  partners?: Array<{
+    name: string;
+    logo: string | Image;
+    url?: string | null;
+    id?: string | null;
+  }> | null;
+  contact?: {
+    emails?: Array<{
+      label: string;
+      email: string;
+      id?: string | null;
+    }> | null;
+    addresses?: Array<{
+      label: string;
+      street: string;
+      details?: string | null;
+      postalCode: string;
+      city: string;
+      country: string;
+      id?: string | null;
+    }> | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+};
+
+/**
+ * Member reference
+ */
+export type MemberReference = {
+  id: string;
+  name: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+};
+
+/**
+ * Show reference
+ */
+export type ShowReference = {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+};
+
+/**
+ * Album
+ *
+ * Album
+ */
+export type AlbumRequestBody = {
+  title: string;
+  artist: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  /**
+   * ID of the members
+   */
+  reviewers?: string;
+  url?: string | null;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Album
+ *
+ * Album
+ */
+export type AlbumPatchRequestBody = {
+  title?: string;
+  artist?: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug?: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  /**
+   * ID of the members
+   */
+  reviewers?: string;
+  url?: string | null;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead?: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
  * Article
  *
  * Article
@@ -324,7 +1318,15 @@ export type ArticleRequestBody = {
    * Set automatically when first published, but can be changed
    */
   publishedAt?: string | null;
+  /**
+   * ID of the members
+   */
+  authors?: string;
   cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   content: {
     root: {
       type: string;
@@ -358,7 +1360,15 @@ export type ArticlePatchRequestBody = {
    * Set automatically when first published, but can be changed
    */
   publishedAt?: string | null;
+  /**
+   * ID of the members
+   */
+  authors?: string;
   cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead?: string;
   content?: {
     root: {
       type: string;
@@ -374,6 +1384,44 @@ export type ArticlePatchRequestBody = {
     };
   };
   _status?: "draft" | "published";
+};
+
+/**
+ * Audio
+ *
+ * Audio
+ */
+export type AudioRequestBody = {
+  prefix?: string | null;
+  _objectKey?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+};
+
+/**
+ * Audio
+ *
+ * Audio
+ */
+export type AudioPatchRequestBody = {
+  prefix?: string | null;
+  _objectKey?: string | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 };
 
 /**
@@ -435,6 +1483,438 @@ export type ImagePatchRequestBody = {
     };
   };
 };
+
+/**
+ * Member
+ *
+ * Member
+ */
+export type MemberRequestBody = {
+  _order?: string | null;
+  name: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Not shown among current members, but links elsewhere still work
+   */
+  former?: boolean | null;
+  role?: string | null;
+  photo?: string | null | Image;
+  bio?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Member
+ *
+ * Member
+ */
+export type MemberPatchRequestBody = {
+  _order?: string | null;
+  name?: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug?: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Not shown among current members, but links elsewhere still work
+   */
+  former?: boolean | null;
+  role?: string | null;
+  photo?: string | null | Image;
+  bio?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Recording
+ *
+ * Recording
+ */
+export type RecordingRequestBody = {
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  audio: string | Audio;
+  /**
+   * ID of the shows
+   */
+  show?: string;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Recording
+ *
+ * Recording
+ */
+export type RecordingPatchRequestBody = {
+  title?: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug?: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  audio?: string | Audio;
+  /**
+   * ID of the shows
+   */
+  show?: string;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead?: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Show
+ *
+ * Show
+ */
+export type ShowRequestBody = {
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * No longer on air
+   */
+  ended?: boolean | null;
+  /**
+   * ID of the members
+   */
+  hosts?: string;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * Show
+ *
+ * Show
+ */
+export type ShowPatchRequestBody = {
+  title?: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug?: string;
+  previousSlugs?: Array<string> | null;
+  /**
+   * No longer on air
+   */
+  ended?: boolean | null;
+  /**
+   * ID of the members
+   */
+  hosts?: string;
+  cover?: string | null | Image;
+  /**
+   * A short summary of the content
+   */
+  lead?: string;
+  description?: {
+    root: {
+      type: string;
+      children: Array<{
+        type: string;
+        version: number;
+        [key: string]: unknown;
+      }>;
+      direction: "ltr" | "rtl" | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+  } | null;
+  _status?: "draft" | "published";
+};
+
+/**
+ * About Us
+ */
+export type AboutUsRequestBody = AboutUsWrite;
+
+/**
+ * Site settings
+ */
+export type SiteSettingsRequestBody = SiteSettingsWrite;
+
+export type ListAlbumsRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "title"
+      | "-title"
+      | "artist"
+      | "-artist"
+      | "slug"
+      | "-slug"
+      | "previousSlugs"
+      | "-previousSlugs"
+      | "publishedAt"
+      | "-publishedAt"
+      | "url"
+      | "-url"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt";
+    where?: {
+      [key: string]: unknown;
+    } & (
+      AlbumQueryOperations | AlbumQueryOperationsAnd | AlbumQueryOperationsOr
+    );
+  };
+  url: "/api/albums";
+};
+
+export type ListAlbumsResponses = {
+  /**
+   * List of Albums
+   */
+  200: {
+    docs: Array<Album>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListAlbumsResponse = ListAlbumsResponses[keyof ListAlbumsResponses];
+
+export type CreateAlbumRequest = {
+  /**
+   * Album
+   */
+  body?: AlbumRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/albums";
+};
+
+export type CreateAlbumResponses = {
+  /**
+   * Album object
+   */
+  201: {
+    message: string;
+    doc: Album & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateAlbumResponse =
+  CreateAlbumResponses[keyof CreateAlbumResponses];
+
+export type DeleteAlbumRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Album
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/albums/{id}";
+};
+
+export type DeleteAlbumErrors = {
+  /**
+   * Album not found
+   */
+  404: unknown;
+};
+
+export type DeleteAlbumResponses = {
+  /**
+   * Album object
+   */
+  200: Album;
+};
+
+export type DeleteAlbumResponse =
+  DeleteAlbumResponses[keyof DeleteAlbumResponses];
+
+export type FindAlbumByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Album
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/albums/{id}";
+};
+
+export type FindAlbumByIdResponses = {
+  /**
+   * Album object
+   */
+  200: Album;
+};
+
+export type FindAlbumByIdResponse =
+  FindAlbumByIdResponses[keyof FindAlbumByIdResponses];
+
+export type UpdateAlbumRequest = {
+  /**
+   * Album
+   */
+  body?: AlbumPatchRequestBody;
+  path: {
+    /**
+     * ID of the Album
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/albums/{id}";
+};
+
+export type UpdateAlbumErrors = {
+  /**
+   * Album not found
+   */
+  404: unknown;
+};
+
+export type UpdateAlbumResponses = {
+  /**
+   * Album object
+   */
+  200: Album;
+};
+
+export type UpdateAlbumResponse =
+  UpdateAlbumResponses[keyof UpdateAlbumResponses];
 
 export type ListArticlesRequest = {
   body?: never;
@@ -573,14 +2053,7 @@ export type FindArticleByIdResponses = {
   /**
    * Article object
    */
-  200: {
-    message: string;
-    doc: Article & {
-      id: string;
-      createdAt: string;
-      updatedAt: string;
-    };
-  };
+  200: Article;
 };
 
 export type FindArticleByIdResponse =
@@ -621,6 +2094,196 @@ export type UpdateArticleResponses = {
 
 export type UpdateArticleResponse =
   UpdateArticleResponses[keyof UpdateArticleResponses];
+
+export type ListAudioRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "prefix"
+      | "-prefix"
+      | "_objectKey"
+      | "-_objectKey"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt"
+      | "url"
+      | "-url"
+      | "thumbnailURL"
+      | "-thumbnailURL"
+      | "filename"
+      | "-filename"
+      | "mimeType"
+      | "-mimeType"
+      | "filesize"
+      | "-filesize"
+      | "width"
+      | "-width"
+      | "height"
+      | "-height"
+      | "focalX"
+      | "-focalX"
+      | "focalY"
+      | "-focalY";
+    where?: {
+      [key: string]: unknown;
+    } & (
+      AudioQueryOperations | AudioQueryOperationsAnd | AudioQueryOperationsOr
+    );
+  };
+  url: "/api/audio";
+};
+
+export type ListAudioResponses = {
+  /**
+   * List of Audio
+   */
+  200: {
+    docs: Array<Audio>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListAudioResponse = ListAudioResponses[keyof ListAudioResponses];
+
+export type CreateAudioRequest = {
+  /**
+   * Audio
+   */
+  body?: AudioRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/audio";
+};
+
+export type CreateAudioResponses = {
+  /**
+   * Audio object
+   */
+  201: {
+    message: string;
+    doc: Audio & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateAudioResponse =
+  CreateAudioResponses[keyof CreateAudioResponses];
+
+export type DeleteAudioRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Audio
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/audio/{id}";
+};
+
+export type DeleteAudioErrors = {
+  /**
+   * Audio not found
+   */
+  404: unknown;
+};
+
+export type DeleteAudioResponses = {
+  /**
+   * Audio object
+   */
+  200: Audio;
+};
+
+export type DeleteAudioResponse =
+  DeleteAudioResponses[keyof DeleteAudioResponses];
+
+export type FindAudioByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Audio
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/audio/{id}";
+};
+
+export type FindAudioByIdResponses = {
+  /**
+   * Audio object
+   */
+  200: Audio;
+};
+
+export type FindAudioByIdResponse =
+  FindAudioByIdResponses[keyof FindAudioByIdResponses];
+
+export type UpdateAudioRequest = {
+  /**
+   * Audio
+   */
+  body?: AudioPatchRequestBody;
+  path: {
+    /**
+     * ID of the Audio
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/audio/{id}";
+};
+
+export type UpdateAudioErrors = {
+  /**
+   * Audio not found
+   */
+  404: unknown;
+};
+
+export type UpdateAudioResponses = {
+  /**
+   * Audio object
+   */
+  200: Audio;
+};
+
+export type UpdateAudioResponse =
+  UpdateAudioResponses[keyof UpdateAudioResponses];
 
 export type ListImagesRequest = {
   body?: never;
@@ -772,14 +2435,7 @@ export type FindImageByIdResponses = {
   /**
    * Image object
    */
-  200: {
-    message: string;
-    doc: Image & {
-      id: string;
-      createdAt: string;
-      updatedAt: string;
-    };
-  };
+  200: Image;
 };
 
 export type FindImageByIdResponse =
@@ -820,3 +2476,612 @@ export type UpdateImageResponses = {
 
 export type UpdateImageResponse =
   UpdateImageResponses[keyof UpdateImageResponses];
+
+export type ListMembersRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "_order"
+      | "-_order"
+      | "name"
+      | "-name"
+      | "slug"
+      | "-slug"
+      | "previousSlugs"
+      | "-previousSlugs"
+      | "role"
+      | "-role"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt";
+    where?: {
+      [key: string]: unknown;
+    } & (
+      MemberQueryOperations | MemberQueryOperationsAnd | MemberQueryOperationsOr
+    );
+  };
+  url: "/api/members";
+};
+
+export type ListMembersResponses = {
+  /**
+   * List of Members
+   */
+  200: {
+    docs: Array<Member>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListMembersResponse =
+  ListMembersResponses[keyof ListMembersResponses];
+
+export type CreateMemberRequest = {
+  /**
+   * Member
+   */
+  body?: MemberRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/members";
+};
+
+export type CreateMemberResponses = {
+  /**
+   * Member object
+   */
+  201: {
+    message: string;
+    doc: Member & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateMemberResponse =
+  CreateMemberResponses[keyof CreateMemberResponses];
+
+export type DeleteMemberRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Member
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/members/{id}";
+};
+
+export type DeleteMemberErrors = {
+  /**
+   * Member not found
+   */
+  404: unknown;
+};
+
+export type DeleteMemberResponses = {
+  /**
+   * Member object
+   */
+  200: Member;
+};
+
+export type DeleteMemberResponse =
+  DeleteMemberResponses[keyof DeleteMemberResponses];
+
+export type FindMemberByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Member
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/members/{id}";
+};
+
+export type FindMemberByIdResponses = {
+  /**
+   * Member object
+   */
+  200: Member;
+};
+
+export type FindMemberByIdResponse =
+  FindMemberByIdResponses[keyof FindMemberByIdResponses];
+
+export type UpdateMemberRequest = {
+  /**
+   * Member
+   */
+  body?: MemberPatchRequestBody;
+  path: {
+    /**
+     * ID of the Member
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/members/{id}";
+};
+
+export type UpdateMemberErrors = {
+  /**
+   * Member not found
+   */
+  404: unknown;
+};
+
+export type UpdateMemberResponses = {
+  /**
+   * Member object
+   */
+  200: Member;
+};
+
+export type UpdateMemberResponse =
+  UpdateMemberResponses[keyof UpdateMemberResponses];
+
+export type ListRecordingsRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "title"
+      | "-title"
+      | "slug"
+      | "-slug"
+      | "previousSlugs"
+      | "-previousSlugs"
+      | "publishedAt"
+      | "-publishedAt"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt";
+    where?: {
+      [key: string]: unknown;
+    } & (
+      | RecordingQueryOperations
+      | RecordingQueryOperationsAnd
+      | RecordingQueryOperationsOr
+    );
+  };
+  url: "/api/recordings";
+};
+
+export type ListRecordingsResponses = {
+  /**
+   * List of Recordings
+   */
+  200: {
+    docs: Array<Recording>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListRecordingsResponse =
+  ListRecordingsResponses[keyof ListRecordingsResponses];
+
+export type CreateRecordingRequest = {
+  /**
+   * Recording
+   */
+  body?: RecordingRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/recordings";
+};
+
+export type CreateRecordingResponses = {
+  /**
+   * Recording object
+   */
+  201: {
+    message: string;
+    doc: Recording & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateRecordingResponse =
+  CreateRecordingResponses[keyof CreateRecordingResponses];
+
+export type DeleteRecordingRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Recording
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/recordings/{id}";
+};
+
+export type DeleteRecordingErrors = {
+  /**
+   * Recording not found
+   */
+  404: unknown;
+};
+
+export type DeleteRecordingResponses = {
+  /**
+   * Recording object
+   */
+  200: Recording;
+};
+
+export type DeleteRecordingResponse =
+  DeleteRecordingResponses[keyof DeleteRecordingResponses];
+
+export type FindRecordingByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Recording
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/recordings/{id}";
+};
+
+export type FindRecordingByIdResponses = {
+  /**
+   * Recording object
+   */
+  200: Recording;
+};
+
+export type FindRecordingByIdResponse =
+  FindRecordingByIdResponses[keyof FindRecordingByIdResponses];
+
+export type UpdateRecordingRequest = {
+  /**
+   * Recording
+   */
+  body?: RecordingPatchRequestBody;
+  path: {
+    /**
+     * ID of the Recording
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/recordings/{id}";
+};
+
+export type UpdateRecordingErrors = {
+  /**
+   * Recording not found
+   */
+  404: unknown;
+};
+
+export type UpdateRecordingResponses = {
+  /**
+   * Recording object
+   */
+  200: Recording;
+};
+
+export type UpdateRecordingResponse =
+  UpdateRecordingResponses[keyof UpdateRecordingResponses];
+
+export type ListShowsRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    page?: number;
+    limit?: number;
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+    sort?:
+      | "title"
+      | "-title"
+      | "slug"
+      | "-slug"
+      | "previousSlugs"
+      | "-previousSlugs"
+      | "updatedAt"
+      | "-updatedAt"
+      | "createdAt"
+      | "-createdAt";
+    where?: {
+      [key: string]: unknown;
+    } & (ShowQueryOperations | ShowQueryOperationsAnd | ShowQueryOperationsOr);
+  };
+  url: "/api/shows";
+};
+
+export type ListShowsResponses = {
+  /**
+   * List of Shows
+   */
+  200: {
+    docs: Array<Show>;
+    totalDocs: number;
+    limit: number;
+    totalPages: number;
+    page: number;
+    pagingCounter: number;
+    hasPrevPage: boolean;
+    hasNextPage: boolean;
+    prevPage: number | null;
+    nextPage: number | null;
+  };
+};
+
+export type ListShowsResponse = ListShowsResponses[keyof ListShowsResponses];
+
+export type CreateShowRequest = {
+  /**
+   * Show
+   */
+  body?: ShowRequestBody;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+  };
+  url: "/api/shows";
+};
+
+export type CreateShowResponses = {
+  /**
+   * Show object
+   */
+  201: {
+    message: string;
+    doc: Show & {
+      id: string;
+      createdAt: string;
+      updatedAt: string;
+    };
+  };
+};
+
+export type CreateShowResponse = CreateShowResponses[keyof CreateShowResponses];
+
+export type DeleteShowRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Show
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/shows/{id}";
+};
+
+export type DeleteShowErrors = {
+  /**
+   * Show not found
+   */
+  404: unknown;
+};
+
+export type DeleteShowResponses = {
+  /**
+   * Show object
+   */
+  200: Show;
+};
+
+export type DeleteShowResponse = DeleteShowResponses[keyof DeleteShowResponses];
+
+export type FindShowByIdRequest = {
+  body?: never;
+  path: {
+    /**
+     * ID of the Show
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/shows/{id}";
+};
+
+export type FindShowByIdResponses = {
+  /**
+   * Show object
+   */
+  200: Show;
+};
+
+export type FindShowByIdResponse =
+  FindShowByIdResponses[keyof FindShowByIdResponses];
+
+export type UpdateShowRequest = {
+  /**
+   * Show
+   */
+  body?: ShowPatchRequestBody;
+  path: {
+    /**
+     * ID of the Show
+     */
+    id: string;
+  };
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/shows/{id}";
+};
+
+export type UpdateShowErrors = {
+  /**
+   * Show not found
+   */
+  404: unknown;
+};
+
+export type UpdateShowResponses = {
+  /**
+   * Show object
+   */
+  200: Show;
+};
+
+export type UpdateShowResponse = UpdateShowResponses[keyof UpdateShowResponses];
+
+export type GetApiGlobalsAboutRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/globals/about";
+};
+
+export type GetApiGlobalsAboutResponses = {
+  /**
+   * About Us
+   */
+  200: AboutUsRead;
+};
+
+export type GetApiGlobalsAboutResponse =
+  GetApiGlobalsAboutResponses[keyof GetApiGlobalsAboutResponses];
+
+export type PostApiGlobalsAboutRequest = {
+  /**
+   * About Us
+   */
+  body?: AboutUsRequestBody;
+  path?: never;
+  query?: never;
+  url: "/api/globals/about";
+};
+
+export type PostApiGlobalsAboutResponses = {
+  /**
+   * About Us
+   */
+  200: AboutUsRead;
+};
+
+export type PostApiGlobalsAboutResponse =
+  PostApiGlobalsAboutResponses[keyof PostApiGlobalsAboutResponses];
+
+export type GetApiGlobalsSettingsRequest = {
+  body?: never;
+  path?: never;
+  query?: {
+    depth?: number;
+    locale?: string;
+    "fallback-locale"?: string;
+  };
+  url: "/api/globals/settings";
+};
+
+export type GetApiGlobalsSettingsResponses = {
+  /**
+   * Site settings
+   */
+  200: SiteSettingsRead;
+};
+
+export type GetApiGlobalsSettingsResponse =
+  GetApiGlobalsSettingsResponses[keyof GetApiGlobalsSettingsResponses];
+
+export type PostApiGlobalsSettingsRequest = {
+  /**
+   * Site settings
+   */
+  body?: SiteSettingsRequestBody;
+  path?: never;
+  query?: never;
+  url: "/api/globals/settings";
+};
+
+export type PostApiGlobalsSettingsResponses = {
+  /**
+   * Site settings
+   */
+  200: SiteSettingsRead;
+};
+
+export type PostApiGlobalsSettingsResponse =
+  PostApiGlobalsSettingsResponses[keyof PostApiGlobalsSettingsResponses];
