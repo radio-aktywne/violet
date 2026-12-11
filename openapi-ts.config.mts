@@ -54,6 +54,18 @@ export default defineConfig(
         plugins: [
           // Generate types
           {
+            $resolvers: {
+              // Allow streams for binary strings, used by streamed bodies
+              string: (ctx) =>
+                ctx.schema.format === "binary"
+                  ? ctx.$.type.or(
+                      ctx.$.type("Blob"),
+                      ctx.$.type("File"),
+                      ctx.$.type("ReadableStream"),
+                    )
+                  : undefined,
+            },
+
             definitions: {
               name: "{{name}}",
             },
@@ -87,6 +99,29 @@ export default defineConfig(
                       .attr("looseObject")
                       .call(ctx.nodes.shape(ctx))
                   : undefined,
+
+              // Accept any value for binary strings
+              string: (ctx) =>
+                ctx.schema.format === "binary"
+                  ? ctx.$(ctx.plugin.imports.z).attr("unknown").call()
+                  : undefined,
+
+              validator: {
+                // Skip headers in request validation
+                request: (ctx) =>
+                  ctx.operation.parameters?.header
+                    ? ctx
+                        .$(ctx.symbols.schema)
+                        .attr("omit")
+                        .call(
+                          ctx.$.object().prop("headers", ctx.$.literal(true)),
+                        )
+                        .attr("parseAsync")
+                        .call("data")
+                        .await()
+                        .return()
+                    : undefined,
+              },
             },
 
             // Use PascalCase for schema names

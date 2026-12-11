@@ -29,11 +29,12 @@ msgstr "/articles"
 msgid "/articles/[slug]"
 msgstr "/articles/[slug]"
 
-#: src/client/example/components/example-widget/main.tsx:50
+#: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
-#: src/client/core/components/list-articles-widget/main.tsx:63
+#: src/client/core/components/list-articles-widget/main.tsx:58
 msgid "Articles"
 msgstr "Articles"
 
@@ -45,7 +46,9 @@ msgstr "Articles • violet"
 msgid "Enter some value"
 msgstr "Enter some value"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:17
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:20
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:23
 msgid "Error"
 msgstr "Error"
 
@@ -53,16 +56,28 @@ msgstr "Error"
 msgid "Error • violet"
 msgstr "Error • violet"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
-msgid "Info"
-msgstr "Info"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:19
+msgid "Error 404"
+msgstr "Error 404"
 
-#: src/client/example/components/example-widget/main.tsx:39
-#: src/client/example/components/example-widget/main.tsx:60
+#: src/client/example/components/example-widget/main.tsx:71
+msgid "Example"
+msgstr "Example"
+
+#: src/client/example/components/example-widget/main.tsx:73
+msgid "Form"
+msgstr "Form"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:35
+msgid "Home page"
+msgstr "Home page"
+
+#: src/client/example/components/example-widget/main.tsx:40
+#: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
 msgstr "Invalid input"
 
-#: src/client/core/components/list-articles-widget/main.tsx:67
+#: src/client/core/components/list-articles-widget/main.tsx:62
 msgid "No articles"
 msgstr "No articles"
 
@@ -70,15 +85,15 @@ msgstr "No articles"
 msgid "Not Found • violet"
 msgstr "Not Found • violet"
 
-#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:30
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:32
 msgid "Retry"
 msgstr "Retry"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:27
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
@@ -86,17 +101,13 @@ msgstr "Something went wrong"
 msgid "Submit"
 msgstr "Submit"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:62
-msgid "Success"
-msgstr "Success"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:27
+msgid "This page doesn't exist"
+msgstr "This page doesn't exist"
 
 #: src/app/(root)/layout.tsx:43
 msgid "violet"
 msgstr "violet"
-
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
-msgid "Warning"
-msgstr "Warning"
 
 #: src/app/(root)/layout.tsx:37
 msgid "Website public app 🌐"
