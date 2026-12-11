@@ -8,52 +8,178 @@ import type {
   TDataShape,
 } from "./client";
 import {
+  CreateAlbumRequestSchema,
+  CreateAlbumResponseSchema,
   CreateArticleRequestSchema,
   CreateArticleResponseSchema,
+  CreateAudioRequestSchema,
+  CreateAudioResponseSchema,
   CreateImageRequestSchema,
   CreateImageResponseSchema,
+  CreateMemberRequestSchema,
+  CreateMemberResponseSchema,
+  CreateRecordingRequestSchema,
+  CreateRecordingResponseSchema,
+  CreateShowRequestSchema,
+  CreateShowResponseSchema,
+  DeleteAlbumRequestSchema,
+  DeleteAlbumResponseSchema,
   DeleteArticleRequestSchema,
   DeleteArticleResponseSchema,
+  DeleteAudioRequestSchema,
+  DeleteAudioResponseSchema,
   DeleteImageRequestSchema,
   DeleteImageResponseSchema,
+  DeleteMemberRequestSchema,
+  DeleteMemberResponseSchema,
+  DeleteRecordingRequestSchema,
+  DeleteRecordingResponseSchema,
+  DeleteShowRequestSchema,
+  DeleteShowResponseSchema,
+  FindAlbumByIdRequestSchema,
+  FindAlbumByIdResponseSchema,
   FindArticleByIdRequestSchema,
   FindArticleByIdResponseSchema,
+  FindAudioByIdRequestSchema,
+  FindAudioByIdResponseSchema,
   FindImageByIdRequestSchema,
   FindImageByIdResponseSchema,
+  FindMemberByIdRequestSchema,
+  FindMemberByIdResponseSchema,
+  FindRecordingByIdRequestSchema,
+  FindRecordingByIdResponseSchema,
+  FindShowByIdRequestSchema,
+  FindShowByIdResponseSchema,
+  GetApiGlobalsAboutRequestSchema,
+  GetApiGlobalsAboutResponseSchema,
+  GetApiGlobalsSettingsRequestSchema,
+  GetApiGlobalsSettingsResponseSchema,
+  ListAlbumsRequestSchema,
+  ListAlbumsResponseSchema,
   ListArticlesRequestSchema,
   ListArticlesResponseSchema,
+  ListAudioRequestSchema,
+  ListAudioResponseSchema,
   ListImagesRequestSchema,
   ListImagesResponseSchema,
+  ListMembersRequestSchema,
+  ListMembersResponseSchema,
+  ListRecordingsRequestSchema,
+  ListRecordingsResponseSchema,
+  ListShowsRequestSchema,
+  ListShowsResponseSchema,
+  PostApiGlobalsAboutRequestSchema,
+  PostApiGlobalsAboutResponseSchema,
+  PostApiGlobalsSettingsRequestSchema,
+  PostApiGlobalsSettingsResponseSchema,
+  UpdateAlbumRequestSchema,
+  UpdateAlbumResponseSchema,
   UpdateArticleRequestSchema,
   UpdateArticleResponseSchema,
+  UpdateAudioRequestSchema,
+  UpdateAudioResponseSchema,
   UpdateImageRequestSchema,
   UpdateImageResponseSchema,
+  UpdateMemberRequestSchema,
+  UpdateMemberResponseSchema,
+  UpdateRecordingRequestSchema,
+  UpdateRecordingResponseSchema,
+  UpdateShowRequestSchema,
+  UpdateShowResponseSchema,
 } from "./schemas";
 import type {
+  CreateAlbumRequest,
+  CreateAlbumResponses,
   CreateArticleRequest,
   CreateArticleResponses,
+  CreateAudioRequest,
+  CreateAudioResponses,
   CreateImageRequest,
   CreateImageResponses,
+  CreateMemberRequest,
+  CreateMemberResponses,
+  CreateRecordingRequest,
+  CreateRecordingResponses,
+  CreateShowRequest,
+  CreateShowResponses,
+  DeleteAlbumErrors,
+  DeleteAlbumRequest,
+  DeleteAlbumResponses,
   DeleteArticleErrors,
   DeleteArticleRequest,
   DeleteArticleResponses,
+  DeleteAudioErrors,
+  DeleteAudioRequest,
+  DeleteAudioResponses,
   DeleteImageErrors,
   DeleteImageRequest,
   DeleteImageResponses,
+  DeleteMemberErrors,
+  DeleteMemberRequest,
+  DeleteMemberResponses,
+  DeleteRecordingErrors,
+  DeleteRecordingRequest,
+  DeleteRecordingResponses,
+  DeleteShowErrors,
+  DeleteShowRequest,
+  DeleteShowResponses,
+  FindAlbumByIdRequest,
+  FindAlbumByIdResponses,
   FindArticleByIdRequest,
   FindArticleByIdResponses,
+  FindAudioByIdRequest,
+  FindAudioByIdResponses,
   FindImageByIdRequest,
   FindImageByIdResponses,
+  FindMemberByIdRequest,
+  FindMemberByIdResponses,
+  FindRecordingByIdRequest,
+  FindRecordingByIdResponses,
+  FindShowByIdRequest,
+  FindShowByIdResponses,
+  GetApiGlobalsAboutRequest,
+  GetApiGlobalsAboutResponses,
+  GetApiGlobalsSettingsRequest,
+  GetApiGlobalsSettingsResponses,
+  ListAlbumsRequest,
+  ListAlbumsResponses,
   ListArticlesRequest,
   ListArticlesResponses,
+  ListAudioRequest,
+  ListAudioResponses,
   ListImagesRequest,
   ListImagesResponses,
+  ListMembersRequest,
+  ListMembersResponses,
+  ListRecordingsRequest,
+  ListRecordingsResponses,
+  ListShowsRequest,
+  ListShowsResponses,
+  PostApiGlobalsAboutRequest,
+  PostApiGlobalsAboutResponses,
+  PostApiGlobalsSettingsRequest,
+  PostApiGlobalsSettingsResponses,
+  UpdateAlbumErrors,
+  UpdateAlbumRequest,
+  UpdateAlbumResponses,
   UpdateArticleErrors,
   UpdateArticleRequest,
   UpdateArticleResponses,
+  UpdateAudioErrors,
+  UpdateAudioRequest,
+  UpdateAudioResponses,
   UpdateImageErrors,
   UpdateImageRequest,
   UpdateImageResponses,
+  UpdateMemberErrors,
+  UpdateMemberRequest,
+  UpdateMemberResponses,
+  UpdateRecordingErrors,
+  UpdateRecordingRequest,
+  UpdateRecordingResponses,
+  UpdateShowErrors,
+  UpdateShowRequest,
+  UpdateShowResponses,
 } from "./types";
 
 export type Options<
@@ -109,6 +235,119 @@ export class Sdk extends HeyApiClient {
   constructor(args: { client: Client; key?: string }) {
     super(args);
     Sdk.__registry.set(this, args.key);
+  }
+
+  /**
+   * Retrieve a list of Albums
+   */
+  public listAlbums<ThrowOnError extends boolean = false>(
+    options?: Options<ListAlbumsRequest, ThrowOnError>,
+  ): RequestResult<ListAlbumsResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListAlbumsResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListAlbumsRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListAlbumsResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/albums",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Album
+   */
+  public createAlbum<ThrowOnError extends boolean = false>(
+    options?: Options<CreateAlbumRequest, ThrowOnError>,
+  ): RequestResult<CreateAlbumResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateAlbumResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateAlbumRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateAlbumResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/albums",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Album
+   */
+  public deleteAlbum<ThrowOnError extends boolean = false>(
+    options: Options<DeleteAlbumRequest, ThrowOnError>,
+  ): RequestResult<DeleteAlbumResponses, DeleteAlbumErrors, ThrowOnError> {
+    return (options.client ?? this.client).delete<
+      DeleteAlbumResponses,
+      DeleteAlbumErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteAlbumRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteAlbumResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/albums/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Album by ID
+   */
+  public findAlbumById<ThrowOnError extends boolean = false>(
+    options: Options<FindAlbumByIdRequest, ThrowOnError>,
+  ): RequestResult<FindAlbumByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindAlbumByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindAlbumByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindAlbumByIdResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/albums/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Album
+   */
+  public updateAlbum<ThrowOnError extends boolean = false>(
+    options: Options<UpdateAlbumRequest, ThrowOnError>,
+  ): RequestResult<UpdateAlbumResponses, UpdateAlbumErrors, ThrowOnError> {
+    return (options.client ?? this.client).patch<
+      UpdateAlbumResponses,
+      UpdateAlbumErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateAlbumRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateAlbumResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/albums/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
   }
 
   /**
@@ -225,6 +464,117 @@ export class Sdk extends HeyApiClient {
   }
 
   /**
+   * Retrieve a list of Audio
+   */
+  public listAudio<ThrowOnError extends boolean = false>(
+    options?: Options<ListAudioRequest, ThrowOnError>,
+  ): RequestResult<ListAudioResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListAudioResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListAudioRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListAudioResponseSchema.parseAsync(data),
+      url: "/api/audio",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Audio
+   */
+  public createAudio<ThrowOnError extends boolean = false>(
+    options?: Options<CreateAudioRequest, ThrowOnError>,
+  ): RequestResult<CreateAudioResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateAudioResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateAudioRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateAudioResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/audio",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Audio
+   */
+  public deleteAudio<ThrowOnError extends boolean = false>(
+    options: Options<DeleteAudioRequest, ThrowOnError>,
+  ): RequestResult<DeleteAudioResponses, DeleteAudioErrors, ThrowOnError> {
+    return (options.client ?? this.client).delete<
+      DeleteAudioResponses,
+      DeleteAudioErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteAudioRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteAudioResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/audio/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Audio by ID
+   */
+  public findAudioById<ThrowOnError extends boolean = false>(
+    options: Options<FindAudioByIdRequest, ThrowOnError>,
+  ): RequestResult<FindAudioByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindAudioByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindAudioByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindAudioByIdResponseSchema.parseAsync(data),
+      url: "/api/audio/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Audio
+   */
+  public updateAudio<ThrowOnError extends boolean = false>(
+    options: Options<UpdateAudioRequest, ThrowOnError>,
+  ): RequestResult<UpdateAudioResponses, UpdateAudioErrors, ThrowOnError> {
+    return (options.client ?? this.client).patch<
+      UpdateAudioResponses,
+      UpdateAudioErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateAudioRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateAudioResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/audio/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
+  }
+
+  /**
    * Retrieve a list of Images
    */
   public listImages<ThrowOnError extends boolean = false>(
@@ -331,6 +681,444 @@ export class Sdk extends HeyApiClient {
       headers: {
         "Content-Type": "application/json",
         ...options.headers,
+      },
+    });
+  }
+
+  /**
+   * Retrieve a list of Members
+   */
+  public listMembers<ThrowOnError extends boolean = false>(
+    options?: Options<ListMembersRequest, ThrowOnError>,
+  ): RequestResult<ListMembersResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListMembersResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListMembersRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListMembersResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/members",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Member
+   */
+  public createMember<ThrowOnError extends boolean = false>(
+    options?: Options<CreateMemberRequest, ThrowOnError>,
+  ): RequestResult<CreateMemberResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateMemberResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateMemberRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateMemberResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/members",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Member
+   */
+  public deleteMember<ThrowOnError extends boolean = false>(
+    options: Options<DeleteMemberRequest, ThrowOnError>,
+  ): RequestResult<DeleteMemberResponses, DeleteMemberErrors, ThrowOnError> {
+    return (options.client ?? this.client).delete<
+      DeleteMemberResponses,
+      DeleteMemberErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteMemberRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteMemberResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/members/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Member by ID
+   */
+  public findMemberById<ThrowOnError extends boolean = false>(
+    options: Options<FindMemberByIdRequest, ThrowOnError>,
+  ): RequestResult<FindMemberByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindMemberByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindMemberByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindMemberByIdResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/members/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Member
+   */
+  public updateMember<ThrowOnError extends boolean = false>(
+    options: Options<UpdateMemberRequest, ThrowOnError>,
+  ): RequestResult<UpdateMemberResponses, UpdateMemberErrors, ThrowOnError> {
+    return (options.client ?? this.client).patch<
+      UpdateMemberResponses,
+      UpdateMemberErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateMemberRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateMemberResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/members/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
+  }
+
+  /**
+   * Retrieve a list of Recordings
+   */
+  public listRecordings<ThrowOnError extends boolean = false>(
+    options?: Options<ListRecordingsRequest, ThrowOnError>,
+  ): RequestResult<ListRecordingsResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListRecordingsResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListRecordingsRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListRecordingsResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/recordings",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Recording
+   */
+  public createRecording<ThrowOnError extends boolean = false>(
+    options?: Options<CreateRecordingRequest, ThrowOnError>,
+  ): RequestResult<CreateRecordingResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateRecordingResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateRecordingRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateRecordingResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/recordings",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Recording
+   */
+  public deleteRecording<ThrowOnError extends boolean = false>(
+    options: Options<DeleteRecordingRequest, ThrowOnError>,
+  ): RequestResult<
+    DeleteRecordingResponses,
+    DeleteRecordingErrors,
+    ThrowOnError
+  > {
+    return (options.client ?? this.client).delete<
+      DeleteRecordingResponses,
+      DeleteRecordingErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteRecordingRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteRecordingResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/recordings/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Recording by ID
+   */
+  public findRecordingById<ThrowOnError extends boolean = false>(
+    options: Options<FindRecordingByIdRequest, ThrowOnError>,
+  ): RequestResult<FindRecordingByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindRecordingByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindRecordingByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindRecordingByIdResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/recordings/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Recording
+   */
+  public updateRecording<ThrowOnError extends boolean = false>(
+    options: Options<UpdateRecordingRequest, ThrowOnError>,
+  ): RequestResult<
+    UpdateRecordingResponses,
+    UpdateRecordingErrors,
+    ThrowOnError
+  > {
+    return (options.client ?? this.client).patch<
+      UpdateRecordingResponses,
+      UpdateRecordingErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateRecordingRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateRecordingResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/recordings/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
+  }
+
+  /**
+   * Retrieve a list of Shows
+   */
+  public listShows<ThrowOnError extends boolean = false>(
+    options?: Options<ListShowsRequest, ThrowOnError>,
+  ): RequestResult<ListShowsResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      ListShowsResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await ListShowsRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await ListShowsResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/shows",
+      ...options,
+    });
+  }
+
+  /**
+   * Create a new Show
+   */
+  public createShow<ThrowOnError extends boolean = false>(
+    options?: Options<CreateShowRequest, ThrowOnError>,
+  ): RequestResult<CreateShowResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      CreateShowResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await CreateShowRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await CreateShowResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/shows",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Delete a Show
+   */
+  public deleteShow<ThrowOnError extends boolean = false>(
+    options: Options<DeleteShowRequest, ThrowOnError>,
+  ): RequestResult<DeleteShowResponses, DeleteShowErrors, ThrowOnError> {
+    return (options.client ?? this.client).delete<
+      DeleteShowResponses,
+      DeleteShowErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await DeleteShowRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await DeleteShowResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/shows/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Find a Show by ID
+   */
+  public findShowById<ThrowOnError extends boolean = false>(
+    options: Options<FindShowByIdRequest, ThrowOnError>,
+  ): RequestResult<FindShowByIdResponses, unknown, ThrowOnError> {
+    return (options.client ?? this.client).get<
+      FindShowByIdResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await FindShowByIdRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await FindShowByIdResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/shows/{id}",
+      ...options,
+    });
+  }
+
+  /**
+   * Update a Show
+   */
+  public updateShow<ThrowOnError extends boolean = false>(
+    options: Options<UpdateShowRequest, ThrowOnError>,
+  ): RequestResult<UpdateShowResponses, UpdateShowErrors, ThrowOnError> {
+    return (options.client ?? this.client).patch<
+      UpdateShowResponses,
+      UpdateShowErrors,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await UpdateShowRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await UpdateShowResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/shows/{id}",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
+  }
+
+  /**
+   * Get the About Us
+   */
+  public getApiGlobalsAbout<ThrowOnError extends boolean = false>(
+    options?: Options<GetApiGlobalsAboutRequest, ThrowOnError>,
+  ): RequestResult<GetApiGlobalsAboutResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      GetApiGlobalsAboutResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await GetApiGlobalsAboutRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await GetApiGlobalsAboutResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/globals/about",
+      ...options,
+    });
+  }
+
+  /**
+   * Update the About Us
+   */
+  public postApiGlobalsAbout<ThrowOnError extends boolean = false>(
+    options?: Options<PostApiGlobalsAboutRequest, ThrowOnError>,
+  ): RequestResult<PostApiGlobalsAboutResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      PostApiGlobalsAboutResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await PostApiGlobalsAboutRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await PostApiGlobalsAboutResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/globals/about",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Get the Site settings
+   */
+  public getApiGlobalsSettings<ThrowOnError extends boolean = false>(
+    options?: Options<GetApiGlobalsSettingsRequest, ThrowOnError>,
+  ): RequestResult<GetApiGlobalsSettingsResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).get<
+      GetApiGlobalsSettingsResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await GetApiGlobalsSettingsRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await GetApiGlobalsSettingsResponseSchema.parseAsync(data),
+      url: "/api/globals/settings",
+      ...options,
+    });
+  }
+
+  /**
+   * Update the Site settings
+   */
+  public postApiGlobalsSettings<ThrowOnError extends boolean = false>(
+    options?: Options<PostApiGlobalsSettingsRequest, ThrowOnError>,
+  ): RequestResult<PostApiGlobalsSettingsResponses, unknown, ThrowOnError> {
+    return (options?.client ?? this.client).post<
+      PostApiGlobalsSettingsResponses,
+      unknown,
+      ThrowOnError
+    >({
+      requestValidator: async (data) =>
+        await PostApiGlobalsSettingsRequestSchema.parseAsync(data),
+      responseValidator: async (data) =>
+        await PostApiGlobalsSettingsResponseSchema.parseAsync(data),
+      security: [{ scheme: "bearer", type: "http" }],
+      url: "/api/globals/settings",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options?.headers,
       },
     });
   }

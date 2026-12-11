@@ -17,7 +17,7 @@ async function getTitle({}: PageMetadataUtilityInput<
   typeof Schemas.Path,
   typeof Schemas.Query
 >) {
-  return msg({ message: "Articles • violet" });
+  return msg({ message: "Articles • Radio Aktywne" });
 }
 
 export async function generateMetadata({

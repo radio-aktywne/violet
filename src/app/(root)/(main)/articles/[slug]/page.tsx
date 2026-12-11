@@ -43,7 +43,7 @@ async function getTitle({
 
   const title = article.title;
 
-  return msg({ message: `${title} • violet` });
+  return msg({ message: `${title} • Radio Aktywne` });
 }
 
 export async function generateMetadata({

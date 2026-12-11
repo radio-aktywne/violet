@@ -1,0 +1,25 @@
+"use client";
+
+import { msg } from "@lingui/core/macro";
+import { NavLink } from "@mantine/core";
+
+import type { NavigationWidgetInput } from "./types";
+
+import { useLocalization } from "../../../localization/hooks/use-localization";
+import { LocalizedLink } from "../../../routing/components/localized-link";
+import { useDelocalizedPathname } from "../../../routing/hooks/use-delocalized-pathname";
+
+export function NavigationWidget({}: NavigationWidgetInput) {
+  const { localization } = useLocalization();
+  const { pathname } = useDelocalizedPathname();
+
+  return (
+    <NavLink
+      active={pathname.startsWith("/articles")}
+      color="ra-orange"
+      component={LocalizedLink}
+      href="/articles"
+      label={localization.localize(msg({ message: "Articles" }))}
+    />
+  );
+}

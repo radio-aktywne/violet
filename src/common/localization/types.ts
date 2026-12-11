@@ -1,10 +1,10 @@
 import type { I18n } from "@lingui/core";
 
-export type DayjsLocaleData = typeof import("dayjs/locale/en");
+export type DayjsLocaleData = typeof import("dayjs/locale/pl");
 
-export type LinguiLocaleData = typeof import("./locales/en.po");
+export type LinguiLocaleData = typeof import("./locales/pl.po");
 
-export type ZodLocaleData = ReturnType<typeof import("zod/locales").en>;
+export type ZodLocaleData = ReturnType<typeof import("zod/locales").pl>;
 
 export type LocaleData = {
   dayjs: DayjsLocaleData;
@@ -14,4 +14,4 @@ export type LocaleData = {
 
 export type Lingui = I18n;
 
-export type SupportedLocale = "en" | "pl";
+export type SupportedLocale = "pl";
