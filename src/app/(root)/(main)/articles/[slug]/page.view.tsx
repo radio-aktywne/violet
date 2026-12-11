@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import type { PageViewInput } from "../../../../types";
 import type { Schemas } from "./schemas";
 
-import { ArticleWidget } from "../../../../../client/core/components/article-widget";
 import { isOrpcDefinedError } from "../../../../../common/orpc/lib/is-orpc-defined-error";
+import { ArticleWidget } from "../../../../../isomorphic/core/components/article-widget";
+import { getOriginalRequestUrl } from "../../../../../server/generic/lib/get-original-request-url";
 import { orpcServerSideQueryClient } from "../../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../../server/query/lib/get-query-client";
 import { localizedPermanentRedirect } from "../../../../../server/routing/lib/localized-permanent-redirect";
@@ -33,9 +34,17 @@ export async function ArticlesSlugPageView({
       href: `/articles/${article.slug}`,
     });
 
+  const { originalRequestUrl } = await getOriginalRequestUrl();
+
+  void queryClient.prefetchQuery(
+    orpcServerSideQueryClient.core.listArticles.queryOptions({
+      input: { page: 1 },
+    }),
+  );
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ArticleWidget slug={pathParameters.slug} />
+      <ArticleWidget slug={pathParameters.slug} url={originalRequestUrl} />
     </HydrationBoundary>
   );
 }

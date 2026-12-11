@@ -63,6 +63,7 @@ export const Schemas = {
       type: z.literal("text"),
     }),
     z.object({
+      fields: z.object({ caption: z.string().nullish() }).nullish(),
       type: z.literal("upload"),
       value: ImageSchema,
     }),

@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:128
+msgid "{count, plural, one {Archive · # article} other {Archive · # articles}}"
+msgstr "{count, plural, one {Archiwum · # tekst} few {Archiwum · # teksty} many {Archiwum · # tekstów} other {Archiwum · # tekstu}}"
+
+#: src/isomorphic/core/components/article-widget/main.tsx:100
+msgid "{count, plural, one {Author} other {Authors}}"
+msgstr "{count, plural, one {Autor} few {Autorzy} many {Autorzy} other {Autorzy}}"
+
 #: src/app/(root)/(main)/articles/[slug]/page.tsx:46
 msgid "{title} • Radio Aktywne"
 msgstr "{title} • Radio Aktywne"
@@ -29,12 +37,21 @@ msgstr "/artykuly"
 msgid "/articles/[slug]"
 msgstr "/artykuly/[slug]"
 
+#: src/isomorphic/core/components/article-widget/main.tsx:123
+msgid "All"
+msgstr "Wszystkie"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:161
+msgid "All authors"
+msgstr "Wszyscy autorzy"
+
 #: src/client/example/components/example-widget/main.tsx:51
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:26
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
-#: src/client/core/components/list-articles-widget/main.tsx:58
+#: src/isomorphic/core/components/article-widget/main.tsx:63
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:136
 #: src/isomorphic/core/components/navigation-widget/main.tsx:22
 msgid "Articles"
 msgstr "Publicystyka"
@@ -42,6 +59,18 @@ msgstr "Publicystyka"
 #: src/app/(root)/(main)/articles/page.tsx:20
 msgid "Articles • Radio Aktywne"
 msgstr "Publicystyka • Radio Aktywne"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:152
+msgid "Author"
+msgstr "Autor"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:183
+msgid "Clear search"
+msgstr "Wyczyść wyszukiwanie"
+
+#: src/isomorphic/core/components/article-widget/components/share/main.tsx:62
+msgid "Copy link"
+msgstr "Kopiuj link"
 
 #: src/client/example/components/example-widget/components/example-form/main.tsx:34
 msgid "Enter some value"
@@ -76,13 +105,33 @@ msgstr "Strona główna"
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 
-#: src/client/core/components/list-articles-widget/main.tsx:62
+#: src/isomorphic/core/components/article-widget/components/share/main.tsx:18
+msgid "Link copied"
+msgstr "Skopiowano link"
+
+#: src/isomorphic/core/components/article-widget/main.tsx:126
+msgid "More articles"
+msgstr "Więcej publicystyki"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:179
 msgid "No articles"
-msgstr "Brak artykułów"
+msgstr "Brak tekstów"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:170
+msgid "No results"
+msgstr "Brak wyników"
 
 #: src/app/(root)/not-found.tsx:15
 msgid "Not Found • Radio Aktywne"
 msgstr "Nie znaleziono • Radio Aktywne"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:178
+msgid "Nothing found"
+msgstr "Nic nie znaleźliśmy"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:175
+msgid "Nothing found for “{query}”"
+msgstr "Nic nie znaleźliśmy dla „{query}”"
 
 #: src/app/(root)/layout.tsx:43
 msgid "Radio Aktywne"
@@ -91,6 +140,15 @@ msgstr "Radio Aktywne"
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:30
 msgid "Retry"
 msgstr "Spróbuj ponownie"
+
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:141
+#: src/isomorphic/core/components/list-articles-widget/main.tsx:146
+msgid "Search articles"
+msgstr "Szukaj tekstów"
+
+#: src/isomorphic/core/components/article-widget/components/share/main.tsx:24
+msgid "Share"
+msgstr "Udostępnij"
 
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:21
 msgid "Something went wrong"

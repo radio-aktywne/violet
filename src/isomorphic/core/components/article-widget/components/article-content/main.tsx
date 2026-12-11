@@ -1,9 +1,9 @@
-import { Anchor, Blockquote, Divider, List, Text, Title } from "@mantine/core";
+import { Anchor, Blockquote, Divider, List, Text } from "@mantine/core";
 import { Fragment } from "react";
 
 import type { ArticleContentInput } from "./types";
 
-import { LocalizedLink } from "../../../../../../isomorphic/routing/components/localized-link";
+import { LocalizedLink } from "../../../../../routing/components/localized-link";
 import { ArticleImage } from "../article-image";
 import { FormattedText } from "./components/formatted-text";
 import { constants } from "./constants";
@@ -53,9 +53,14 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
       }
       case "heading":
         return (
-          <Title key={index} order={constants.orders[node.tag]}>
+          <Text
+            component={node.tag}
+            fw="bold"
+            key={index}
+            size={constants.sizes[node.tag]}
+          >
             <ArticleContent nodes={node.children} />
-          </Title>
+          </Text>
         );
       case "horizontalrule":
         return <Divider key={index} />;
@@ -65,6 +70,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
         return (
           <List
             key={index}
+            size="lg"
             type={node.tag === "ol" ? "ordered" : "unordered"}
             withPadding={true}
           >
@@ -89,7 +95,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
         );
       case "paragraph":
         return (
-          <Text key={index}>
+          <Text key={index} size="lg">
             {node.children.length > 0 ? (
               <ArticleContent nodes={node.children} />
             ) : (
@@ -108,7 +114,13 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
           <FormattedText format={node.format} key={index} text={node.text} />
         );
       case "upload":
-        return <ArticleImage image={node.value} key={index} />;
+        return (
+          <ArticleImage
+            caption={node.fields?.caption ?? undefined}
+            image={node.value}
+            key={index}
+          />
+        );
       default:
         return null;
     }
