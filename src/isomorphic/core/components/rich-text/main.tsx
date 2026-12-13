@@ -1,41 +1,55 @@
 import { Anchor, Blockquote, Divider, List, Text } from "@mantine/core";
+import { Theme } from "@radio-aktywne/ui";
 import { Fragment } from "react";
 
-import type { ArticleContentInput } from "./types";
+import type { RichTextInput } from "./types";
 
-import { LocalizedLink } from "../../../../../routing/components/localized-link";
-import { ArticleImage } from "../article-image";
+import { LocalizedLink } from "../../../routing/components/localized-link";
 import { FormattedText } from "./components/formatted-text";
+import { RichTextImage } from "./components/rich-text-image";
 import { constants } from "./constants";
 import { Schemas } from "./schemas";
-import { isSafeUrl } from "./utils";
+import { getDocumentLink, isSafeUrl } from "./utils";
 
-export function ArticleContent({ nodes }: ArticleContentInput) {
+export function RichText({ nodes }: RichTextInput) {
   return nodes.map((value, index) => {
     const { data: node } = Schemas.Node.safeParse(value);
 
     switch (node?.type) {
       case "autolink":
       case "link": {
-        const children = <ArticleContent nodes={node.children} />;
+        const children = <RichText nodes={node.children} />;
         const target = node.fields.newTab ? "_blank" : undefined;
         const rel = node.fields.newTab ? "noopener noreferrer" : undefined;
 
-        if (node.fields.linkType === "internal")
-          return node.fields.doc.value ? (
-            <Anchor
-              component={LocalizedLink}
-              href={`/articles/${node.fields.doc.value.slug}`}
-              inherit={true}
+        if (node.fields.linkType === "internal") {
+          const link =
+            node.fields.doc.value &&
+            getDocumentLink(
+              node.fields.doc.relationTo,
+              node.fields.doc.value.slug,
+            );
+
+          return link ? (
+            <Theme
+              component="span"
               key={index}
-              rel={rel}
-              target={target}
+              theme={{ primaryColor: link.color }}
             >
-              {children}
-            </Anchor>
+              <Anchor
+                component={LocalizedLink}
+                href={link.href}
+                inherit={true}
+                rel={rel}
+                target={target}
+              >
+                {children}
+              </Anchor>
+            </Theme>
           ) : (
             <Fragment key={index}>{children}</Fragment>
           );
+        }
 
         return isSafeUrl(node.fields.url) ? (
           <Anchor
@@ -59,7 +73,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
             key={index}
             size={constants.sizes[node.tag]}
           >
-            <ArticleContent nodes={node.children} />
+            <RichText nodes={node.children} />
           </Text>
         );
       case "horizontalrule":
@@ -74,7 +88,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
             type={node.tag === "ol" ? "ordered" : "unordered"}
             withPadding={true}
           >
-            <ArticleContent nodes={node.children} />
+            <RichText nodes={node.children} />
           </List>
         );
       case "listitem":
@@ -90,14 +104,14 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
             }}
             value={node.value}
           >
-            <ArticleContent nodes={node.children} />
+            <RichText nodes={node.children} />
           </List.Item>
         );
       case "paragraph":
         return (
           <Text key={index} size="lg">
             {node.children.length > 0 ? (
-              <ArticleContent nodes={node.children} />
+              <RichText nodes={node.children} />
             ) : (
               <br />
             )}
@@ -106,7 +120,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
       case "quote":
         return (
           <Blockquote key={index}>
-            <ArticleContent nodes={node.children} />
+            <RichText nodes={node.children} />
           </Blockquote>
         );
       case "text":
@@ -115,7 +129,7 @@ export function ArticleContent({ nodes }: ArticleContentInput) {
         );
       case "upload":
         return (
-          <ArticleImage
+          <RichTextImage
             caption={node.fields?.caption ?? undefined}
             image={node.value}
             key={index}

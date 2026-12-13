@@ -1,7 +1,7 @@
 openapi: "3.1.0"
 info:
   title: peony
-  version: "0.4.0"
+  version: "0.5.0"
 paths:
   /api/albums:
     get:
@@ -61,6 +61,16 @@ paths:
                   - $ref: "#/components/schemas/AlbumQueryOperations"
                   - $ref: "#/components/schemas/AlbumQueryOperationsAnd"
                   - $ref: "#/components/schemas/AlbumQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/AlbumSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/AlbumListResponse"
@@ -117,6 +127,17 @@ paths:
           $ref: "#/components/responses/AlbumResponse"
       security:
         - ApiKey: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/AlbumSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
     patch:
       operationId: updateAlbum
       summary: Update a Album
@@ -197,6 +218,16 @@ paths:
                   - $ref: "#/components/schemas/ArticleQueryOperations"
                   - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
                   - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ArticleSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/ArticleListResponse"
@@ -253,6 +284,17 @@ paths:
           $ref: "#/components/responses/ArticleResponse"
       security:
         - ApiKey: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ArticleSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
     patch:
       operationId: updateArticle
       summary: Update a Article
@@ -347,6 +389,16 @@ paths:
                   - $ref: "#/components/schemas/AudioQueryOperations"
                   - $ref: "#/components/schemas/AudioQueryOperationsAnd"
                   - $ref: "#/components/schemas/AudioQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/AudioSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/AudioListResponse"
@@ -401,6 +453,17 @@ paths:
         "200":
           $ref: "#/components/responses/AudioResponse"
       security: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/AudioSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
     patch:
       operationId: updateAudio
       summary: Update a Audio
@@ -497,6 +560,16 @@ paths:
                   - $ref: "#/components/schemas/ImageQueryOperations"
                   - $ref: "#/components/schemas/ImageQueryOperationsAnd"
                   - $ref: "#/components/schemas/ImageQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ImageSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/ImageListResponse"
@@ -551,6 +624,17 @@ paths:
         "200":
           $ref: "#/components/responses/ImageResponse"
       security: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ImageSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
     patch:
       operationId: updateImage
       summary: Update a Image
@@ -633,6 +717,21 @@ paths:
                   - $ref: "#/components/schemas/MemberQueryOperations"
                   - $ref: "#/components/schemas/MemberQueryOperationsAnd"
                   - $ref: "#/components/schemas/MemberQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/MemberSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
+        - in: query
+          name: joins
+          schema:
+            $ref: "#/components/schemas/MemberJoins"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/MemberListResponse"
@@ -689,6 +788,22 @@ paths:
           $ref: "#/components/responses/MemberResponse"
       security:
         - ApiKey: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/MemberSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
+        - in: query
+          name: joins
+          schema:
+            $ref: "#/components/schemas/MemberJoins"
+          style: deepObject
     patch:
       operationId: updateMember
       summary: Update a Member
@@ -769,6 +884,16 @@ paths:
                   - $ref: "#/components/schemas/RecordingQueryOperations"
                   - $ref: "#/components/schemas/RecordingQueryOperationsAnd"
                   - $ref: "#/components/schemas/RecordingQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/RecordingSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/RecordingListResponse"
@@ -825,6 +950,17 @@ paths:
           $ref: "#/components/responses/RecordingResponse"
       security:
         - ApiKey: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/RecordingSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
     patch:
       operationId: updateRecording
       summary: Update a Recording
@@ -903,6 +1039,21 @@ paths:
                   - $ref: "#/components/schemas/ShowQueryOperations"
                   - $ref: "#/components/schemas/ShowQueryOperationsAnd"
                   - $ref: "#/components/schemas/ShowQueryOperationsOr"
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ShowSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
+        - in: query
+          name: joins
+          schema:
+            $ref: "#/components/schemas/ShowJoins"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/ShowListResponse"
@@ -959,6 +1110,22 @@ paths:
           $ref: "#/components/responses/ShowResponse"
       security:
         - ApiKey: []
+      parameters:
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/ShowSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
+        - in: query
+          name: joins
+          schema:
+            $ref: "#/components/schemas/ShowJoins"
+          style: deepObject
     patch:
       operationId: updateShow
       summary: Update a Show
@@ -1003,6 +1170,16 @@ paths:
           name: fallback-locale
           schema:
             type: string
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/AboutUsSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/AboutUsResponse"
@@ -1037,6 +1214,16 @@ paths:
           name: fallback-locale
           schema:
             type: string
+        - in: query
+          name: select
+          schema:
+            $ref: "#/components/schemas/SiteSettingsSelect"
+          style: deepObject
+        - in: query
+          name: populate
+          schema:
+            $ref: "#/components/schemas/Populate"
+          style: deepObject
       responses:
         "200":
           $ref: "#/components/responses/SiteSettingsResponse"
@@ -1543,6 +1730,48 @@ components:
                 - version
           required:
             - root
+        articles:
+          type: object
+          additionalProperties: false
+          properties:
+            docs:
+              type: array
+              items:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/ArticleReference"
+            hasNextPage:
+              type: boolean
+            totalDocs:
+              type: number
+        albums:
+          type: object
+          additionalProperties: false
+          properties:
+            docs:
+              type: array
+              items:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/AlbumReference"
+            hasNextPage:
+              type: boolean
+            totalDocs:
+              type: number
+        shows:
+          type: object
+          additionalProperties: false
+          properties:
+            docs:
+              type: array
+              items:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/ShowReference"
+            hasNextPage:
+              type: boolean
+            totalDocs:
+              type: number
         updatedAt:
           type: string
         createdAt:
@@ -1770,6 +1999,20 @@ components:
                 - version
           required:
             - root
+        recordings:
+          type: object
+          additionalProperties: false
+          properties:
+            docs:
+              type: array
+              items:
+                oneOf:
+                  - type: string
+                  - $ref: "#/components/schemas/RecordingReference"
+            hasNextPage:
+              type: boolean
+            totalDocs:
+              type: number
         updatedAt:
           type: string
         createdAt:
@@ -3989,6 +4232,494 @@ components:
         - id
         - title
         - slug
+    AlbumSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: boolean
+        artist:
+          type: boolean
+        slug:
+          type: boolean
+        previousSlugs:
+          type: boolean
+        publishedAt:
+          type: boolean
+        reviewers:
+          type: boolean
+        url:
+          type: boolean
+        cover:
+          type: boolean
+        lead:
+          type: boolean
+        description:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        _status:
+          type: boolean
+    ArticleSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: boolean
+        slug:
+          type: boolean
+        previousSlugs:
+          type: boolean
+        publishedAt:
+          type: boolean
+        authors:
+          type: boolean
+        cover:
+          type: boolean
+        lead:
+          type: boolean
+        content:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        _status:
+          type: boolean
+    AudioSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        prefix:
+          type: boolean
+        _objectKey:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        url:
+          type: boolean
+        thumbnailURL:
+          type: boolean
+        filename:
+          type: boolean
+        mimeType:
+          type: boolean
+        filesize:
+          type: boolean
+        width:
+          type: boolean
+        height:
+          type: boolean
+        focalX:
+          type: boolean
+        focalY:
+          type: boolean
+    ImageSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        alt:
+          type: boolean
+        prefix:
+          type: boolean
+        _objectKey:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        url:
+          type: boolean
+        thumbnailURL:
+          type: boolean
+        filename:
+          type: boolean
+        mimeType:
+          type: boolean
+        filesize:
+          type: boolean
+        width:
+          type: boolean
+        height:
+          type: boolean
+        focalX:
+          type: boolean
+        focalY:
+          type: boolean
+        sizes:
+          oneOf:
+            - type: boolean
+            - type: object
+              additionalProperties: false
+              properties:
+                thumbnail:
+                  oneOf:
+                    - type: boolean
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        url:
+                          type: boolean
+                        width:
+                          type: boolean
+                        height:
+                          type: boolean
+                        mimeType:
+                          type: boolean
+                        filesize:
+                          type: boolean
+                        filename:
+                          type: boolean
+    MemberSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        _order:
+          type: boolean
+        name:
+          type: boolean
+        slug:
+          type: boolean
+        previousSlugs:
+          type: boolean
+        former:
+          type: boolean
+        role:
+          type: boolean
+        photo:
+          type: boolean
+        bio:
+          type: boolean
+        articles:
+          type: boolean
+        albums:
+          type: boolean
+        shows:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        _status:
+          type: boolean
+    RecordingSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: boolean
+        slug:
+          type: boolean
+        previousSlugs:
+          type: boolean
+        publishedAt:
+          type: boolean
+        audio:
+          type: boolean
+        show:
+          type: boolean
+        cover:
+          type: boolean
+        lead:
+          type: boolean
+        description:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        _status:
+          type: boolean
+    ShowSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: boolean
+        slug:
+          type: boolean
+        previousSlugs:
+          type: boolean
+        ended:
+          type: boolean
+        hosts:
+          type: boolean
+        cover:
+          type: boolean
+        lead:
+          type: boolean
+        description:
+          type: boolean
+        recordings:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        _status:
+          type: boolean
+    AboutUsSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        content:
+          type: boolean
+        _status:
+          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        globalType:
+          type: boolean
+    SiteSettingsSelect:
+      type: object
+      additionalProperties: false
+      properties:
+        socials:
+          oneOf:
+            - type: boolean
+            - type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: boolean
+                icon:
+                  type: boolean
+                url:
+                  type: boolean
+                id:
+                  type: boolean
+        partners:
+          oneOf:
+            - type: boolean
+            - type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: boolean
+                logo:
+                  type: boolean
+                url:
+                  type: boolean
+                id:
+                  type: boolean
+        contact:
+          oneOf:
+            - type: boolean
+            - type: object
+              additionalProperties: false
+              properties:
+                emails:
+                  oneOf:
+                    - type: boolean
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        label:
+                          type: boolean
+                        email:
+                          type: boolean
+                        id:
+                          type: boolean
+                addresses:
+                  oneOf:
+                    - type: boolean
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        label:
+                          type: boolean
+                        street:
+                          type: boolean
+                        details:
+                          type: boolean
+                        postalCode:
+                          type: boolean
+                        city:
+                          type: boolean
+                        country:
+                          type: boolean
+                        id:
+                          type: boolean
+        updatedAt:
+          type: boolean
+        createdAt:
+          type: boolean
+        globalType:
+          type: boolean
+    MemberJoins:
+      additionalProperties: false
+      properties:
+        articles:
+          oneOf:
+            - const: false
+              type: boolean
+            - additionalProperties: false
+              properties:
+                count:
+                  type: boolean
+                limit:
+                  type: number
+                page:
+                  type: number
+                sort:
+                  type: string
+                  enum:
+                    - title
+                    - -title
+                    - slug
+                    - -slug
+                    - previousSlugs
+                    - -previousSlugs
+                    - publishedAt
+                    - -publishedAt
+                    - updatedAt
+                    - -updatedAt
+                    - createdAt
+                    - -createdAt
+                where:
+                  allOf:
+                    - type: object
+                    - anyOf:
+                        - $ref: "#/components/schemas/ArticleQueryOperations"
+                        - $ref: "#/components/schemas/ArticleQueryOperationsAnd"
+                        - $ref: "#/components/schemas/ArticleQueryOperationsOr"
+              type: object
+        albums:
+          oneOf:
+            - const: false
+              type: boolean
+            - additionalProperties: false
+              properties:
+                count:
+                  type: boolean
+                limit:
+                  type: number
+                page:
+                  type: number
+                sort:
+                  type: string
+                  enum:
+                    - title
+                    - -title
+                    - artist
+                    - -artist
+                    - slug
+                    - -slug
+                    - previousSlugs
+                    - -previousSlugs
+                    - publishedAt
+                    - -publishedAt
+                    - url
+                    - -url
+                    - updatedAt
+                    - -updatedAt
+                    - createdAt
+                    - -createdAt
+                where:
+                  allOf:
+                    - type: object
+                    - anyOf:
+                        - $ref: "#/components/schemas/AlbumQueryOperations"
+                        - $ref: "#/components/schemas/AlbumQueryOperationsAnd"
+                        - $ref: "#/components/schemas/AlbumQueryOperationsOr"
+              type: object
+        shows:
+          oneOf:
+            - const: false
+              type: boolean
+            - additionalProperties: false
+              properties:
+                count:
+                  type: boolean
+                limit:
+                  type: number
+                page:
+                  type: number
+                sort:
+                  type: string
+                  enum:
+                    - title
+                    - -title
+                    - slug
+                    - -slug
+                    - previousSlugs
+                    - -previousSlugs
+                    - updatedAt
+                    - -updatedAt
+                    - createdAt
+                    - -createdAt
+                where:
+                  allOf:
+                    - type: object
+                    - anyOf:
+                        - $ref: "#/components/schemas/ShowQueryOperations"
+                        - $ref: "#/components/schemas/ShowQueryOperationsAnd"
+                        - $ref: "#/components/schemas/ShowQueryOperationsOr"
+              type: object
+      type: object
+    ShowJoins:
+      additionalProperties: false
+      properties:
+        recordings:
+          oneOf:
+            - const: false
+              type: boolean
+            - additionalProperties: false
+              properties:
+                count:
+                  type: boolean
+                limit:
+                  type: number
+                page:
+                  type: number
+                sort:
+                  type: string
+                  enum:
+                    - title
+                    - -title
+                    - slug
+                    - -slug
+                    - previousSlugs
+                    - -previousSlugs
+                    - publishedAt
+                    - -publishedAt
+                    - updatedAt
+                    - -updatedAt
+                    - createdAt
+                    - -createdAt
+                where:
+                  allOf:
+                    - type: object
+                    - anyOf:
+                        - $ref: "#/components/schemas/RecordingQueryOperations"
+                        - $ref: "#/components/schemas/RecordingQueryOperationsAnd"
+                        - $ref: "#/components/schemas/RecordingQueryOperationsOr"
+              type: object
+      type: object
+    Populate:
+      additionalProperties: false
+      properties:
+        albums:
+          $ref: "#/components/schemas/AlbumSelect"
+        articles:
+          $ref: "#/components/schemas/ArticleSelect"
+        audio:
+          $ref: "#/components/schemas/AudioSelect"
+        images:
+          $ref: "#/components/schemas/ImageSelect"
+        members:
+          $ref: "#/components/schemas/MemberSelect"
+        recordings:
+          $ref: "#/components/schemas/RecordingSelect"
+        shows:
+          $ref: "#/components/schemas/ShowSelect"
+      type: object
   requestBodies:
     AlbumRequestBody:
       description: Album

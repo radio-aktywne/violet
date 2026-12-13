@@ -169,6 +169,21 @@ export type Member = {
       version: number;
     };
   } | null;
+  articles?: {
+    docs?: Array<string | ArticleReference>;
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  albums?: {
+    docs?: Array<string | AlbumReference>;
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  shows?: {
+    docs?: Array<string | ShowReference>;
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: "draft" | "published";
@@ -250,6 +265,11 @@ export type Show = {
       version: number;
     };
   } | null;
+  recordings?: {
+    docs?: Array<string | RecordingReference>;
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: "draft" | "published";
@@ -1191,11 +1211,44 @@ export type SiteSettingsWrite = {
 };
 
 /**
+ * Album reference
+ */
+export type AlbumReference = {
+  id: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+};
+
+/**
+ * Article reference
+ */
+export type ArticleReference = {
+  id: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+};
+
+/**
  * Member reference
  */
 export type MemberReference = {
   id: string;
   name: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+};
+
+/**
+ * Recording reference
+ */
+export type RecordingReference = {
+  id: string;
   /**
    * Created automatically, but can be changed
    */
@@ -1212,6 +1265,306 @@ export type ShowReference = {
    * Created automatically, but can be changed
    */
   slug: string;
+};
+
+export type AlbumSelect = {
+  title?: boolean;
+  artist?: boolean;
+  slug?: boolean;
+  previousSlugs?: boolean;
+  publishedAt?: boolean;
+  reviewers?: boolean;
+  url?: boolean;
+  cover?: boolean;
+  lead?: boolean;
+  description?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  _status?: boolean;
+};
+
+export type ArticleSelect = {
+  title?: boolean;
+  slug?: boolean;
+  previousSlugs?: boolean;
+  publishedAt?: boolean;
+  authors?: boolean;
+  cover?: boolean;
+  lead?: boolean;
+  content?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  _status?: boolean;
+};
+
+export type AudioSelect = {
+  prefix?: boolean;
+  _objectKey?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  url?: boolean;
+  thumbnailURL?: boolean;
+  filename?: boolean;
+  mimeType?: boolean;
+  filesize?: boolean;
+  width?: boolean;
+  height?: boolean;
+  focalX?: boolean;
+  focalY?: boolean;
+};
+
+export type ImageSelect = {
+  alt?: boolean;
+  prefix?: boolean;
+  _objectKey?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  url?: boolean;
+  thumbnailURL?: boolean;
+  filename?: boolean;
+  mimeType?: boolean;
+  filesize?: boolean;
+  width?: boolean;
+  height?: boolean;
+  focalX?: boolean;
+  focalY?: boolean;
+  sizes?:
+    | boolean
+    | {
+        thumbnail?:
+          | boolean
+          | {
+              url?: boolean;
+              width?: boolean;
+              height?: boolean;
+              mimeType?: boolean;
+              filesize?: boolean;
+              filename?: boolean;
+            };
+      };
+};
+
+export type MemberSelect = {
+  _order?: boolean;
+  name?: boolean;
+  slug?: boolean;
+  previousSlugs?: boolean;
+  former?: boolean;
+  role?: boolean;
+  photo?: boolean;
+  bio?: boolean;
+  articles?: boolean;
+  albums?: boolean;
+  shows?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  _status?: boolean;
+};
+
+export type RecordingSelect = {
+  title?: boolean;
+  slug?: boolean;
+  previousSlugs?: boolean;
+  publishedAt?: boolean;
+  audio?: boolean;
+  show?: boolean;
+  cover?: boolean;
+  lead?: boolean;
+  description?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  _status?: boolean;
+};
+
+export type ShowSelect = {
+  title?: boolean;
+  slug?: boolean;
+  previousSlugs?: boolean;
+  ended?: boolean;
+  hosts?: boolean;
+  cover?: boolean;
+  lead?: boolean;
+  description?: boolean;
+  recordings?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  _status?: boolean;
+};
+
+export type AboutUsSelect = {
+  content?: boolean;
+  _status?: boolean;
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  globalType?: boolean;
+};
+
+export type SiteSettingsSelect = {
+  socials?:
+    | boolean
+    | {
+        name?: boolean;
+        icon?: boolean;
+        url?: boolean;
+        id?: boolean;
+      };
+  partners?:
+    | boolean
+    | {
+        name?: boolean;
+        logo?: boolean;
+        url?: boolean;
+        id?: boolean;
+      };
+  contact?:
+    | boolean
+    | {
+        emails?:
+          | boolean
+          | {
+              label?: boolean;
+              email?: boolean;
+              id?: boolean;
+            };
+        addresses?:
+          | boolean
+          | {
+              label?: boolean;
+              street?: boolean;
+              details?: boolean;
+              postalCode?: boolean;
+              city?: boolean;
+              country?: boolean;
+              id?: boolean;
+            };
+      };
+  updatedAt?: boolean;
+  createdAt?: boolean;
+  globalType?: boolean;
+};
+
+export type MemberJoins = {
+  articles?:
+    | false
+    | {
+        count?: boolean;
+        limit?: number;
+        page?: number;
+        sort?:
+          | "title"
+          | "-title"
+          | "slug"
+          | "-slug"
+          | "previousSlugs"
+          | "-previousSlugs"
+          | "publishedAt"
+          | "-publishedAt"
+          | "updatedAt"
+          | "-updatedAt"
+          | "createdAt"
+          | "-createdAt";
+        where?: {
+          [key: string]: unknown;
+        } & (
+          | ArticleQueryOperations
+          | ArticleQueryOperationsAnd
+          | ArticleQueryOperationsOr
+        );
+      };
+  albums?:
+    | false
+    | {
+        count?: boolean;
+        limit?: number;
+        page?: number;
+        sort?:
+          | "title"
+          | "-title"
+          | "artist"
+          | "-artist"
+          | "slug"
+          | "-slug"
+          | "previousSlugs"
+          | "-previousSlugs"
+          | "publishedAt"
+          | "-publishedAt"
+          | "url"
+          | "-url"
+          | "updatedAt"
+          | "-updatedAt"
+          | "createdAt"
+          | "-createdAt";
+        where?: {
+          [key: string]: unknown;
+        } & (
+          | AlbumQueryOperations
+          | AlbumQueryOperationsAnd
+          | AlbumQueryOperationsOr
+        );
+      };
+  shows?:
+    | false
+    | {
+        count?: boolean;
+        limit?: number;
+        page?: number;
+        sort?:
+          | "title"
+          | "-title"
+          | "slug"
+          | "-slug"
+          | "previousSlugs"
+          | "-previousSlugs"
+          | "updatedAt"
+          | "-updatedAt"
+          | "createdAt"
+          | "-createdAt";
+        where?: {
+          [key: string]: unknown;
+        } & (
+          ShowQueryOperations | ShowQueryOperationsAnd | ShowQueryOperationsOr
+        );
+      };
+};
+
+export type ShowJoins = {
+  recordings?:
+    | false
+    | {
+        count?: boolean;
+        limit?: number;
+        page?: number;
+        sort?:
+          | "title"
+          | "-title"
+          | "slug"
+          | "-slug"
+          | "previousSlugs"
+          | "-previousSlugs"
+          | "publishedAt"
+          | "-publishedAt"
+          | "updatedAt"
+          | "-updatedAt"
+          | "createdAt"
+          | "-createdAt";
+        where?: {
+          [key: string]: unknown;
+        } & (
+          | RecordingQueryOperations
+          | RecordingQueryOperationsAnd
+          | RecordingQueryOperationsOr
+        );
+      };
+};
+
+export type Populate = {
+  albums?: AlbumSelect;
+  articles?: ArticleSelect;
+  audio?: AudioSelect;
+  images?: ImageSelect;
+  members?: MemberSelect;
+  recordings?: RecordingSelect;
+  shows?: ShowSelect;
 };
 
 /**
@@ -1767,6 +2120,8 @@ export type ListAlbumsRequest = {
     } & (
       AlbumQueryOperations | AlbumQueryOperationsAnd | AlbumQueryOperationsOr
     );
+    select?: AlbumSelect;
+    populate?: Populate;
   };
   url: "/api/albums";
 };
@@ -1866,6 +2221,8 @@ export type FindAlbumByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: AlbumSelect;
+    populate?: Populate;
   };
   url: "/api/albums/{id}";
 };
@@ -1945,6 +2302,8 @@ export type ListArticlesRequest = {
       | ArticleQueryOperationsAnd
       | ArticleQueryOperationsOr
     );
+    select?: ArticleSelect;
+    populate?: Populate;
   };
   url: "/api/articles";
 };
@@ -2045,6 +2404,8 @@ export type FindArticleByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: ArticleSelect;
+    populate?: Populate;
   };
   url: "/api/articles/{id}";
 };
@@ -2136,6 +2497,8 @@ export type ListAudioRequest = {
     } & (
       AudioQueryOperations | AudioQueryOperationsAnd | AudioQueryOperationsOr
     );
+    select?: AudioSelect;
+    populate?: Populate;
   };
   url: "/api/audio";
 };
@@ -2235,6 +2598,8 @@ export type FindAudioByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: AudioSelect;
+    populate?: Populate;
   };
   url: "/api/audio/{id}";
 };
@@ -2328,6 +2693,8 @@ export type ListImagesRequest = {
     } & (
       ImageQueryOperations | ImageQueryOperationsAnd | ImageQueryOperationsOr
     );
+    select?: ImageSelect;
+    populate?: Populate;
   };
   url: "/api/images";
 };
@@ -2427,6 +2794,8 @@ export type FindImageByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: ImageSelect;
+    populate?: Populate;
   };
   url: "/api/images/{id}";
 };
@@ -2506,6 +2875,9 @@ export type ListMembersRequest = {
     } & (
       MemberQueryOperations | MemberQueryOperationsAnd | MemberQueryOperationsOr
     );
+    select?: MemberSelect;
+    populate?: Populate;
+    joins?: MemberJoins;
   };
   url: "/api/members";
 };
@@ -2606,6 +2978,9 @@ export type FindMemberByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: MemberSelect;
+    populate?: Populate;
+    joins?: MemberJoins;
   };
   url: "/api/members/{id}";
 };
@@ -2685,6 +3060,8 @@ export type ListRecordingsRequest = {
       | RecordingQueryOperationsAnd
       | RecordingQueryOperationsOr
     );
+    select?: RecordingSelect;
+    populate?: Populate;
   };
   url: "/api/recordings";
 };
@@ -2785,6 +3162,8 @@ export type FindRecordingByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: RecordingSelect;
+    populate?: Populate;
   };
   url: "/api/recordings/{id}";
 };
@@ -2858,6 +3237,9 @@ export type ListShowsRequest = {
     where?: {
       [key: string]: unknown;
     } & (ShowQueryOperations | ShowQueryOperationsAnd | ShowQueryOperationsOr);
+    select?: ShowSelect;
+    populate?: Populate;
+    joins?: ShowJoins;
   };
   url: "/api/shows";
 };
@@ -2955,6 +3337,9 @@ export type FindShowByIdRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: ShowSelect;
+    populate?: Populate;
+    joins?: ShowJoins;
   };
   url: "/api/shows/{id}";
 };
@@ -3011,6 +3396,8 @@ export type GetApiGlobalsAboutRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: AboutUsSelect;
+    populate?: Populate;
   };
   url: "/api/globals/about";
 };
@@ -3052,6 +3439,8 @@ export type GetApiGlobalsSettingsRequest = {
     depth?: number;
     locale?: string;
     "fallback-locale"?: string;
+    select?: SiteSettingsSelect;
+    populate?: Populate;
   };
   url: "/api/globals/settings";
 };

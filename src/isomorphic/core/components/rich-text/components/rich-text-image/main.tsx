@@ -1,8 +1,8 @@
 import { Image, Stack, Text } from "@mantine/core";
 
-import type { ArticleImageInput } from "./types";
+import type { RichTextImageInput } from "./types";
 
-export function ArticleImage({ caption, image }: ArticleImageInput) {
+export function RichTextImage({ caption, image }: RichTextImageInput) {
   return (
     <Stack component="figure" gap="sm" m={0}>
       <Image

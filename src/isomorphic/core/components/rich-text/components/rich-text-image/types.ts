@@ -1,6 +1,6 @@
 import type { Image } from "../../../../../../common/apis/peony/types";
 
-export type ArticleImageInput = {
+export type RichTextImageInput = {
   caption?: string;
   image: Image;
 };

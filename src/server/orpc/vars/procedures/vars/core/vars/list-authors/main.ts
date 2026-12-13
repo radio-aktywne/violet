@@ -9,7 +9,10 @@ export const listAuthors = orpcServerRootBase.core.listAuthors.handler(
           depth: 0,
           limit: 0,
           sort: "name",
-          where: { _status: { equals: "published" } },
+          where: {
+            _status: { equals: "published" },
+            "articles._status": { equals: "published" },
+          },
         },
       });
 

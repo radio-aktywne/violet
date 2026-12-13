@@ -15,13 +15,18 @@ msgstr ""
 
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:128
 msgid "{count, plural, one {Archive · # article} other {Archive · # articles}}"
-msgstr "{count, plural, one {Archiwum · # tekst} few {Archiwum · # teksty} many {Archiwum · # tekstów} other {Archiwum · # tekstu}}"
+msgstr "{count, plural, one {Archiwum · # artykuł} few {Archiwum · # artykuły} many {Archiwum · # artykułów} other {Archiwum · # artykułu}}"
 
-#: src/isomorphic/core/components/article-widget/main.tsx:100
+#: src/isomorphic/core/components/article-widget/main.tsx:101
 msgid "{count, plural, one {Author} other {Authors}}"
 msgstr "{count, plural, one {Autor} few {Autorzy} many {Autorzy} other {Autorzy}}"
 
+#: src/isomorphic/core/components/list-members-widget/main.tsx:39
+msgid "{count, plural, one {Currently · # person} other {Currently · # people}}"
+msgstr "{count, plural, one {Obecnie · # osoba} few {Obecnie · # osoby} many {Obecnie · # osób} other {Obecnie · # osoby}}"
+
 #: src/app/(root)/(main)/articles/[slug]/page.tsx:46
+#: src/app/(root)/(main)/members/[slug]/page.tsx:46
 msgid "{title} • Radio Aktywne"
 msgstr "{title} • Radio Aktywne"
 
@@ -37,7 +42,16 @@ msgstr "/artykuly"
 msgid "/articles/[slug]"
 msgstr "/artykuly/[slug]"
 
-#: src/isomorphic/core/components/article-widget/main.tsx:123
+#: src/common/routing/constants.ts:8
+msgid "/members"
+msgstr "/radiowcy"
+
+#: src/common/routing/constants.ts:9
+msgid "/members/[slug]"
+msgstr "/radiowcy/[slug]"
+
+#: src/isomorphic/core/components/article-widget/main.tsx:124
+#: src/isomorphic/core/components/member-widget/main.tsx:111
 msgid "All"
 msgstr "Wszystkie"
 
@@ -50,15 +64,17 @@ msgstr "Wszyscy autorzy"
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
-#: src/isomorphic/core/components/article-widget/main.tsx:63
+#: src/isomorphic/core/components/article-widget/main.tsx:64
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:136
-#: src/isomorphic/core/components/navigation-widget/main.tsx:22
+#: src/isomorphic/core/components/member-widget/main.tsx:84
+#: src/isomorphic/core/components/member-widget/main.tsx:114
+#: src/isomorphic/core/components/navigation-widget/main.tsx:23
 msgid "Articles"
-msgstr "Publicystyka"
+msgstr "Artykuły"
 
 #: src/app/(root)/(main)/articles/page.tsx:20
 msgid "Articles • Radio Aktywne"
-msgstr "Publicystyka • Radio Aktywne"
+msgstr "Artykuły • Radio Aktywne"
 
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:152
 msgid "Author"
@@ -68,7 +84,7 @@ msgstr "Autor"
 msgid "Clear search"
 msgstr "Wyczyść wyszukiwanie"
 
-#: src/isomorphic/core/components/article-widget/components/share/main.tsx:62
+#: src/isomorphic/core/components/share/main.tsx:62
 msgid "Copy link"
 msgstr "Kopiuj link"
 
@@ -96,6 +112,10 @@ msgstr "Przykład"
 msgid "Form"
 msgstr "Formularz"
 
+#: src/isomorphic/core/components/list-members-widget/main.tsx:68
+msgid "Former members"
+msgstr "Byli radiowcy"
+
 #: src/isomorphic/core/components/generic/not-found-widget/main.tsx:31
 msgid "Home page"
 msgstr "Strona główna"
@@ -105,17 +125,31 @@ msgstr "Strona główna"
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 
-#: src/isomorphic/core/components/article-widget/components/share/main.tsx:18
+#: src/isomorphic/core/components/share/main.tsx:18
 msgid "Link copied"
 msgstr "Skopiowano link"
 
-#: src/isomorphic/core/components/article-widget/main.tsx:126
+#: src/isomorphic/core/components/list-members-widget/main.tsx:50
+#: src/isomorphic/core/components/member-widget/main.tsx:66
+#: src/isomorphic/core/components/navigation-widget/main.tsx:30
+msgid "Members"
+msgstr "Radiowcy"
+
+#: src/app/(root)/(main)/members/page.tsx:20
+msgid "Members • Radio Aktywne"
+msgstr "Radiowcy • Radio Aktywne"
+
+#: src/isomorphic/core/components/article-widget/main.tsx:127
 msgid "More articles"
-msgstr "Więcej publicystyki"
+msgstr "Więcej artykułów"
 
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:179
 msgid "No articles"
-msgstr "Brak tekstów"
+msgstr "Brak artykułów"
+
+#: src/isomorphic/core/components/list-members-widget/main.tsx:55
+msgid "No members"
+msgstr "Brak radiowców"
 
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:170
 msgid "No results"
@@ -144,11 +178,15 @@ msgstr "Spróbuj ponownie"
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:141
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:146
 msgid "Search articles"
-msgstr "Szukaj tekstów"
+msgstr "Szukaj artykułów"
 
-#: src/isomorphic/core/components/article-widget/components/share/main.tsx:24
+#: src/isomorphic/core/components/share/main.tsx:24
 msgid "Share"
 msgstr "Udostępnij"
+
+#: src/isomorphic/core/components/member-widget/main.tsx:80
+msgid "Shows"
+msgstr "Audycje"
 
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:21
 msgid "Something went wrong"
