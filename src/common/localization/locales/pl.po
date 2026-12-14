@@ -29,6 +29,10 @@ msgstr "{count, plural, one {Obecnie · # radiowiec} few {Obecnie · # radiowcó
 msgid "{count, plural, one {Currently · # show} other {Currently · # shows}}"
 msgstr "{count, plural, one {Obecnie · # audycja} few {Obecnie · # audycje} many {Obecnie · # audycji} other {Obecnie · # audycji}}"
 
+#: src/isomorphic/core/components/show-links/main.tsx:36
+msgid "{hidden, plural, one {# more} other {# more}}"
+msgstr "{hidden, plural, one {# inna} few {# inne} many {# innych} other {# innej}}"
+
 #: src/app/(root)/(main)/articles/[slug]/page.tsx:46
 #: src/app/(root)/(main)/members/[slug]/page.tsx:46
 #: src/app/(root)/(main)/shows/[slug]/page.tsx:46
@@ -64,8 +68,8 @@ msgid "/shows/[slug]"
 msgstr "/audycje/[slug]"
 
 #: src/isomorphic/core/components/article-widget/main.tsx:124
-#: src/isomorphic/core/components/member-widget/main.tsx:127
-#: src/isomorphic/core/components/member-widget/main.tsx:146
+#: src/isomorphic/core/components/member-widget/main.tsx:129
+#: src/isomorphic/core/components/member-widget/main.tsx:152
 msgid "All"
 msgstr "Wszystkie"
 
@@ -82,11 +86,15 @@ msgstr "Wszyscy prowadzący"
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
+#: src/isomorphic/core/components/show-links/main.tsx:33
+msgid "and"
+msgstr "i"
+
 #: src/isomorphic/core/components/article-widget/main.tsx:64
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:94
-#: src/isomorphic/core/components/member-widget/main.tsx:90
-#: src/isomorphic/core/components/member-widget/main.tsx:130
-#: src/isomorphic/core/components/navigation-widget/main.tsx:23
+#: src/isomorphic/core/components/member-widget/main.tsx:106
+#: src/isomorphic/core/components/member-widget/main.tsx:155
+#: src/isomorphic/core/components/navigation-widget/main.tsx:30
 msgid "Articles"
 msgstr "Artykuły"
 
@@ -160,7 +168,7 @@ msgid "Link copied"
 msgstr "Skopiowano link"
 
 #: src/isomorphic/core/components/list-members-widget/main.tsx:77
-#: src/isomorphic/core/components/member-widget/main.tsx:80
+#: src/isomorphic/core/components/member-widget/main.tsx:86
 #: src/isomorphic/core/components/navigation-widget/main.tsx:37
 msgid "Members"
 msgstr "Radiowcy"
@@ -226,9 +234,9 @@ msgid "Share"
 msgstr "Udostępnij"
 
 #: src/isomorphic/core/components/list-shows-widget/main.tsx:90
-#: src/isomorphic/core/components/member-widget/main.tsx:104
-#: src/isomorphic/core/components/member-widget/main.tsx:149
-#: src/isomorphic/core/components/navigation-widget/main.tsx:30
+#: src/isomorphic/core/components/member-widget/main.tsx:96
+#: src/isomorphic/core/components/member-widget/main.tsx:132
+#: src/isomorphic/core/components/navigation-widget/main.tsx:23
 #: src/isomorphic/core/components/show-widget/main.tsx:45
 msgid "Shows"
 msgstr "Audycje"
