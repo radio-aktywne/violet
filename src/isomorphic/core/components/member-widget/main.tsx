@@ -120,7 +120,7 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
             ),
           },
           albumsCount > 0 && {
-            label: localization.localize(msg({ message: "Albums" })),
+            label: localization.localize(msg({ message: "Album reviews" })),
             value: (
               <Theme component="span" theme={{ primaryColor: "ra-purple" }}>
                 <Text component={LocalizedLink} href={albumsUrl} inherit={true}>
@@ -175,7 +175,7 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
                   {localization.localize(msg({ message: "All" }))} →
                 </Text>
               }
-              title={localization.localize(msg({ message: "Albums" }))}
+              title={localization.localize(msg({ message: "Album reviews" }))}
             />
             <SimpleGrid cols={6} spacing="xl" verticalSpacing="xl">
               {albums.map((album) => (
