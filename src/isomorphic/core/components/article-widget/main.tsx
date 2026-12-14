@@ -49,7 +49,7 @@ export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
   );
   const articles = articlesListQuery.data.docs
     .filter((other) => other.id !== article.id)
-    .slice(0, constants.others);
+    .slice(0, constants.limits.cards.articles);
 
   return (
     <Theme theme={{ primaryColor: "ra-orange" }}>

@@ -1,3 +1,7 @@
 export const constants = {
-  others: 3,
+  limits: {
+    cards: {
+      articles: 3,
+    },
+  },
 } as const;

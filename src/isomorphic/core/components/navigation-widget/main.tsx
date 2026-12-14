@@ -16,18 +16,18 @@ export function NavigationWidget({}: NavigationWidgetInput) {
   return (
     <>
       <NavLink
-        active={pathname.startsWith("/articles")}
-        color="ra-orange"
-        component={LocalizedLink}
-        href="/articles"
-        label={localization.localize(msg({ message: "Articles" }))}
-      />
-      <NavLink
         active={pathname.startsWith("/shows")}
         color="ra-red"
         component={LocalizedLink}
         href="/shows"
         label={localization.localize(msg({ message: "Shows" }))}
+      />
+      <NavLink
+        active={pathname.startsWith("/articles")}
+        color="ra-orange"
+        component={LocalizedLink}
+        href="/articles"
+        label={localization.localize(msg({ message: "Articles" }))}
       />
       <NavLink
         active={pathname.startsWith("/members")}
