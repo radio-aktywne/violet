@@ -2,6 +2,8 @@ import { constants } from "./constants";
 
 export function getDocumentLink(collection: string, slug: string) {
   switch (collection) {
+    case "albums":
+      return { color: "ra-purple", href: `/albums/${slug}` };
     case "articles":
       return { color: "ra-orange", href: `/articles/${slug}` };
     case "members":

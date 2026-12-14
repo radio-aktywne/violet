@@ -17,8 +17,8 @@ import { useDelocalizedPathname } from "../../../routing/hooks/use-delocalized-p
 import { useLocalizedRouter } from "../../../routing/hooks/use-localized-router";
 import { ArticleCard } from "../article-card";
 import { NoResults } from "../no-results";
+import { Pager } from "../pager";
 import { SearchInput } from "../search-input";
-import { Controls } from "./components/controls";
 
 export function ListArticlesWidget({
   author,
@@ -130,7 +130,7 @@ export function ListArticlesWidget({
               ))}
             </SimpleGrid>
             {pages > 1 && (
-              <Controls getPageHref={getPageHref} page={page} pages={pages} />
+              <Pager getPageHref={getPageHref} page={page} pages={pages} />
             )}
           </>
         )}

@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/(root)/(main)/albums/[slug]/page.tsx:47
+msgid "{artist} – {title} • Radio Aktywne"
+msgstr "{artist} – {title} • Radio Aktywne"
+
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:86
+msgid "{count, plural, one {Archive · # album} other {Archive · # albums}}"
+msgstr "{count, plural, one {Archiwum · # płyta} few {Archiwum · # płyty} many {Archiwum · # płyt} other {Archiwum · # płyty}}"
+
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:86
 msgid "{count, plural, one {Archive · # article} other {Archive · # articles}}"
 msgstr "{count, plural, one {Archiwum · # artykuł} few {Archiwum · # artykuły} many {Archiwum · # artykułów} other {Archiwum · # artykułu}}"
@@ -29,6 +37,10 @@ msgstr "{count, plural, one {Obecnie · # radiowiec} few {Obecnie · # radiowcó
 msgid "{count, plural, one {Currently · # show} other {Currently · # shows}}"
 msgstr "{count, plural, one {Obecnie · # audycja} few {Obecnie · # audycje} many {Obecnie · # audycji} other {Obecnie · # audycji}}"
 
+#: src/isomorphic/core/components/album-widget/main.tsx:86
+msgid "{count, plural, one {Reviewer} other {Reviewers}}"
+msgstr "{count, plural, one {Recenzent} few {Recenzenci} many {Recenzenci} other {Recenzenci}}"
+
 #: src/isomorphic/core/components/show-links/main.tsx:36
 msgid "{hidden, plural, one {# more} other {# more}}"
 msgstr "{hidden, plural, one {# inna} few {# inne} many {# innych} other {# innej}}"
@@ -44,32 +56,54 @@ msgid "/"
 msgstr "/"
 
 #: src/common/routing/constants.ts:6
+msgid "/albums"
+msgstr "/plyty"
+
+#: src/common/routing/constants.ts:7
+msgid "/albums/[slug]"
+msgstr "/plyty/[slug]"
+
+#: src/common/routing/constants.ts:8
 msgid "/articles"
 msgstr "/artykuly"
 
-#: src/common/routing/constants.ts:7
+#: src/common/routing/constants.ts:9
 msgid "/articles/[slug]"
 msgstr "/artykuly/[slug]"
 
-#: src/common/routing/constants.ts:8
+#: src/common/routing/constants.ts:10
 msgid "/members"
 msgstr "/radiowcy"
 
-#: src/common/routing/constants.ts:9
+#: src/common/routing/constants.ts:11
 msgid "/members/[slug]"
 msgstr "/radiowcy/[slug]"
 
-#: src/common/routing/constants.ts:10
+#: src/common/routing/constants.ts:12
 msgid "/shows"
 msgstr "/audycje"
 
-#: src/common/routing/constants.ts:11
+#: src/common/routing/constants.ts:13
 msgid "/shows/[slug]"
 msgstr "/audycje/[slug]"
 
+#: src/isomorphic/core/components/album-widget/main.tsx:63
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:94
+#: src/isomorphic/core/components/member-widget/main.tsx:123
+#: src/isomorphic/core/components/member-widget/main.tsx:178
+#: src/isomorphic/core/components/navigation-widget/main.tsx:30
+msgid "Albums"
+msgstr "Płyty"
+
+#: src/app/(root)/(main)/albums/page.tsx:20
+msgid "Albums • Radio Aktywne"
+msgstr "Płyty • Radio Aktywne"
+
+#: src/isomorphic/core/components/album-widget/main.tsx:109
 #: src/isomorphic/core/components/article-widget/main.tsx:124
-#: src/isomorphic/core/components/member-widget/main.tsx:129
-#: src/isomorphic/core/components/member-widget/main.tsx:152
+#: src/isomorphic/core/components/member-widget/main.tsx:156
+#: src/isomorphic/core/components/member-widget/main.tsx:175
+#: src/isomorphic/core/components/member-widget/main.tsx:198
 msgid "All"
 msgstr "Wszystkie"
 
@@ -80,6 +114,10 @@ msgstr "Wszyscy autorzy"
 #: src/isomorphic/core/components/list-shows-widget/main.tsx:107
 msgid "All hosts"
 msgstr "Wszyscy prowadzący"
+
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:112
+msgid "All reviewers"
+msgstr "Wszyscy recenzenci"
 
 #: src/client/example/components/example-widget/main.tsx:51
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:26
@@ -92,9 +130,9 @@ msgstr "i"
 
 #: src/isomorphic/core/components/article-widget/main.tsx:64
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:94
-#: src/isomorphic/core/components/member-widget/main.tsx:106
-#: src/isomorphic/core/components/member-widget/main.tsx:155
-#: src/isomorphic/core/components/navigation-widget/main.tsx:30
+#: src/isomorphic/core/components/member-widget/main.tsx:133
+#: src/isomorphic/core/components/member-widget/main.tsx:201
+#: src/isomorphic/core/components/navigation-widget/main.tsx:37
 msgid "Articles"
 msgstr "Artykuły"
 
@@ -167,9 +205,13 @@ msgstr "Nieprawidłowe dane wejściowe"
 msgid "Link copied"
 msgstr "Skopiowano link"
 
+#: src/isomorphic/core/components/album-widget/main.tsx:77
+msgid "Listen to the album"
+msgstr "Posłuchaj płyty"
+
 #: src/isomorphic/core/components/list-members-widget/main.tsx:77
-#: src/isomorphic/core/components/member-widget/main.tsx:86
-#: src/isomorphic/core/components/navigation-widget/main.tsx:37
+#: src/isomorphic/core/components/member-widget/main.tsx:103
+#: src/isomorphic/core/components/navigation-widget/main.tsx:44
 msgid "Members"
 msgstr "Radiowcy"
 
@@ -177,9 +219,17 @@ msgstr "Radiowcy"
 msgid "Members • Radio Aktywne"
 msgstr "Radiowcy • Radio Aktywne"
 
+#: src/isomorphic/core/components/album-widget/main.tsx:112
+msgid "More albums"
+msgstr "Więcej płyt"
+
 #: src/isomorphic/core/components/article-widget/main.tsx:127
 msgid "More articles"
 msgstr "Więcej artykułów"
+
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:124
+msgid "No albums"
+msgstr "Brak płyt"
 
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:122
 msgid "No articles"
@@ -217,6 +267,14 @@ msgstr "Radio Aktywne"
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:102
+msgid "Reviewer"
+msgstr "Recenzent"
+
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:97
+msgid "Search albums"
+msgstr "Szukaj płyt"
+
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:97
 msgid "Search articles"
 msgstr "Szukaj artykułów"
@@ -234,8 +292,8 @@ msgid "Share"
 msgstr "Udostępnij"
 
 #: src/isomorphic/core/components/list-shows-widget/main.tsx:90
-#: src/isomorphic/core/components/member-widget/main.tsx:96
-#: src/isomorphic/core/components/member-widget/main.tsx:132
+#: src/isomorphic/core/components/member-widget/main.tsx:113
+#: src/isomorphic/core/components/member-widget/main.tsx:159
 #: src/isomorphic/core/components/navigation-widget/main.tsx:23
 #: src/isomorphic/core/components/show-widget/main.tsx:45
 msgid "Shows"
