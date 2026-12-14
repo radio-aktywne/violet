@@ -6,12 +6,12 @@ import type {
   PageMetadataInput,
   PageMetadataUtilityInput,
 } from "../../../types";
-import type { Schemas } from "./schemas";
 import type { Keys } from "./types";
 
 import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
 import { MembersPageView } from "./page.view";
+import { Schemas } from "./schemas";
 
 async function getTitle({}: PageMetadataUtilityInput<
   typeof Schemas.Path,
@@ -20,25 +20,27 @@ async function getTitle({}: PageMetadataUtilityInput<
   return msg({ message: "Members • Radio Aktywne" });
 }
 
-export async function generateMetadata({}: PageMetadataInput<
-  Keys.Path,
-  Keys.Query
->) {
+export async function generateMetadata({
+  searchParams,
+}: PageMetadataInput<Keys.Path, Keys.Query>) {
+  const queryParameters = await Schemas.Query.parseAsync(await searchParams);
+
   return await createMetadata({
-    title: await getTitle({}),
+    title: await getTitle({ queryParameters: queryParameters }),
   });
 }
 
-export default async function MembersPage({}: PageInput<
-  Keys.Path,
-  Keys.Query
->) {
+export default async function MembersPage({
+  searchParams,
+}: PageInput<Keys.Path, Keys.Query>) {
   await connection();
+
+  const queryParameters = await Schemas.Query.parseAsync(await searchParams);
 
   return (
     <>
-      <Metadata title={await getTitle({})} />
-      <MembersPageView />
+      <Metadata title={await getTitle({ queryParameters: queryParameters })} />
+      <MembersPageView queryParameters={queryParameters} />
     </>
   );
 }

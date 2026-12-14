@@ -7,19 +7,20 @@ import { ListMembersWidget } from "../../../../isomorphic/core/components/list-m
 import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../server/query/lib/get-query-client";
 
-export async function MembersPageView({}: PageViewInput<
-  typeof Schemas.Path,
-  typeof Schemas.Query
->) {
+export async function MembersPageView({
+  queryParameters,
+}: PageViewInput<typeof Schemas.Path, typeof Schemas.Query>) {
   const { queryClient } = getQueryClient();
 
   void queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.listMembers.queryOptions(),
+    orpcServerSideQueryClient.core.listMembers.queryOptions({
+      input: { query: queryParameters.query },
+    }),
   );
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ListMembersWidget />
+      <ListMembersWidget query={queryParameters.query} />
     </HydrationBoundary>
   );
 }
