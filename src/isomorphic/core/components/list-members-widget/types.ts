@@ -1,1 +1,3 @@
-export type ListMembersWidgetInput = object;
+export type ListMembersWidgetInput = {
+  query?: string;
+};

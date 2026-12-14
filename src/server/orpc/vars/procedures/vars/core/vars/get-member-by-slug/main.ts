@@ -6,9 +6,6 @@ export const getMemberBySlug = orpcServerRootBase.core.getMemberBySlug.handler(
     const { data: currentMembersListData } =
       await state.current.apis.peony.listMembers({
         query: {
-          joins: {
-            shows: { limit: 0, where: { ended: { not_equals: true } } },
-          },
           limit: 1,
           where: {
             _status: { equals: "published" },
@@ -27,9 +24,6 @@ export const getMemberBySlug = orpcServerRootBase.core.getMemberBySlug.handler(
     const { data: previousMembersListData } =
       await state.current.apis.peony.listMembers({
         query: {
-          joins: {
-            shows: { limit: 0, where: { ended: { not_equals: true } } },
-          },
           limit: 1,
           where: {
             _status: { equals: "published" },

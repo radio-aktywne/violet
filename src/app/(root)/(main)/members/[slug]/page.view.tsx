@@ -42,6 +42,12 @@ export async function MembersSlugPageView({
     }),
   );
 
+  void queryClient.prefetchQuery(
+    orpcServerSideQueryClient.core.listShows.queryOptions({
+      input: { host: pathParameters.slug },
+    }),
+  );
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <MemberWidget slug={pathParameters.slug} url={originalRequestUrl} />

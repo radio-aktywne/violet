@@ -2,12 +2,15 @@ import { state } from "../../../../../../../state/vars/state";
 import { orpcServerRootBase } from "../../../../../bases/root";
 
 export const listMembers = orpcServerRootBase.core.listMembers.handler(
-  async ({ errors }) => {
+  async ({ errors, input }) => {
     const { data: listMembersData } =
       await state.current.apis.peony.listMembers({
         query: {
           limit: 0,
-          where: { _status: { equals: "published" } },
+          where: {
+            _status: { equals: "published" },
+            ...(input.query ? { name: { like: input.query } } : {}),
+          },
         },
       });
 

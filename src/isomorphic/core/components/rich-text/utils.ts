@@ -6,6 +6,8 @@ export function getDocumentLink(collection: string, slug: string) {
       return { color: "ra-orange", href: `/articles/${slug}` };
     case "members":
       return { color: "ra-pink", href: `/members/${slug}` };
+    case "shows":
+      return { color: "ra-red", href: `/shows/${slug}` };
     default:
       return undefined;
   }

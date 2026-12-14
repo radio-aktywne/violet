@@ -1,0 +1,1 @@
+export { getShowBySlug } from "./main";

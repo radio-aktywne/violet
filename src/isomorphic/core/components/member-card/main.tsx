@@ -14,10 +14,9 @@ export function MemberCard({ member }: MemberCardInput) {
       component={LocalizedLink}
       cover={<MemberCover image={photo} />}
       href={`/members/${member.slug}`}
+      kicker={member.role && <Text variant="meta">{member.role}</Text>}
       size="lg"
       title={member.name}
-    >
-      {member.role && <Text variant="meta">{member.role}</Text>}
-    </Card>
+    />
   );
 }

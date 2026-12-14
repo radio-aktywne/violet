@@ -1,41 +1,24 @@
 "use client";
 
-import type { ChangeEvent, FormEvent } from "react";
-
 import { msg, plural } from "@lingui/core/macro";
-import {
-  Group,
-  Select,
-  SimpleGrid,
-  Text,
-  TextInput,
-  Title,
-} from "@mantine/core";
-import { useDebouncedCallback } from "@mantine/hooks";
-import {
-  Kicker,
-  Poster,
-  Section,
-  SectionHeading,
-  Theme,
-} from "@radio-aktywne/ui";
+import { Select, SimpleGrid, Text, Title } from "@mantine/core";
+import { Kicker, Poster, Section, Theme } from "@radio-aktywne/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { omitBy } from "es-toolkit/object";
 import { isUndefined } from "es-toolkit/predicate";
-import { useCallback, useEffect, useState } from "react";
-import { TbSearch } from "react-icons/tb";
+import { useCallback, useEffect } from "react";
 
 import type { ListArticlesWidgetInput } from "./types";
 
 import { orpcClientSideQueryClient } from "../../../../client/orpc/vars/clients";
 import { createUrl } from "../../../../common/generic/lib/create-url";
 import { useLocalization } from "../../../localization/hooks/use-localization";
-import { LocalizedLink } from "../../../routing/components/localized-link";
 import { useDelocalizedPathname } from "../../../routing/hooks/use-delocalized-pathname";
 import { useLocalizedRouter } from "../../../routing/hooks/use-localized-router";
 import { ArticleCard } from "../article-card";
+import { NoResults } from "../no-results";
+import { SearchInput } from "../search-input";
 import { Controls } from "./components/controls";
-import { constants } from "./constants";
 
 export function ListArticlesWidget({
   author,
@@ -81,36 +64,11 @@ export function ListArticlesWidget({
     if (page > pages) router.replace(getPageHref(pages));
   }, [getPageHref, page, pages, router]);
 
-  const [search, setSearch] = useState(query ?? "");
-  const [searched, setSearched] = useState(query);
-  const [typed, setTyped] = useState(query);
-
-  if (query !== searched) {
-    setSearched(query);
-    if (query !== typed) setSearch(query ?? "");
-  }
-
-  const applySearch = useDebouncedCallback((value: string) => {
-    const query = value.trim() || undefined;
-
-    setTyped(query);
-    router.replace(getHref(author, query));
-  }, constants.delay);
-
-  const handleSearchChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setSearch(event.currentTarget.value);
-      applySearch(event.currentTarget.value);
+  const handleSearch = useCallback(
+    (query?: string) => {
+      router.replace(getHref(author, query));
     },
-    [applySearch],
-  );
-
-  const handleSubmit = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      applySearch.flush();
-    },
-    [applySearch],
+    [author, getHref, router],
   );
 
   const handleAuthorChange = useCallback(
@@ -134,20 +92,12 @@ export function ListArticlesWidget({
           )}
         </Kicker>
         <Title>{localization.localize(msg({ message: "Articles" }))}</Title>
-        <Group gap="md" grow>
-          <form onSubmit={handleSubmit} role="search">
-            <TextInput
-              aria-label={localization.localize(
-                msg({ message: "Search articles" }),
-              )}
-              leftSection={<TbSearch />}
-              onChange={handleSearchChange}
-              placeholder={localization.localize(
-                msg({ message: "Search articles" }),
-              )}
-              value={search}
-            />
-          </form>
+        <SimpleGrid cols={2} spacing="md">
+          <SearchInput
+            label={localization.localize(msg({ message: "Search articles" }))}
+            onSearch={handleSearch}
+            query={query}
+          />
           <Select
             aria-label={localization.localize(msg({ message: "Author" }))}
             clearable={true}
@@ -161,29 +111,17 @@ export function ListArticlesWidget({
             placeholder={localization.localize(msg({ message: "All authors" }))}
             searchable={true}
           />
-        </Group>
+        </SimpleGrid>
       </Poster>
       <Section>
         {count === 0 ? (
-          <>
-            <SectionHeading
-              title={localization.localize(msg({ message: "No results" }))}
-            />
+          author || query ? (
+            <NoResults href={path} query={query} />
+          ) : (
             <Text size="xl">
-              {query
-                ? localization.localize(
-                    msg({ message: `Nothing found for “${query}”` }),
-                  )
-                : author
-                  ? localization.localize(msg({ message: "Nothing found" }))
-                  : localization.localize(msg({ message: "No articles" }))}
+              {localization.localize(msg({ message: "No articles" }))}
             </Text>
-            {(author || query) && (
-              <Text component={LocalizedLink} href={path} variant="meta">
-                {localization.localize(msg({ message: "Clear search" }))} →
-              </Text>
-            )}
-          </>
+          )
         ) : (
           <>
             <SimpleGrid cols={3} spacing="xl" verticalSpacing="xl">

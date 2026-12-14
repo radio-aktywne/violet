@@ -23,6 +23,7 @@ import { ArticleCard } from "../article-card";
 import { MemberCover } from "../member-cover";
 import { RichText } from "../rich-text";
 import { Share } from "../share";
+import { ShowCard } from "../show-card";
 import { constants } from "./constants";
 
 export function MemberWidget({ slug, url }: MemberWidgetInput) {
@@ -40,17 +41,30 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
     }),
   );
 
+  const showsListQuery = useSuspenseQuery(
+    orpcClientSideQueryClient.core.listShows.queryOptions({
+      input: { host: slug },
+    }),
+  );
+
   const member = memberQuery.data;
 
   const photo = typeof member.photo === "object" ? member.photo : null;
-  const shows = (member.shows?.docs ?? []).flatMap((show) =>
-    typeof show === "object" ? [show.title] : [],
-  );
-  const count = articlesListQuery.data.totalDocs;
+
+  const articlesCount = articlesListQuery.data.totalDocs;
   const articles = articlesListQuery.data.docs.slice(0, constants.articles);
   const articlesUrl = createUrl({
     path: "/articles",
     query: { author: member.slug },
+  }).url;
+
+  const showsCount = showsListQuery.data.totalDocs;
+  const shows = showsListQuery.data.docs
+    .filter((show) => !show.ended)
+    .slice(0, constants.shows);
+  const showsUrl = createUrl({
+    path: "/shows",
+    query: { host: member.slug },
   }).url;
 
   return (
@@ -65,22 +79,14 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
           >
             {localization.localize(msg({ message: "Members" }))}
           </Text>
+          {member.role && ` · ${member.role}`}
         </Kicker>
-        {member.role && (
-          <Text fw="bold" size="xl">
-            {member.role}
-          </Text>
-        )}
         <Title>{member.name}</Title>
       </Poster>
       <Reading
         aside={<Share url={url} />}
         details={compact([
-          shows.length > 0 && {
-            label: localization.localize(msg({ message: "Shows" })),
-            value: shows.join(", "),
-          },
-          count > 0 && {
+          articlesCount > 0 && {
             label: localization.localize(msg({ message: "Articles" })),
             value: (
               <Theme component="span" theme={{ primaryColor: "ra-orange" }}>
@@ -89,7 +95,17 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
                   href={articlesUrl}
                   inherit={true}
                 >
-                  {count}
+                  {articlesCount}
+                </Text>
+              </Theme>
+            ),
+          },
+          showsCount > 0 && {
+            label: localization.localize(msg({ message: "Shows" })),
+            value: (
+              <Theme component="span" theme={{ primaryColor: "ra-red" }}>
+                <Text component={LocalizedLink} href={showsUrl} inherit={true}>
+                  {showsCount}
                 </Text>
               </Theme>
             ),
@@ -116,6 +132,25 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
             <SimpleGrid cols={3} spacing="xl" verticalSpacing="xl">
               {articles.map((article) => (
                 <ArticleCard article={article} key={article.id} />
+              ))}
+            </SimpleGrid>
+          </Section>
+        </Theme>
+      )}
+      {shows.length > 0 && (
+        <Theme theme={{ primaryColor: "ra-red" }}>
+          <Section>
+            <SectionHeading
+              actions={
+                <Text component={LocalizedLink} href={showsUrl} variant="meta">
+                  {localization.localize(msg({ message: "All" }))} →
+                </Text>
+              }
+              title={localization.localize(msg({ message: "Shows" }))}
+            />
+            <SimpleGrid cols={4} spacing="xl" verticalSpacing="xl">
+              {shows.map((show) => (
+                <ShowCard key={show.id} show={show} />
               ))}
             </SimpleGrid>
           </Section>
