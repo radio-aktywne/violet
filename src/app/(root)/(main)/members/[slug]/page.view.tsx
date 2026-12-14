@@ -37,6 +37,12 @@ export async function MembersSlugPageView({
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
   void queryClient.prefetchQuery(
+    orpcServerSideQueryClient.core.listAlbums.queryOptions({
+      input: { page: 1, reviewer: pathParameters.slug },
+    }),
+  );
+
+  void queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listArticles.queryOptions({
       input: { author: pathParameters.slug, page: 1 },
     }),

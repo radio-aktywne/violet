@@ -19,6 +19,7 @@ import { orpcClientSideQueryClient } from "../../../../client/orpc/vars/clients"
 import { createUrl } from "../../../../common/generic/lib/create-url";
 import { useLocalization } from "../../../localization/hooks/use-localization";
 import { LocalizedLink } from "../../../routing/components/localized-link";
+import { AlbumCard } from "../album-card";
 import { ArticleCard } from "../article-card";
 import { MemberCover } from "../member-cover";
 import { RichText } from "../rich-text";
@@ -33,6 +34,12 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
   const memberQuery = useSuspenseQuery(
     orpcClientSideQueryClient.core.getMemberBySlug.queryOptions({
       input: { slug: slug },
+    }),
+  );
+
+  const albumsListQuery = useSuspenseQuery(
+    orpcClientSideQueryClient.core.listAlbums.queryOptions({
+      input: { page: 1, reviewer: slug },
     }),
   );
 
@@ -51,6 +58,16 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
   const member = memberQuery.data;
 
   const photo = typeof member.photo === "object" ? member.photo : null;
+
+  const albumsCount = albumsListQuery.data.totalDocs;
+  const albums = albumsListQuery.data.docs.slice(
+    0,
+    constants.limits.cards.albums,
+  );
+  const albumsUrl = createUrl({
+    path: "/albums",
+    query: { reviewer: member.slug },
+  }).url;
 
   const articlesCount = articlesListQuery.data.totalDocs;
   const articles = articlesListQuery.data.docs.slice(
@@ -102,6 +119,16 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
               />
             ),
           },
+          albumsCount > 0 && {
+            label: localization.localize(msg({ message: "Albums" })),
+            value: (
+              <Theme component="span" theme={{ primaryColor: "ra-purple" }}>
+                <Text component={LocalizedLink} href={albumsUrl} inherit={true}>
+                  {albumsCount}
+                </Text>
+              </Theme>
+            ),
+          },
           articlesCount > 0 && {
             label: localization.localize(msg({ message: "Articles" })),
             value: (
@@ -134,6 +161,25 @@ export function MemberWidget({ slug, url }: MemberWidgetInput) {
             <SimpleGrid cols={4} spacing="xl" verticalSpacing="xl">
               {showCards.map((show) => (
                 <ShowCard key={show.id} show={show} />
+              ))}
+            </SimpleGrid>
+          </Section>
+        </Theme>
+      )}
+      {albums.length > 0 && (
+        <Theme theme={{ primaryColor: "ra-purple" }}>
+          <Section>
+            <SectionHeading
+              actions={
+                <Text component={LocalizedLink} href={albumsUrl} variant="meta">
+                  {localization.localize(msg({ message: "All" }))} →
+                </Text>
+              }
+              title={localization.localize(msg({ message: "Albums" }))}
+            />
+            <SimpleGrid cols={6} spacing="xl" verticalSpacing="xl">
+              {albums.map((album) => (
+                <AlbumCard album={album} key={album.id} />
               ))}
             </SimpleGrid>
           </Section>

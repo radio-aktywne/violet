@@ -1,11 +1,11 @@
 import { Group, Pagination } from "@mantine/core";
 import { useCallback } from "react";
 
-import type { ControlsInput } from "./types";
+import type { PagerInput } from "./types";
 
-import { LocalizedLink } from "../../../../../routing/components/localized-link";
+import { LocalizedLink } from "../../../routing/components/localized-link";
 
-export function Controls({ getPageHref, page, pages }: ControlsInput) {
+export function Pager({ getPageHref, page, pages }: PagerInput) {
   const getItemProps = useCallback(
     (page: number) => ({ component: LocalizedLink, href: getPageHref(page) }),
     [getPageHref],
