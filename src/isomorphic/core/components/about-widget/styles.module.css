@@ -1,0 +1,34 @@
+.contact {
+  scroll-margin-top: var(--app-shell-header-offset, 0);
+}
+
+.logo {
+  aspect-ratio: var(--logo-ratio);
+  background-color: currentcolor;
+  height: min(100%, calc(100% / sqrt(var(--logo-ratio))));
+  mask-position: left bottom;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  max-width: 100%;
+}
+
+.partner {
+  align-items: flex-end;
+  display: flex;
+  height: calc(var(--mantine-spacing-xl) * 3);
+}
+
+.row {
+  align-items: center;
+  border-bottom: 0.125rem solid var(--mantine-color-text);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: var(--mantine-spacing-md);
+}
+
+.rows {
+  column-gap: var(--mantine-spacing-xl);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+}

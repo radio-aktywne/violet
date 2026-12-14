@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro";
 export const commonRoutingConstants = {
   routes: {
     "/": msg({ message: "/" }),
+    "/about": msg({ message: "/about" }),
     "/albums": msg({ message: "/albums" }),
     "/albums/[slug]": msg({ message: "/albums/[slug]" }),
     "/articles": msg({ message: "/articles" }),
