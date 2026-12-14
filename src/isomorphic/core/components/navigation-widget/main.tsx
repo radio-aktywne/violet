@@ -14,12 +14,21 @@ export function NavigationWidget({}: NavigationWidgetInput) {
   const { pathname } = useDelocalizedPathname();
 
   return (
-    <NavLink
-      active={pathname.startsWith("/articles")}
-      color="ra-orange"
-      component={LocalizedLink}
-      href="/articles"
-      label={localization.localize(msg({ message: "Articles" }))}
-    />
+    <>
+      <NavLink
+        active={pathname.startsWith("/articles")}
+        color="ra-orange"
+        component={LocalizedLink}
+        href="/articles"
+        label={localization.localize(msg({ message: "Articles" }))}
+      />
+      <NavLink
+        active={pathname.startsWith("/members")}
+        color="ra-pink"
+        component={LocalizedLink}
+        href="/members"
+        label={localization.localize(msg({ message: "Members" }))}
+      />
+    </>
   );
 }

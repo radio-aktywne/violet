@@ -58,50 +58,6 @@ export const ImageSchema = z.object({
 });
 
 /**
- * Member
- */
-export const MemberSchema = z.object({
-  id: z.string(),
-  _order: z.string().nullish(),
-  name: z.string(),
-  slug: z.string().register(z.globalRegistry, {
-    description: "Created automatically, but can be changed",
-  }),
-  previousSlugs: z.array(z.string()).nullish(),
-  former: z.boolean().nullish(),
-  role: z.string().nullish(),
-  photo: z.union([z.string(), ImageSchema]).nullish(),
-  bio: z
-    .object({
-      root: z.object({
-        type: z.string(),
-        children: z.array(
-          z.looseObject({
-            type: z.string(),
-            version: z.int(),
-          }),
-        ),
-        direction: z.union([z.literal("ltr"), z.literal("rtl")]).nullable(),
-        format: z.enum([
-          "left",
-          "start",
-          "center",
-          "right",
-          "end",
-          "justify",
-          "",
-        ]),
-        indent: z.int(),
-        version: z.int(),
-      }),
-    })
-    .nullish(),
-  updatedAt: z.string(),
-  createdAt: z.string(),
-  _status: z.enum(["draft", "published"]).optional(),
-});
-
-/**
  * Album query operations
  */
 export const AlbumQueryOperationsSchema = z.object({
@@ -1144,6 +1100,26 @@ export const SiteSettingsWriteSchema = z.object({
 });
 
 /**
+ * Album reference
+ */
+export const AlbumReferenceSchema = z.object({
+  id: z.string(),
+  slug: z.string().register(z.globalRegistry, {
+    description: "Created automatically, but can be changed",
+  }),
+});
+
+/**
+ * Article reference
+ */
+export const ArticleReferenceSchema = z.object({
+  id: z.string(),
+  slug: z.string().register(z.globalRegistry, {
+    description: "Created automatically, but can be changed",
+  }),
+});
+
+/**
  * Member reference
  */
 export const MemberReferenceSchema = z.object({
@@ -1247,6 +1223,16 @@ export const ArticleSchema = z.object({
 });
 
 /**
+ * Recording reference
+ */
+export const RecordingReferenceSchema = z.object({
+  id: z.string(),
+  slug: z.string().register(z.globalRegistry, {
+    description: "Created automatically, but can be changed",
+  }),
+});
+
+/**
  * Show
  */
 export const ShowSchema = z.object({
@@ -1287,6 +1273,13 @@ export const ShowSchema = z.object({
       }),
     })
     .nullish(),
+  recordings: z
+    .object({
+      docs: z.array(z.union([z.string(), RecordingReferenceSchema])).optional(),
+      hasNextPage: z.boolean().optional(),
+      totalDocs: z.number().optional(),
+    })
+    .optional(),
   updatedAt: z.string(),
   createdAt: z.string(),
   _status: z.enum(["draft", "published"]).optional(),
@@ -1301,6 +1294,71 @@ export const ShowReferenceSchema = z.object({
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+});
+
+/**
+ * Member
+ */
+export const MemberSchema = z.object({
+  id: z.string(),
+  _order: z.string().nullish(),
+  name: z.string(),
+  slug: z.string().register(z.globalRegistry, {
+    description: "Created automatically, but can be changed",
+  }),
+  previousSlugs: z.array(z.string()).nullish(),
+  former: z.boolean().nullish(),
+  role: z.string().nullish(),
+  photo: z.union([z.string(), ImageSchema]).nullish(),
+  bio: z
+    .object({
+      root: z.object({
+        type: z.string(),
+        children: z.array(
+          z.looseObject({
+            type: z.string(),
+            version: z.int(),
+          }),
+        ),
+        direction: z.union([z.literal("ltr"), z.literal("rtl")]).nullable(),
+        format: z.enum([
+          "left",
+          "start",
+          "center",
+          "right",
+          "end",
+          "justify",
+          "",
+        ]),
+        indent: z.int(),
+        version: z.int(),
+      }),
+    })
+    .nullish(),
+  articles: z
+    .object({
+      docs: z.array(z.union([z.string(), ArticleReferenceSchema])).optional(),
+      hasNextPage: z.boolean().optional(),
+      totalDocs: z.number().optional(),
+    })
+    .optional(),
+  albums: z
+    .object({
+      docs: z.array(z.union([z.string(), AlbumReferenceSchema])).optional(),
+      hasNextPage: z.boolean().optional(),
+      totalDocs: z.number().optional(),
+    })
+    .optional(),
+  shows: z
+    .object({
+      docs: z.array(z.union([z.string(), ShowReferenceSchema])).optional(),
+      hasNextPage: z.boolean().optional(),
+      totalDocs: z.number().optional(),
+    })
+    .optional(),
+  updatedAt: z.string(),
+  createdAt: z.string(),
+  _status: z.enum(["draft", "published"]).optional(),
 });
 
 /**
@@ -1348,6 +1406,213 @@ export const RecordingSchema = z.object({
   updatedAt: z.string(),
   createdAt: z.string(),
   _status: z.enum(["draft", "published"]).optional(),
+});
+
+export const AlbumSelectSchema = z.object({
+  title: z.boolean().optional(),
+  artist: z.boolean().optional(),
+  slug: z.boolean().optional(),
+  previousSlugs: z.boolean().optional(),
+  publishedAt: z.boolean().optional(),
+  reviewers: z.boolean().optional(),
+  url: z.boolean().optional(),
+  cover: z.boolean().optional(),
+  lead: z.boolean().optional(),
+  description: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  _status: z.boolean().optional(),
+});
+
+export const ArticleSelectSchema = z.object({
+  title: z.boolean().optional(),
+  slug: z.boolean().optional(),
+  previousSlugs: z.boolean().optional(),
+  publishedAt: z.boolean().optional(),
+  authors: z.boolean().optional(),
+  cover: z.boolean().optional(),
+  lead: z.boolean().optional(),
+  content: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  _status: z.boolean().optional(),
+});
+
+export const AudioSelectSchema = z.object({
+  prefix: z.boolean().optional(),
+  _objectKey: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  url: z.boolean().optional(),
+  thumbnailURL: z.boolean().optional(),
+  filename: z.boolean().optional(),
+  mimeType: z.boolean().optional(),
+  filesize: z.boolean().optional(),
+  width: z.boolean().optional(),
+  height: z.boolean().optional(),
+  focalX: z.boolean().optional(),
+  focalY: z.boolean().optional(),
+});
+
+export const ImageSelectSchema = z.object({
+  alt: z.boolean().optional(),
+  prefix: z.boolean().optional(),
+  _objectKey: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  url: z.boolean().optional(),
+  thumbnailURL: z.boolean().optional(),
+  filename: z.boolean().optional(),
+  mimeType: z.boolean().optional(),
+  filesize: z.boolean().optional(),
+  width: z.boolean().optional(),
+  height: z.boolean().optional(),
+  focalX: z.boolean().optional(),
+  focalY: z.boolean().optional(),
+  sizes: z
+    .union([
+      z.boolean(),
+      z.object({
+        thumbnail: z
+          .union([
+            z.boolean(),
+            z.object({
+              url: z.boolean().optional(),
+              width: z.boolean().optional(),
+              height: z.boolean().optional(),
+              mimeType: z.boolean().optional(),
+              filesize: z.boolean().optional(),
+              filename: z.boolean().optional(),
+            }),
+          ])
+          .optional(),
+      }),
+    ])
+    .optional(),
+});
+
+export const MemberSelectSchema = z.object({
+  _order: z.boolean().optional(),
+  name: z.boolean().optional(),
+  slug: z.boolean().optional(),
+  previousSlugs: z.boolean().optional(),
+  former: z.boolean().optional(),
+  role: z.boolean().optional(),
+  photo: z.boolean().optional(),
+  bio: z.boolean().optional(),
+  articles: z.boolean().optional(),
+  albums: z.boolean().optional(),
+  shows: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  _status: z.boolean().optional(),
+});
+
+export const RecordingSelectSchema = z.object({
+  title: z.boolean().optional(),
+  slug: z.boolean().optional(),
+  previousSlugs: z.boolean().optional(),
+  publishedAt: z.boolean().optional(),
+  audio: z.boolean().optional(),
+  show: z.boolean().optional(),
+  cover: z.boolean().optional(),
+  lead: z.boolean().optional(),
+  description: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  _status: z.boolean().optional(),
+});
+
+export const ShowSelectSchema = z.object({
+  title: z.boolean().optional(),
+  slug: z.boolean().optional(),
+  previousSlugs: z.boolean().optional(),
+  ended: z.boolean().optional(),
+  hosts: z.boolean().optional(),
+  cover: z.boolean().optional(),
+  lead: z.boolean().optional(),
+  description: z.boolean().optional(),
+  recordings: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  _status: z.boolean().optional(),
+});
+
+export const AboutUsSelectSchema = z.object({
+  content: z.boolean().optional(),
+  _status: z.boolean().optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  globalType: z.boolean().optional(),
+});
+
+export const SiteSettingsSelectSchema = z.object({
+  socials: z
+    .union([
+      z.boolean(),
+      z.object({
+        name: z.boolean().optional(),
+        icon: z.boolean().optional(),
+        url: z.boolean().optional(),
+        id: z.boolean().optional(),
+      }),
+    ])
+    .optional(),
+  partners: z
+    .union([
+      z.boolean(),
+      z.object({
+        name: z.boolean().optional(),
+        logo: z.boolean().optional(),
+        url: z.boolean().optional(),
+        id: z.boolean().optional(),
+      }),
+    ])
+    .optional(),
+  contact: z
+    .union([
+      z.boolean(),
+      z.object({
+        emails: z
+          .union([
+            z.boolean(),
+            z.object({
+              label: z.boolean().optional(),
+              email: z.boolean().optional(),
+              id: z.boolean().optional(),
+            }),
+          ])
+          .optional(),
+        addresses: z
+          .union([
+            z.boolean(),
+            z.object({
+              label: z.boolean().optional(),
+              street: z.boolean().optional(),
+              details: z.boolean().optional(),
+              postalCode: z.boolean().optional(),
+              city: z.boolean().optional(),
+              country: z.boolean().optional(),
+              id: z.boolean().optional(),
+            }),
+          ])
+          .optional(),
+      }),
+    ])
+    .optional(),
+  updatedAt: z.boolean().optional(),
+  createdAt: z.boolean().optional(),
+  globalType: z.boolean().optional(),
+});
+
+export const PopulateSchema = z.object({
+  albums: AlbumSelectSchema.optional(),
+  articles: ArticleSelectSchema.optional(),
+  audio: AudioSelectSchema.optional(),
+  images: ImageSelectSchema.optional(),
+  members: MemberSelectSchema.optional(),
+  recordings: RecordingSelectSchema.optional(),
+  shows: ShowSelectSchema.optional(),
 });
 
 /**
@@ -1530,6 +1795,158 @@ export const ShowQueryOperationsOrSchema = z.object({
       z.lazy((): any => ShowQueryOperationsOrSchema),
     ]),
   ),
+});
+
+export const MemberJoinsSchema = z.object({
+  articles: z
+    .union([
+      z.literal(false),
+      z.object({
+        count: z.boolean().optional(),
+        limit: z.number().optional(),
+        page: z.number().optional(),
+        sort: z
+          .enum([
+            "title",
+            "-title",
+            "slug",
+            "-slug",
+            "previousSlugs",
+            "-previousSlugs",
+            "publishedAt",
+            "-publishedAt",
+            "updatedAt",
+            "-updatedAt",
+            "createdAt",
+            "-createdAt",
+          ])
+          .optional(),
+        where: z
+          .record(z.string(), z.unknown())
+          .and(
+            z.union([
+              ArticleQueryOperationsSchema,
+              ArticleQueryOperationsAndSchema,
+              ArticleQueryOperationsOrSchema,
+            ]),
+          )
+          .optional(),
+      }),
+    ])
+    .optional(),
+  albums: z
+    .union([
+      z.literal(false),
+      z.object({
+        count: z.boolean().optional(),
+        limit: z.number().optional(),
+        page: z.number().optional(),
+        sort: z
+          .enum([
+            "title",
+            "-title",
+            "artist",
+            "-artist",
+            "slug",
+            "-slug",
+            "previousSlugs",
+            "-previousSlugs",
+            "publishedAt",
+            "-publishedAt",
+            "url",
+            "-url",
+            "updatedAt",
+            "-updatedAt",
+            "createdAt",
+            "-createdAt",
+          ])
+          .optional(),
+        where: z
+          .record(z.string(), z.unknown())
+          .and(
+            z.union([
+              AlbumQueryOperationsSchema,
+              AlbumQueryOperationsAndSchema,
+              AlbumQueryOperationsOrSchema,
+            ]),
+          )
+          .optional(),
+      }),
+    ])
+    .optional(),
+  shows: z
+    .union([
+      z.literal(false),
+      z.object({
+        count: z.boolean().optional(),
+        limit: z.number().optional(),
+        page: z.number().optional(),
+        sort: z
+          .enum([
+            "title",
+            "-title",
+            "slug",
+            "-slug",
+            "previousSlugs",
+            "-previousSlugs",
+            "updatedAt",
+            "-updatedAt",
+            "createdAt",
+            "-createdAt",
+          ])
+          .optional(),
+        where: z
+          .record(z.string(), z.unknown())
+          .and(
+            z.union([
+              ShowQueryOperationsSchema,
+              ShowQueryOperationsAndSchema,
+              ShowQueryOperationsOrSchema,
+            ]),
+          )
+          .optional(),
+      }),
+    ])
+    .optional(),
+});
+
+export const ShowJoinsSchema = z.object({
+  recordings: z
+    .union([
+      z.literal(false),
+      z.object({
+        count: z.boolean().optional(),
+        limit: z.number().optional(),
+        page: z.number().optional(),
+        sort: z
+          .enum([
+            "title",
+            "-title",
+            "slug",
+            "-slug",
+            "previousSlugs",
+            "-previousSlugs",
+            "publishedAt",
+            "-publishedAt",
+            "updatedAt",
+            "-updatedAt",
+            "createdAt",
+            "-createdAt",
+          ])
+          .optional(),
+        where: z
+          .record(z.string(), z.unknown())
+          .and(
+            z.union([
+              RecordingQueryOperationsSchema,
+              RecordingQueryOperationsAndSchema,
+              RecordingQueryOperationsOrSchema,
+            ]),
+          )
+          .optional(),
+      }),
+    ])
+    .optional(),
 });
 
 /**
@@ -2276,6 +2693,8 @@ export const ZFindAlbumByIdQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: AlbumSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2360,6 +2779,8 @@ export const ZFindArticleByIdQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: ArticleSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2444,6 +2865,8 @@ export const ZFindAudioByIdQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: AudioSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2528,6 +2951,8 @@ export const ZFindImageByIdQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: ImageSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2601,23 +3026,6 @@ export const ZDeleteMemberQuery = z.object({
  * Member object
  */
 export const DeleteMemberResponseSchema = MemberSchema;
-
-export const ZFindMemberByIdPath = z.object({
-  id: z.string().register(z.globalRegistry, {
-    description: "ID of the Member",
-  }),
-});
-
-export const ZFindMemberByIdQuery = z.object({
-  depth: z.number().optional(),
-  locale: z.string().optional(),
-  "fallback-locale": z.string().optional(),
-});
-
-/**
- * Member object
- */
-export const FindMemberByIdResponseSchema = MemberSchema;
 
 /**
  * Member
@@ -2696,6 +3104,8 @@ export const ZFindRecordingByIdQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: RecordingSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2770,23 +3180,6 @@ export const ZDeleteShowQuery = z.object({
  */
 export const DeleteShowResponseSchema = ShowSchema;
 
-export const ZFindShowByIdPath = z.object({
-  id: z.string().register(z.globalRegistry, {
-    description: "ID of the Show",
-  }),
-});
-
-export const ZFindShowByIdQuery = z.object({
-  depth: z.number().optional(),
-  locale: z.string().optional(),
-  "fallback-locale": z.string().optional(),
-});
-
-/**
- * Show object
- */
-export const FindShowByIdResponseSchema = ShowSchema;
-
 /**
  * Show
  */
@@ -2813,6 +3206,8 @@ export const ZGetApiGlobalsAboutQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: AboutUsSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2834,6 +3229,8 @@ export const ZGetApiGlobalsSettingsQuery = z.object({
   depth: z.number().optional(),
   locale: z.string().optional(),
   "fallback-locale": z.string().optional(),
+  select: SiteSettingsSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2887,6 +3284,8 @@ export const ZListAlbumsQuery = z.object({
       ]),
     )
     .optional(),
+  select: AlbumSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -2941,6 +3340,8 @@ export const ZListArticlesQuery = z.object({
       ]),
     )
     .optional(),
+  select: ArticleSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -3009,6 +3410,8 @@ export const ZListAudioQuery = z.object({
       ]),
     )
     .optional(),
+  select: AudioSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -3079,6 +3482,8 @@ export const ZListImagesQuery = z.object({
       ]),
     )
     .optional(),
+  select: ImageSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -3135,6 +3540,9 @@ export const ZListMembersQuery = z.object({
       ]),
     )
     .optional(),
+  select: MemberSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
+  joins: MemberJoinsSchema.optional(),
 });
 
 /**
@@ -3156,6 +3564,26 @@ export const ListMembersResponseSchema = z
   .register(z.globalRegistry, {
     description: "List of Members",
   });
+
+export const ZFindMemberByIdPath = z.object({
+  id: z.string().register(z.globalRegistry, {
+    description: "ID of the Member",
+  }),
+});
+
+export const ZFindMemberByIdQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+  select: MemberSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
+  joins: MemberJoinsSchema.optional(),
+});
+
+/**
+ * Member object
+ */
+export const FindMemberByIdResponseSchema = MemberSchema;
 
 export const ZListRecordingsQuery = z.object({
   page: z.number().optional(),
@@ -3189,6 +3617,8 @@ export const ZListRecordingsQuery = z.object({
       ]),
     )
     .optional(),
+  select: RecordingSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
 });
 
 /**
@@ -3241,6 +3671,9 @@ export const ZListShowsQuery = z.object({
       ]),
     )
     .optional(),
+  select: ShowSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
+  joins: ShowJoinsSchema.optional(),
 });
 
 /**
@@ -3262,6 +3695,26 @@ export const ListShowsResponseSchema = z
   .register(z.globalRegistry, {
     description: "List of Shows",
   });
+
+export const ZFindShowByIdPath = z.object({
+  id: z.string().register(z.globalRegistry, {
+    description: "ID of the Show",
+  }),
+});
+
+export const ZFindShowByIdQuery = z.object({
+  depth: z.number().optional(),
+  locale: z.string().optional(),
+  "fallback-locale": z.string().optional(),
+  select: ShowSelectSchema.optional(),
+  populate: PopulateSchema.optional(),
+  joins: ShowJoinsSchema.optional(),
+});
+
+/**
+ * Show object
+ */
+export const FindShowByIdResponseSchema = ShowSchema;
 
 export const ListAlbumsRequestSchema = z.object({
   body: z.never().optional(),

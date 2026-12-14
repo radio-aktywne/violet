@@ -21,8 +21,9 @@ import { useLocalization } from "../../../localization/hooks/use-localization";
 import { LocalizedLink } from "../../../routing/components/localized-link";
 import { ArticleCard } from "../article-card";
 import { ArticleCover } from "../article-cover";
-import { ArticleContent } from "./components/article-content";
-import { Share } from "./components/share";
+import { MemberLinks } from "../member-links";
+import { RichText } from "../rich-text";
+import { Share } from "../share";
 import { constants } from "./constants";
 
 export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
@@ -44,7 +45,7 @@ export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
 
   const cover = typeof article.cover === "object" ? article.cover : null;
   const authors = (article.authors ?? []).flatMap((author) =>
-    typeof author === "object" ? [author.name] : [],
+    typeof author === "object" ? [author] : [],
   );
   const articles = articlesListQuery.data.docs
     .filter((other) => other.id !== article.id)
@@ -52,7 +53,7 @@ export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
 
   return (
     <Theme theme={{ primaryColor: "ra-orange" }}>
-      <Poster cover={<ArticleCover image={cover} shadowSize="lg" />}>
+      <Poster cover={<ArticleCover image={cover} />}>
         <Kicker>
           <Text
             component={LocalizedLink}
@@ -107,13 +108,13 @@ export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
                       ),
                     }),
                   ),
-                  value: authors.join(", "),
+                  value: <MemberLinks members={authors} />,
                 },
               ]
             : []
         }
       >
-        <ArticleContent nodes={article.content.root.children} />
+        <RichText nodes={article.content.root.children} />
       </Reading>
       {articles.length > 0 && (
         <Section>

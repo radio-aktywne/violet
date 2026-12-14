@@ -5,9 +5,9 @@ import { TbBrandFacebook, TbBrandX, TbLink } from "react-icons/tb";
 
 import type { ShareInput } from "./types";
 
-import { createUrl } from "../../../../../../common/generic/lib/create-url";
-import { useLocalization } from "../../../../../localization/hooks/use-localization";
-import { useNotifications } from "../../../../../notifications/hooks/use-notifications";
+import { createUrl } from "../../../../common/generic/lib/create-url";
+import { useLocalization } from "../../../localization/hooks/use-localization";
+import { useNotifications } from "../../../notifications/hooks/use-notifications";
 
 export function Share({ url }: ShareInput) {
   const { localization } = useLocalization();

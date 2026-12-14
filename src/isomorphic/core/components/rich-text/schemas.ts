@@ -1,9 +1,6 @@
 import * as z from "zod";
 
-import {
-  ArticleSchema,
-  ImageSchema,
-} from "../../../../../../common/apis/peony/schemas";
+import { ImageSchema } from "../../../../common/apis/peony/schemas";
 
 export const Schemas = {
   Node: z.discriminatedUnion("type", [
@@ -17,10 +14,8 @@ export const Schemas = {
         }),
         z.object({
           doc: z.object({
-            value: z
-              .object({ slug: ArticleSchema.shape.slug })
-              .nullable()
-              .catch(null),
+            relationTo: z.string(),
+            value: z.object({ slug: z.string() }).nullable().catch(null),
           }),
           linkType: z.literal("internal"),
           newTab: z.boolean(),
