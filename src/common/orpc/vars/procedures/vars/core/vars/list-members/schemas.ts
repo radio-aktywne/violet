@@ -6,8 +6,10 @@ import {
 } from "../../../../../../../apis/peony/schemas";
 
 export const Schemas = {
-  Input: z.object({
-    query: MemberQueryOperationsSchema.shape.name.unwrap().shape.like,
-  }),
+  Input: z
+    .object({
+      query: MemberQueryOperationsSchema.shape.name.unwrap().shape.like,
+    })
+    .optional(),
   Output: ListMembersResponseSchema,
 };

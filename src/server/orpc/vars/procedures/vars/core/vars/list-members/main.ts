@@ -9,7 +9,7 @@ export const listMembers = orpcServerRootBase.core.listMembers.handler(
           limit: 0,
           where: {
             _status: { equals: "published" },
-            ...(input.query ? { name: { like: input.query } } : {}),
+            ...(input?.query ? { name: { like: input.query } } : {}),
           },
         },
       });

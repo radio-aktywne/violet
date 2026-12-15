@@ -8,8 +8,8 @@ export const listShows = orpcServerRootBase.core.listShows.handler(
         limit: 0,
         where: {
           _status: { equals: "published" },
-          ...(input.host ? { "hosts.slug": { equals: input.host } } : {}),
-          ...(input.query ? { title: { like: input.query } } : {}),
+          ...(input?.host ? { "hosts.slug": { equals: input.host } } : {}),
+          ...(input?.query ? { title: { like: input.query } } : {}),
         },
       },
     });

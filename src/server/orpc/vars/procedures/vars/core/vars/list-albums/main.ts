@@ -6,11 +6,11 @@ export const listAlbums = orpcServerRootBase.core.listAlbums.handler(
     const { data: listAlbumsData } = await state.current.apis.peony.listAlbums({
       query: {
         limit: 18,
-        page: input.page,
+        page: input?.page,
         sort: "-publishedAt",
         where: {
           _status: { equals: "published" },
-          ...(input.query
+          ...(input?.query
             ? {
                 or: [
                   { title: { like: input.query } },
@@ -18,7 +18,7 @@ export const listAlbums = orpcServerRootBase.core.listAlbums.handler(
                 ],
               }
             : {}),
-          ...(input.reviewer
+          ...(input?.reviewer
             ? { "reviewers.slug": { equals: input.reviewer } }
             : {}),
         },

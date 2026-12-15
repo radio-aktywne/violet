@@ -43,6 +43,12 @@ export function NavigationWidget({}: NavigationWidgetInput) {
         href="/members"
         label={localization.localize(msg({ message: "Members" }))}
       />
+      <NavLink
+        active={pathname.startsWith("/about")}
+        component={LocalizedLink}
+        href="/about"
+        label={localization.localize(msg({ message: "About us" }))}
+      />
     </>
   );
 }
