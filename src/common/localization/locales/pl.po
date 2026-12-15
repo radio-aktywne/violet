@@ -91,7 +91,7 @@ msgstr "/audycje"
 msgid "/shows/[slug]"
 msgstr "/audycje/[slug]"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:113
+#: src/isomorphic/core/components/about-widget/main.tsx:102
 #: src/isomorphic/core/components/navigation-widget/main.tsx:50
 msgid "About us"
 msgstr "O nas"
@@ -100,10 +100,13 @@ msgstr "O nas"
 msgid "About us • Radio Aktywne"
 msgstr "O nas • Radio Aktywne"
 
-#: src/isomorphic/core/components/album-widget/main.tsx:63
-#: src/isomorphic/core/components/list-albums-widget/main.tsx:94
 #: src/isomorphic/core/components/member-widget/main.tsx:123
 #: src/isomorphic/core/components/member-widget/main.tsx:178
+msgid "Album reviews"
+msgstr "Recenzje płyt"
+
+#: src/isomorphic/core/components/album-widget/main.tsx:63
+#: src/isomorphic/core/components/list-albums-widget/main.tsx:94
 #: src/isomorphic/core/components/navigation-widget/main.tsx:30
 msgid "Albums"
 msgstr "Płyty"
@@ -120,7 +123,7 @@ msgstr "Płyty • Radio Aktywne"
 msgid "All"
 msgstr "Wszystkie"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:171
+#: src/isomorphic/core/components/about-widget/main.tsx:160
 msgctxt "members"
 msgid "All"
 msgstr "Wszyscy"
@@ -146,7 +149,7 @@ msgstr "Wystąpił nieoczekiwany błąd"
 msgid "and"
 msgstr "i"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:141
+#: src/isomorphic/core/components/about-widget/main.tsx:130
 #: src/isomorphic/core/components/article-widget/main.tsx:64
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:94
 #: src/isomorphic/core/components/member-widget/main.tsx:133
@@ -167,12 +170,12 @@ msgstr "Autor"
 msgid "Clear search"
 msgstr "Wyczyść wyszukiwanie"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:189
+#: src/isomorphic/core/components/about-widget/main.tsx:178
 #: src/isomorphic/core/components/footer-widget/main.tsx:27
 msgid "contact"
 msgstr "kontakt"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:193
+#: src/isomorphic/core/components/about-widget/main.tsx:181
 #: src/isomorphic/core/components/footer-widget/main.tsx:30
 msgid "Contact"
 msgstr "Kontakt"
@@ -238,8 +241,8 @@ msgstr "Skopiowano link"
 msgid "Listen to the album"
 msgstr "Posłuchaj płyty"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:151
-#: src/isomorphic/core/components/about-widget/main.tsx:176
+#: src/isomorphic/core/components/about-widget/main.tsx:140
+#: src/isomorphic/core/components/about-widget/main.tsx:165
 #: src/isomorphic/core/components/list-members-widget/main.tsx:77
 #: src/isomorphic/core/components/member-widget/main.tsx:103
 #: src/isomorphic/core/components/navigation-widget/main.tsx:44
@@ -290,7 +293,7 @@ msgstr "Nic nie znaleźliśmy"
 msgid "Nothing found for “{query}”"
 msgstr "Nic nie znaleźliśmy dla „{query}”"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:211
+#: src/isomorphic/core/components/about-widget/main.tsx:198
 msgid "Partners"
 msgstr "Partnerzy"
 
@@ -298,7 +301,7 @@ msgstr "Partnerzy"
 msgid "Radio Aktywne"
 msgstr "Radio Aktywne"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:130
+#: src/isomorphic/core/components/about-widget/main.tsx:119
 msgid "Recommended albums"
 msgstr "Polecane płyty"
 
@@ -330,7 +333,7 @@ msgstr "Szukaj audycji"
 msgid "Share"
 msgstr "Udostępnij"
 
-#: src/isomorphic/core/components/about-widget/main.tsx:119
+#: src/isomorphic/core/components/about-widget/main.tsx:108
 #: src/isomorphic/core/components/list-shows-widget/main.tsx:90
 #: src/isomorphic/core/components/member-widget/main.tsx:113
 #: src/isomorphic/core/components/member-widget/main.tsx:159
