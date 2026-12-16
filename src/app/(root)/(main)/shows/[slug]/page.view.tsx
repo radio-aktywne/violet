@@ -36,6 +36,12 @@ export async function ShowsSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
+  void queryClient.prefetchQuery(
+    orpcServerSideQueryClient.core.listRecordings.queryOptions({
+      input: { page: 1, show: pathParameters.slug },
+    }),
+  );
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <ShowWidget slug={pathParameters.slug} url={originalRequestUrl} />

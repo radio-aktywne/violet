@@ -10,6 +10,8 @@ export const commonRoutingConstants = {
     "/articles/[slug]": msg({ message: "/articles/[slug]" }),
     "/members": msg({ message: "/members" }),
     "/members/[slug]": msg({ message: "/members/[slug]" }),
+    "/recordings": msg({ message: "/recordings" }),
+    "/recordings/[slug]": msg({ message: "/recordings/[slug]" }),
     "/shows": msg({ message: "/shows" }),
     "/shows/[slug]": msg({ message: "/shows/[slug]" }),
   },

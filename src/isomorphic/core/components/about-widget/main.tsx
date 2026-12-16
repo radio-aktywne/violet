@@ -51,6 +51,10 @@ export function AboutWidget({ url }: AboutWidgetInput) {
     orpcClientSideQueryClient.core.listPartners.queryOptions(),
   );
 
+  const recordingsListQuery = useSuspenseQuery(
+    orpcClientSideQueryClient.core.listRecordings.queryOptions(),
+  );
+
   const showsListQuery = useSuspenseQuery(
     orpcClientSideQueryClient.core.listShows.queryOptions(),
   );
@@ -70,6 +74,8 @@ export function AboutWidget({ url }: AboutWidgetInput) {
   const members = currentMembers.slice(0, constants.limits.cards.members);
 
   const partners = partnersListQuery.data.partners ?? [];
+
+  const recordingsCount = recordingsListQuery.data.totalDocs;
 
   const currentShows = showsListQuery.data.docs.filter(
     (show) => !(show.ended ?? false),
@@ -110,6 +116,20 @@ export function AboutWidget({ url }: AboutWidgetInput) {
               <Theme component="span" theme={{ primaryColor: "ra-red" }}>
                 <Text component={LocalizedLink} href="/shows" inherit={true}>
                   {currentShows.length}
+                </Text>
+              </Theme>
+            ),
+          },
+          recordingsCount > 0 && {
+            label: localization.localize(msg({ message: "Recordings" })),
+            value: (
+              <Theme component="span" theme={{ primaryColor: "ra-blue" }}>
+                <Text
+                  component={LocalizedLink}
+                  href="/recordings"
+                  inherit={true}
+                >
+                  {recordingsCount}
                 </Text>
               </Theme>
             ),

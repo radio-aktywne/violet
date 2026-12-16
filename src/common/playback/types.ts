@@ -20,3 +20,17 @@ export type PlaybackShow = {
 };
 
 export type PlaybackItem = PlaybackShow | PlaybackSong;
+
+export type PlaybackRecordingShow = {
+  id: string;
+  slug: string;
+  title: string;
+};
+
+export type PlaybackRecording = {
+  cover?: string;
+  show?: PlaybackRecordingShow;
+  slug: string;
+  title: string;
+  url: string;
+};

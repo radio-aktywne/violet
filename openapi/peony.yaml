@@ -353,6 +353,8 @@ paths:
           schema:
             type: string
             enum:
+              - duration
+              - -duration
               - prefix
               - -prefix
               - _objectKey
@@ -1490,6 +1492,11 @@ components:
       properties:
         id:
           type: string
+        duration:
+          description: Measured automatically from the file
+          type:
+            - number
+            - "null"
         prefix:
           type:
             - string
@@ -2443,6 +2450,25 @@ components:
       title: Audio query operations
       type: object
       properties:
+        duration:
+          type: object
+          properties:
+            equals:
+              type: number
+            not_equals:
+              type: number
+            in:
+              type: string
+            not_in:
+              type: string
+            greater_than:
+              type: number
+            greater_than_equal:
+              type: number
+            less_than:
+              type: number
+            less_than_equal:
+              type: number
         prefix:
           type: object
           properties:
@@ -4168,11 +4194,20 @@ components:
       properties:
         id:
           type: string
+        title:
+          type: string
         slug:
           description: Created automatically, but can be changed
           type: string
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
       required:
         - id
+        - title
         - slug
     ArticleReference:
       type: object
@@ -4181,11 +4216,20 @@ components:
       properties:
         id:
           type: string
+        title:
+          type: string
         slug:
           description: Created automatically, but can be changed
           type: string
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
       required:
         - id
+        - title
         - slug
     MemberReference:
       type: object
@@ -4199,6 +4243,12 @@ components:
         slug:
           description: Created automatically, but can be changed
           type: string
+        photo:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
       required:
         - id
         - name
@@ -4210,11 +4260,20 @@ components:
       properties:
         id:
           type: string
+        title:
+          type: string
         slug:
           description: Created automatically, but can be changed
           type: string
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
       required:
         - id
+        - title
         - slug
     ShowReference:
       type: object
@@ -4228,6 +4287,12 @@ components:
         slug:
           description: Created automatically, but can be changed
           type: string
+        cover:
+          oneOf:
+            - type:
+                - string
+                - "null"
+            - $ref: "#/components/schemas/Image"
       required:
         - id
         - title
@@ -4292,6 +4357,8 @@ components:
       type: object
       additionalProperties: false
       properties:
+        duration:
+          type: boolean
         prefix:
           type: boolean
         _objectKey:
@@ -5146,6 +5213,11 @@ components:
             additionalProperties: false
             title: Audio
             properties:
+              duration:
+                description: Measured automatically from the file
+                type:
+                  - number
+                  - "null"
               prefix:
                 type:
                   - string
@@ -5200,6 +5272,11 @@ components:
             additionalProperties: false
             title: Audio
             properties:
+              duration:
+                description: Measured automatically from the file
+                type:
+                  - number
+                  - "null"
               prefix:
                 type:
                   - string

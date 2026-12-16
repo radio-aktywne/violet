@@ -41,6 +41,10 @@ export async function AboutPageView({}: PageViewInput<
   );
 
   void queryClient.prefetchQuery(
+    orpcServerSideQueryClient.core.listRecordings.queryOptions(),
+  );
+
+  void queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listShows.queryOptions(),
   );
 

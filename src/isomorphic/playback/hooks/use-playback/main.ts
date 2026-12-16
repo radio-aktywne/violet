@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 
+import type { PlaybackRecording } from "../../../../common/playback/types";
 import type { UsePlaybackInput, UsePlaybackOutput } from "./types";
 
 import { useGlobalState } from "../../../state/hooks/use-global-state";
@@ -19,6 +20,13 @@ export function usePlayback({}: UsePlaybackInput = {}): UsePlaybackOutput {
     state.current.playback.playing = true;
   }, [state.current]);
 
+  const setRecording = useCallback(
+    (recording: PlaybackRecording | undefined) => {
+      state.current.playback.recording = recording;
+    },
+    [state.current],
+  );
+
   const setVolume = useCallback(
     (volume: number) => {
       if (volume > 0) state.current.playback.volume = volume;
@@ -37,10 +45,19 @@ export function usePlayback({}: UsePlaybackInput = {}): UsePlaybackOutput {
       mute: mute,
       pause: pause,
       play: play,
+      setRecording: setRecording,
       setVolume: setVolume,
       unmute: unmute,
     }),
-    [mute, pause, play, setVolume, state.snapshot.playback, unmute],
+    [
+      mute,
+      pause,
+      play,
+      setRecording,
+      setVolume,
+      state.snapshot.playback,
+      unmute,
+    ],
   );
 
   return useMemo(() => ({ playback: playback }), [playback]);
