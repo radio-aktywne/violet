@@ -2,6 +2,8 @@ import "client-only";
 
 import type { ReadonlyDeep } from "type-fest";
 
+import type { PlaybackItem } from "../../common/playback/types";
+
 export type HistoryEntry = {
   path: string;
   query?: { [key: string]: string | string[] };
@@ -17,9 +19,18 @@ export type NowState = {
   timestamp: number;
 };
 
+export type PlaybackState = {
+  delay: number;
+  item?: PlaybackItem;
+  muted: boolean;
+  playing: boolean;
+  volume: number;
+};
+
 export type State = {
   history: HistoryState;
   now?: NowState;
+  playback: PlaybackState;
 };
 
 export type ReadonlyState = ReadonlyDeep<State>;

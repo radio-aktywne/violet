@@ -43,3 +43,18 @@ You can configure the app at runtime using various environment variables:
 - `VIOLET__SERVER__PORT` -
   port to run the server on
   (default: `40030`)
+- `VIOLET__URLS__QUOKKA__HOST` -
+  host of the public URL of the quokka service
+  (default: `localhost`)
+- `VIOLET__URLS__QUOKKA__MOUNT` -
+  mount point of the stream on the quokka service
+  (default: `stream`)
+- `VIOLET__URLS__QUOKKA__PATH` -
+  path of the public URL of the quokka service
+  (default: ``)
+- `VIOLET__URLS__QUOKKA__PORT` -
+  port of the public URL of the quokka service
+  (default: `10000`)
+- `VIOLET__URLS__QUOKKA__SCHEME` -
+  scheme of the public URL of the quokka service
+  (default: `http`)

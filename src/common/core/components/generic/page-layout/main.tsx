@@ -6,13 +6,20 @@ import type { PageLayoutInput } from "./types";
 export function PageLayout({
   brand,
   children,
+  dock,
   footer,
   navigation,
 }: PageLayoutInput) {
   return (
     <>
       <Notifications />
-      <Frame brand={brand} footer={footer} mode="fixed" navigation={navigation}>
+      <Frame
+        brand={brand}
+        dock={dock}
+        footer={footer}
+        mode="fixed"
+        navigation={navigation}
+      >
         {children}
       </Frame>
     </>
