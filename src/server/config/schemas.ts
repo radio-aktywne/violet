@@ -49,6 +49,24 @@ export const ConfigSchemas = {
           port: z.coerce.number().min(0).max(65535).default(40030),
         })
         .prefault({}),
+      urls: z
+        .object({
+          quokka: z
+            .object({
+              host: z.string().default("localhost"),
+              mount: z.string().default("stream"),
+              path: z.string().nullish(),
+              port: z.coerce
+                .number()
+                .min(0)
+                .max(65535)
+                .nullish()
+                .default(10000),
+              scheme: z.string().default("http"),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
     })
     .prefault({}),
 };

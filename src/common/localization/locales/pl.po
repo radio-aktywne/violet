@@ -208,6 +208,10 @@ msgstr "Błąd 404"
 msgid "Example"
 msgstr "Przykład"
 
+#: src/client/playback/components/ogg-stream/components/ogg-playback/main.tsx:20
+msgid "Failed to play the radio"
+msgstr "Nie udało się odtworzyć radia"
+
 #: src/client/example/components/example-widget/main.tsx:73
 msgid "Form"
 msgstr "Formularz"
@@ -241,6 +245,14 @@ msgstr "Skopiowano link"
 msgid "Listen to the album"
 msgstr "Posłuchaj płyty"
 
+#: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:24
+msgid "Live"
+msgstr "Na żywo"
+
+#: src/isomorphic/core/components/player-widget/main.tsx:56
+msgid "Live radio"
+msgstr "Radio na żywo"
+
 #: src/isomorphic/core/components/about-widget/main.tsx:140
 #: src/isomorphic/core/components/about-widget/main.tsx:165
 #: src/isomorphic/core/components/list-members-widget/main.tsx:77
@@ -260,6 +272,10 @@ msgstr "Więcej płyt"
 #: src/isomorphic/core/components/article-widget/main.tsx:127
 msgid "More articles"
 msgstr "Więcej artykułów"
+
+#: src/isomorphic/core/components/player-widget/main.tsx:21
+msgid "Mute"
+msgstr "Wycisz"
 
 #: src/isomorphic/core/components/list-albums-widget/main.tsx:124
 msgid "No albums"
@@ -297,13 +313,30 @@ msgstr "Nic nie znaleźliśmy dla „{query}”"
 msgid "Partners"
 msgstr "Partnerzy"
 
-#: src/app/(root)/layout.tsx:43
+#: src/isomorphic/core/components/player-widget/main.tsx:25
+msgid "Pause"
+msgstr "Wstrzymaj"
+
+#: src/isomorphic/core/components/player-widget/main.tsx:25
+msgid "Play"
+msgstr "Odtwórz"
+
+#: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:25
+msgid "Premiere"
+msgstr "Premiera"
+
+#: src/app/(root)/layout.tsx:45
+#: src/isomorphic/core/components/player-widget/components/default-content/main.tsx:17
 msgid "Radio Aktywne"
 msgstr "Radio Aktywne"
 
 #: src/isomorphic/core/components/about-widget/main.tsx:119
 msgid "Recommended albums"
 msgstr "Polecane płyty"
+
+#: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:26
+msgid "Replay"
+msgstr "Powtórka"
 
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:30
 msgid "Retry"
@@ -362,7 +395,15 @@ msgstr "Nie ma takiej strony"
 msgid "This page doesn't exist or has been moved."
 msgstr "Ta strona nie istnieje albo została przeniesiona."
 
-#: src/app/(root)/layout.tsx:37
+#: src/isomorphic/core/components/player-widget/main.tsx:21
+msgid "Unmute"
+msgstr "Wyłącz wyciszenie"
+
+#: src/isomorphic/core/components/player-widget/main.tsx:52
+msgid "Volume"
+msgstr "Głośność"
+
+#: src/app/(root)/layout.tsx:39
 msgid "Website public app 🌐"
 msgstr "Website public app 🌐"
 

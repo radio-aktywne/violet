@@ -18,6 +18,7 @@ import { HistoryProvider } from "../../isomorphic/generic/components/history-pro
 import { LocalizationProvider } from "../../isomorphic/localization/components/localization-provider";
 import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { MetadataProvider } from "../../isomorphic/metadata/components/metadata-provider";
+import { PlaybackProvider } from "../../isomorphic/playback/components/playback-provider";
 import { QueryProvider } from "../../isomorphic/query/components/query-provider";
 import { RoutingProvider } from "../../isomorphic/routing/components/routing-provider";
 import { StateProvider } from "../../isomorphic/state/components/state-provider";
@@ -27,6 +28,7 @@ import { createMetadata } from "../../server/metadata/lib/create-metadata";
 import { createViewport } from "../../server/metadata/lib/create-viewport";
 import { getQueryClient } from "../../server/query/lib/get-query-client";
 import { getLocalizedRoutes } from "../../server/routing/lib/get-localized-routes";
+import { state } from "../../server/state/vars/state";
 import { constants } from "./constants";
 import "./layout.styles.css";
 import { RootLayoutView } from "./layout.view";
@@ -103,18 +105,22 @@ export default async function RootLayout({
                 <LocalizationProvider locale={locale}>
                   <RoutingProvider localizedRoutes={localizedRoutes}>
                     <HistoryProvider>
-                      <ThemeProvider
-                        colors={constants.colors.all}
-                        colorScheme={constants.colors.scheme}
-                        primaryColor={constants.colors.primary.name}
-                        primaryShade={constants.colors.primary.shade}
+                      <PlaybackProvider
+                        urls={{ quokka: state.current.config.urls.quokka }}
                       >
-                        <Metadata
-                          description={await getDescription()}
-                          title={await getTitle()}
-                        />
-                        <RootLayoutView>{children}</RootLayoutView>
-                      </ThemeProvider>
+                        <ThemeProvider
+                          colors={constants.colors.all}
+                          colorScheme={constants.colors.scheme}
+                          primaryColor={constants.colors.primary.name}
+                          primaryShade={constants.colors.primary.shade}
+                        >
+                          <Metadata
+                            description={await getDescription()}
+                            title={await getTitle()}
+                          />
+                          <RootLayoutView>{children}</RootLayoutView>
+                        </ThemeProvider>
+                      </PlaybackProvider>
                     </HistoryProvider>
                   </RoutingProvider>
                 </LocalizationProvider>
