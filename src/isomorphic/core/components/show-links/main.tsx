@@ -28,7 +28,7 @@ export function ShowLinks({ href, limit, shows }: ShowLinksInput) {
           </Text>
         </Fragment>
       ))}
-      {hidden > 0 && (
+      {hidden > 0 && href && (
         <>
           {` ${localization.localize(msg({ message: "and" }))} `}
           <Text component={LocalizedLink} href={href} inherit={true}>

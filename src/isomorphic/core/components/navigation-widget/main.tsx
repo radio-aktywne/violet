@@ -23,6 +23,13 @@ export function NavigationWidget({}: NavigationWidgetInput) {
         label={localization.localize(msg({ message: "Shows" }))}
       />
       <NavLink
+        active={pathname.startsWith("/recordings")}
+        color="ra-blue"
+        component={LocalizedLink}
+        href="/recordings"
+        label={localization.localize(msg({ message: "Recordings" }))}
+      />
+      <NavLink
         active={pathname.startsWith("/albums")}
         color="ra-purple"
         component={LocalizedLink}

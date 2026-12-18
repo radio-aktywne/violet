@@ -2,7 +2,10 @@ import "client-only";
 
 import type { ReadonlyDeep } from "type-fest";
 
-import type { PlaybackItem } from "../../common/playback/types";
+import type {
+  PlaybackItem,
+  PlaybackRecording,
+} from "../../common/playback/types";
 
 export type HistoryEntry = {
   path: string;
@@ -24,6 +27,7 @@ export type PlaybackState = {
   item?: PlaybackItem;
   muted: boolean;
   playing: boolean;
+  recording?: PlaybackRecording;
   volume: number;
 };
 

@@ -4,8 +4,8 @@ import { TbMusic } from "react-icons/tb";
 
 import type { SongContentInput } from "./types";
 
+import { formatTime } from "../../../../../../common/dates/lib/format-time";
 import { useProgress } from "../../../../../playback/hooks/use-progress";
-import { formatTime } from "./utils";
 
 export function SongContent({ song }: SongContentInput) {
   const { progress } = useProgress({ timing: song.timing });
@@ -30,7 +30,7 @@ export function SongContent({ song }: SongContentInput) {
       {song.title && <Player.Title>{song.title}</Player.Title>}
       {progress && (
         <Player.Time>
-          {`${formatTime(progress.position)} / ${formatTime(progress.duration)}`}
+          {`${formatTime({ time: progress.position }).formatted} / ${formatTime({ time: progress.duration }).formatted}`}
         </Player.Time>
       )}
     </>

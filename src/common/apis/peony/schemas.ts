@@ -7,6 +7,7 @@ import * as z from "zod";
  */
 export const AudioSchema = z.object({
   id: z.string(),
+  duration: z.number().nullish(),
   prefix: z.string().nullish(),
   _objectKey: z.string().nullish(),
   updatedAt: z.string(),
@@ -285,6 +286,18 @@ export const ArticleQueryOperationsSchema = z.object({
  * Audio query operations
  */
 export const AudioQueryOperationsSchema = z.object({
+  duration: z
+    .object({
+      equals: z.number().optional(),
+      not_equals: z.number().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      greater_than: z.number().optional(),
+      greater_than_equal: z.number().optional(),
+      less_than: z.number().optional(),
+      less_than_equal: z.number().optional(),
+    })
+    .optional(),
   prefix: z
     .object({
       equals: z.string().optional(),
@@ -1104,9 +1117,11 @@ export const SiteSettingsWriteSchema = z.object({
  */
 export const AlbumReferenceSchema = z.object({
   id: z.string(),
+  title: z.string(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+  cover: z.union([z.string(), ImageSchema]).nullish(),
 });
 
 /**
@@ -1114,9 +1129,11 @@ export const AlbumReferenceSchema = z.object({
  */
 export const ArticleReferenceSchema = z.object({
   id: z.string(),
+  title: z.string(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+  cover: z.union([z.string(), ImageSchema]).nullish(),
 });
 
 /**
@@ -1128,6 +1145,7 @@ export const MemberReferenceSchema = z.object({
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+  photo: z.union([z.string(), ImageSchema]).nullish(),
 });
 
 /**
@@ -1227,9 +1245,11 @@ export const ArticleSchema = z.object({
  */
 export const RecordingReferenceSchema = z.object({
   id: z.string(),
+  title: z.string(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+  cover: z.union([z.string(), ImageSchema]).nullish(),
 });
 
 /**
@@ -1294,6 +1314,7 @@ export const ShowReferenceSchema = z.object({
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
+  cover: z.union([z.string(), ImageSchema]).nullish(),
 });
 
 /**
@@ -1439,6 +1460,7 @@ export const ArticleSelectSchema = z.object({
 });
 
 export const AudioSelectSchema = z.object({
+  duration: z.boolean().optional(),
   prefix: z.boolean().optional(),
   _objectKey: z.boolean().optional(),
   updatedAt: z.boolean().optional(),
@@ -2186,6 +2208,7 @@ export const ArticlePatchRequestBodySchema = z
  */
 export const AudioRequestBodySchema = z
   .object({
+    duration: z.number().nullish(),
     prefix: z.string().nullish(),
     _objectKey: z.string().nullish(),
     url: z.string().nullish(),
@@ -2209,6 +2232,7 @@ export const AudioRequestBodySchema = z
  */
 export const AudioPatchRequestBodySchema = z
   .object({
+    duration: z.number().nullish(),
     prefix: z.string().nullish(),
     _objectKey: z.string().nullish(),
     url: z.string().nullish(),
@@ -3372,6 +3396,8 @@ export const ZListAudioQuery = z.object({
   "fallback-locale": z.string().optional(),
   sort: z
     .enum([
+      "duration",
+      "-duration",
       "prefix",
       "-prefix",
       "_objectKey",

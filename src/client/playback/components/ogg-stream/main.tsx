@@ -20,7 +20,7 @@ export function OggStream({ element, url }: OggStreamInput) {
 
   useEffect(() => () => stream.clear(), [stream.clear]);
 
-  return playback.playing ? (
+  return playback.playing && !playback.recording ? (
     library && <OggPlayback element={element} library={library} url={url} />
   ) : (
     <OggReading url={url} />

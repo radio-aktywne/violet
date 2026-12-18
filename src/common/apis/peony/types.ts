@@ -91,6 +91,10 @@ export type Article = {
  */
 export type Audio = {
   id: string;
+  /**
+   * Measured automatically from the file
+   */
+  duration?: number | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -491,6 +495,16 @@ export type ArticleQueryOperationsOr = {
  * Audio query operations
  */
 export type AudioQueryOperations = {
+  duration?: {
+    equals?: number;
+    not_equals?: number;
+    in?: string;
+    not_in?: string;
+    greater_than?: number;
+    greater_than_equal?: number;
+    less_than?: number;
+    less_than_equal?: number;
+  };
   prefix?: {
     equals?: string;
     not_equals?: string;
@@ -1215,10 +1229,12 @@ export type SiteSettingsWrite = {
  */
 export type AlbumReference = {
   id: string;
+  title: string;
   /**
    * Created automatically, but can be changed
    */
   slug: string;
+  cover?: string | null | Image;
 };
 
 /**
@@ -1226,10 +1242,12 @@ export type AlbumReference = {
  */
 export type ArticleReference = {
   id: string;
+  title: string;
   /**
    * Created automatically, but can be changed
    */
   slug: string;
+  cover?: string | null | Image;
 };
 
 /**
@@ -1242,6 +1260,7 @@ export type MemberReference = {
    * Created automatically, but can be changed
    */
   slug: string;
+  photo?: string | null | Image;
 };
 
 /**
@@ -1249,10 +1268,12 @@ export type MemberReference = {
  */
 export type RecordingReference = {
   id: string;
+  title: string;
   /**
    * Created automatically, but can be changed
    */
   slug: string;
+  cover?: string | null | Image;
 };
 
 /**
@@ -1265,6 +1286,7 @@ export type ShowReference = {
    * Created automatically, but can be changed
    */
   slug: string;
+  cover?: string | null | Image;
 };
 
 export type AlbumSelect = {
@@ -1298,6 +1320,7 @@ export type ArticleSelect = {
 };
 
 export type AudioSelect = {
+  duration?: boolean;
   prefix?: boolean;
   _objectKey?: boolean;
   updatedAt?: boolean;
@@ -1745,6 +1768,10 @@ export type ArticlePatchRequestBody = {
  * Audio
  */
 export type AudioRequestBody = {
+  /**
+   * Measured automatically from the file
+   */
+  duration?: number | null;
   prefix?: string | null;
   _objectKey?: string | null;
   url?: string | null;
@@ -1764,6 +1791,10 @@ export type AudioRequestBody = {
  * Audio
  */
 export type AudioPatchRequestBody = {
+  /**
+   * Measured automatically from the file
+   */
+  duration?: number | null;
   prefix?: string | null;
   _objectKey?: string | null;
   url?: string | null;
@@ -2466,6 +2497,8 @@ export type ListAudioRequest = {
     locale?: string;
     "fallback-locale"?: string;
     sort?:
+      | "duration"
+      | "-duration"
       | "prefix"
       | "-prefix"
       | "_objectKey"
