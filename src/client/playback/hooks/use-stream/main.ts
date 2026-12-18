@@ -12,6 +12,7 @@ export function useStream({}: UseStreamInput = {}): UseStreamOutput {
 
   const clear = useCallback(() => {
     joined.current = false;
+    state.current.playback.connected = false;
     state.current.playback.item = undefined;
   }, [state.current]);
 
@@ -23,6 +24,7 @@ export function useStream({}: UseStreamInput = {}): UseStreamOutput {
         state.current.playback.delay = Date.now() / 1000 - item.timing.start;
 
       joined.current = true;
+      state.current.playback.connected = true;
       state.current.playback.item = item;
     },
     [state.current],

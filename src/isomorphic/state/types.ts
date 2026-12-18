@@ -23,6 +23,7 @@ export type NowState = {
 };
 
 export type PlaybackState = {
+  connected: boolean;
   delay: number;
   item?: PlaybackItem;
   muted: boolean;

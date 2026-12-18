@@ -18,7 +18,7 @@ export function PlaybackSynchronizer({ urls }: PlaybackSynchronizerInput) {
   const { elements } = useSafeContext(PlaybackContext);
   const { playback } = usePlayback();
 
-  const idle = useIdle(constants.idle.timeout);
+  const idle = useIdle(constants.idle.timeout, { initialState: false });
   const visibility = useDocumentVisibility();
 
   const active = playback.playing || (visibility === "visible" && !idle);
