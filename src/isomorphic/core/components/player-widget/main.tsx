@@ -28,6 +28,12 @@ export function PlayerWidget({}: PlayerWidgetInput) {
 
   const backLabel = localization.localize(msg({ message: "Back to radio" }));
 
+  const indicatorLabel = localization.localize(
+    playback.connected
+      ? msg({ message: "Live radio" })
+      : msg({ message: "Connecting to the radio" }),
+  );
+
   const muteLabel = localization.localize(
     playback.muted ? msg({ message: "Unmute" }) : msg({ message: "Mute" }),
   );
@@ -43,20 +49,30 @@ export function PlayerWidget({}: PlayerWidgetInput) {
       }
     >
       {playback.recording ? (
-        <RecordingContent recording={playback.recording} />
+        <RecordingContent
+          key={playback.recording.slug}
+          recording={playback.recording}
+        />
       ) : (
         <>
           {!playback.item && <DefaultContent />}
           {playback.item?.type === "show" && (
-            <ShowContent show={playback.item} />
+            <ShowContent
+              key={JSON.stringify(playback.item)}
+              show={playback.item}
+            />
           )}
           {playback.item?.type === "song" && (
-            <SongContent song={playback.item} />
+            <SongContent
+              key={JSON.stringify(playback.item)}
+              song={playback.item}
+            />
           )}
         </>
       )}
       <Player.Toggle
         aria-label={toggleLabel}
+        loading={!playback.connected && !playback.recording}
         onClick={playback.playing ? playback.pause : playback.play}
         playing={playback.playing}
       />
@@ -79,15 +95,11 @@ export function PlayerWidget({}: PlayerWidgetInput) {
           </Player.Action>
         </Tooltip>
       ) : (
-        playback.item && (
-          <Tooltip
-            label={localization.localize(msg({ message: "Live radio" }))}
-          >
-            <Player.Indicator>
-              <TbBroadcast />
-            </Player.Indicator>
-          </Tooltip>
-        )
+        <Tooltip label={indicatorLabel}>
+          <Player.Indicator disabled={!playback.connected}>
+            <TbBroadcast />
+          </Player.Indicator>
+        </Tooltip>
       )}
     </Player>
   );

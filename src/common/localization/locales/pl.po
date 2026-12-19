@@ -113,6 +113,10 @@ msgstr "O nas"
 msgid "About us • Radio Aktywne"
 msgstr "O nas • Radio Aktywne"
 
+#: src/isomorphic/core/components/home-widget/main.tsx:78
+msgid "Album of the week"
+msgstr "Płyta tygodnia"
+
 #: src/isomorphic/core/components/member-widget/main.tsx:123
 #: src/isomorphic/core/components/member-widget/main.tsx:178
 msgid "Album reviews"
@@ -130,6 +134,8 @@ msgstr "Płyty • Radio Aktywne"
 
 #: src/isomorphic/core/components/album-widget/main.tsx:109
 #: src/isomorphic/core/components/article-widget/main.tsx:124
+#: src/isomorphic/core/components/home-widget/main.tsx:134
+#: src/isomorphic/core/components/home-widget/main.tsx:156
 #: src/isomorphic/core/components/member-widget/main.tsx:156
 #: src/isomorphic/core/components/member-widget/main.tsx:175
 #: src/isomorphic/core/components/member-widget/main.tsx:198
@@ -170,6 +176,7 @@ msgstr "i"
 
 #: src/isomorphic/core/components/about-widget/main.tsx:150
 #: src/isomorphic/core/components/article-widget/main.tsx:64
+#: src/isomorphic/core/components/home-widget/main.tsx:159
 #: src/isomorphic/core/components/list-articles-widget/main.tsx:94
 #: src/isomorphic/core/components/member-widget/main.tsx:133
 #: src/isomorphic/core/components/member-widget/main.tsx:201
@@ -192,6 +199,10 @@ msgstr "Wróć do radia"
 #: src/isomorphic/core/components/no-results/main.tsx:26
 msgid "Clear search"
 msgstr "Wyczyść wyszukiwanie"
+
+#: src/isomorphic/core/components/player-widget/main.tsx:34
+msgid "Connecting to the radio"
+msgstr "Łączenie z radiem"
 
 #: src/isomorphic/core/components/about-widget/main.tsx:198
 #: src/isomorphic/core/components/footer-widget/main.tsx:27
@@ -268,15 +279,21 @@ msgstr "Nieprawidłowe dane wejściowe"
 msgid "Link copied"
 msgstr "Skopiowano link"
 
+#: src/isomorphic/core/components/live-play-button/main.tsx:19
+msgid "Listen live"
+msgstr "Słuchaj na żywo"
+
 #: src/isomorphic/core/components/album-widget/main.tsx:77
+#: src/isomorphic/core/components/home-widget/main.tsx:109
 msgid "Listen to the album"
 msgstr "Posłuchaj płyty"
 
+#: src/isomorphic/core/components/home-widget/components/show-poster/main.tsx:25
 #: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:24
 msgid "Live"
 msgstr "Na żywo"
 
-#: src/isomorphic/core/components/player-widget/main.tsx:84
+#: src/isomorphic/core/components/player-widget/main.tsx:33
 msgid "Live radio"
 msgstr "Radio na żywo"
 
@@ -308,7 +325,7 @@ msgstr "Więcej z audycji {name}"
 msgid "More recordings"
 msgstr "Więcej nagrań"
 
-#: src/isomorphic/core/components/player-widget/main.tsx:32
+#: src/isomorphic/core/components/player-widget/main.tsx:38
 msgid "Mute"
 msgstr "Wycisz"
 
@@ -352,12 +369,13 @@ msgstr "Nic nie znaleźliśmy dla „{query}”"
 msgid "Partners"
 msgstr "Partnerzy"
 
-#: src/isomorphic/core/components/player-widget/main.tsx:36
+#: src/isomorphic/core/components/live-play-button/main.tsx:19
+#: src/isomorphic/core/components/player-widget/main.tsx:42
 #: src/isomorphic/core/components/recording-play-button/main.tsx:29
 msgid "Pause"
 msgstr "Wstrzymaj"
 
-#: src/isomorphic/core/components/player-widget/main.tsx:36
+#: src/isomorphic/core/components/player-widget/main.tsx:42
 msgid "Play"
 msgstr "Odtwórz"
 
@@ -365,6 +383,7 @@ msgstr "Odtwórz"
 msgid "Play the recording"
 msgstr "Odtwórz nagranie"
 
+#: src/isomorphic/core/components/home-widget/components/show-poster/main.tsx:26
 #: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:25
 msgid "Premiere"
 msgstr "Premiera"
@@ -373,10 +392,16 @@ msgstr "Premiera"
 msgid "Progress"
 msgstr "Postęp"
 
+#: src/app/(root)/(main)/(home)/page.tsx:20
 #: src/app/(root)/layout.tsx:45
+#: src/isomorphic/core/components/home-widget/components/default-poster/main.tsx:16
 #: src/isomorphic/core/components/player-widget/components/default-content/main.tsx:17
 msgid "Radio Aktywne"
 msgstr "Radio Aktywne"
+
+#: src/isomorphic/core/components/home-widget/main.tsx:95
+msgid "Read the review"
+msgstr "Czytaj recenzję"
 
 #: src/isomorphic/core/components/about-widget/main.tsx:139
 msgid "Recommended albums"
@@ -387,6 +412,7 @@ msgid "Recording"
 msgstr "Nagranie"
 
 #: src/isomorphic/core/components/about-widget/main.tsx:124
+#: src/isomorphic/core/components/home-widget/main.tsx:137
 #: src/isomorphic/core/components/list-recordings-widget/main.tsx:91
 #: src/isomorphic/core/components/navigation-widget/main.tsx:30
 #: src/isomorphic/core/components/recording-widget/main.tsx:80
@@ -399,6 +425,7 @@ msgstr "Nagrania"
 msgid "Recordings • Radio Aktywne"
 msgstr "Nagrania • Radio Aktywne"
 
+#: src/isomorphic/core/components/home-widget/components/show-poster/main.tsx:27
 #: src/isomorphic/core/components/player-widget/components/show-content/main.tsx:26
 msgid "Replay"
 msgstr "Powtórka"
@@ -473,11 +500,11 @@ msgstr "Nie ma takiej strony"
 msgid "This page doesn't exist or has been moved."
 msgstr "Ta strona nie istnieje albo została przeniesiona."
 
-#: src/isomorphic/core/components/player-widget/main.tsx:32
+#: src/isomorphic/core/components/player-widget/main.tsx:38
 msgid "Unmute"
 msgstr "Wyłącz wyciszenie"
 
-#: src/isomorphic/core/components/player-widget/main.tsx:72
+#: src/isomorphic/core/components/player-widget/main.tsx:88
 msgid "Volume"
 msgstr "Głośność"
 

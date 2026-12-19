@@ -6,9 +6,9 @@ import { TbMicrophone } from "react-icons/tb";
 
 import type { ShowContentInput } from "./types";
 
+import { formatTiming } from "../../../../../../common/playback/lib/format-timing";
 import { useLocalization } from "../../../../../localization/hooks/use-localization";
 import { useProgress } from "../../../../../playback/hooks/use-progress";
-import { formatTiming } from "./utils";
 
 export function ShowContent({ show }: ShowContentInput) {
   const { localization } = useLocalization();
@@ -26,6 +26,11 @@ export function ShowContent({ show }: ShowContentInput) {
         replay: msg({ message: "Replay" }),
       }[show.event],
     );
+
+  const timing =
+    show.timing &&
+    formatTiming({ locale: localization.locale, timing: show.timing })
+      .formatted;
 
   const details = compact([event, topic && show.name]);
   const kicker = details.length > 0 ? details.join(" · ") : undefined;
@@ -52,11 +57,7 @@ export function ShowContent({ show }: ShowContentInput) {
         </Player.Kicker>
       )}
       {title && <Player.Title>{title}</Player.Title>}
-      {show.timing && (
-        <Player.Time>
-          {formatTiming(show.timing, localization.locale)}
-        </Player.Time>
-      )}
+      {timing && <Player.Time>{timing}</Player.Time>}
     </>
   );
 }
