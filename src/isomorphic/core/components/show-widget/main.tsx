@@ -1,7 +1,7 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Divider, Stack, Text, Title } from "@mantine/core";
+import { Box, Divider, Flex, Loader, Stack, Text, Title } from "@mantine/core";
 import {
   Kicker,
   Poster,
@@ -17,9 +17,13 @@ import { Fragment } from "react";
 import type { ShowWidgetInput } from "./types";
 
 import { orpcClientSideQueryClient } from "../../../../client/orpc/vars/clients";
+import { formatRange } from "../../../../common/dates/lib/format-range";
+import { dayjs } from "../../../../common/dates/vars/dayjs";
 import { createUrl } from "../../../../common/generic/lib/create-url";
+import { Hydrated } from "../../../generic/components/hydrated";
 import { useLocalization } from "../../../localization/hooks/use-localization";
 import { LocalizedLink } from "../../../routing/components/localized-link";
+import { LivePlayButton } from "../live-play-button";
 import { MemberLinks } from "../member-links";
 import { RecordingCard } from "../recording-card";
 import { RichText } from "../rich-text";
@@ -27,12 +31,22 @@ import { Share } from "../share";
 import { ShowCover } from "../show-cover";
 import { constants } from "./constants";
 
-export function ShowWidget({ slug, url }: ShowWidgetInput) {
+export function ShowWidget({ schedule, slug, url }: ShowWidgetInput) {
   const { localization } = useLocalization();
 
   const showQuery = useSuspenseQuery(
     orpcClientSideQueryClient.core.getShowBySlug.queryOptions({
       input: { slug: slug },
+    }),
+  );
+
+  const instancesListQuery = useSuspenseQuery(
+    orpcClientSideQueryClient.core.listInstances.queryOptions({
+      input: {
+        end: schedule.end,
+        show: showQuery.data.id,
+        start: schedule.start,
+      },
     }),
   );
 
@@ -48,6 +62,17 @@ export function ShowWidget({ slug, url }: ShowWidgetInput) {
   const hosts = (show.hosts ?? []).flatMap((host) =>
     typeof host === "object" ? [host] : [],
   );
+
+  const [instance] = instancesListQuery.data.instances;
+
+  const live =
+    instance !== undefined && !dayjs(instance.start).isAfter(schedule.start);
+
+  const airing = instance && {
+    end: dayjs(instance.end).locale(localization.locale),
+    label: live ? msg({ message: "On air" }) : msg({ message: "Next airing" }),
+    start: dayjs(instance.start).locale(localization.locale),
+  };
 
   const recordingsCount = recordingsListQuery.data.totalDocs;
   const recordings = recordingsListQuery.data.docs.slice(
@@ -71,9 +96,11 @@ export function ShowWidget({ slug, url }: ShowWidgetInput) {
           >
             {localization.localize(msg({ message: "Shows" }))}
           </Text>
+          {live && ` · ${localization.localize(msg({ message: "On air" }))}`}
         </Kicker>
         <Title>{show.title}</Title>
         <Text size="xl">{show.lead}</Text>
+        {live && <LivePlayButton labeled={true} />}
       </Poster>
       <Reading
         aside={<Share url={url} />}
@@ -81,6 +108,44 @@ export function ShowWidget({ slug, url }: ShowWidgetInput) {
           hosts.length > 0 && {
             label: localization.localize(msg({ message: "Hosts" })),
             value: <MemberLinks members={hosts} />,
+          },
+          airing && {
+            label: localization.localize(airing.label),
+            value: (
+              <Hydrated
+                fallback={
+                  <Box component="span" display="block" pos="relative">
+                    <Text
+                      aria-hidden={true}
+                      component="span"
+                      inherit={true}
+                      opacity={0}
+                    >
+                      {
+                        formatRange({
+                          end: airing.end.utc(),
+                          start: airing.start.utc(),
+                        }).formatted
+                      }
+                    </Text>
+                    <Flex
+                      align="center"
+                      component="span"
+                      inset={0}
+                      justify="flex-end"
+                      pos="absolute"
+                    >
+                      <Loader size="sm" />
+                    </Flex>
+                  </Box>
+                }
+              >
+                {
+                  formatRange({ end: airing.end, start: airing.start })
+                    .formatted
+                }
+              </Hydrated>
+            ),
           },
           recordingsCount > 0 && {
             label: localization.localize(msg({ message: "Recordings" })),

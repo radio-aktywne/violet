@@ -47,6 +47,8 @@ paths:
               - -publishedAt
               - url
               - -url
+              - lead
+              - -lead
               - updatedAt
               - -updatedAt
               - createdAt
@@ -204,6 +206,8 @@ paths:
               - -previousSlugs
               - publishedAt
               - -publishedAt
+              - lead
+              - -lead
               - updatedAt
               - -updatedAt
               - createdAt
@@ -872,6 +876,8 @@ paths:
               - -previousSlugs
               - publishedAt
               - -publishedAt
+              - lead
+              - -lead
               - updatedAt
               - -updatedAt
               - createdAt
@@ -1021,8 +1027,12 @@ paths:
           schema:
             type: string
             enum:
+              - id
+              - -id
               - title
               - -title
+              - lead
+              - -lead
               - slug
               - -slug
               - previousSlugs
@@ -1920,7 +1930,14 @@ components:
         id:
           type: string
         title:
-          type: string
+          type:
+            - string
+            - "null"
+        lead:
+          description: A short summary of the content
+          type:
+            - string
+            - "null"
         slug:
           description: Created automatically, but can be changed
           type: string
@@ -1949,9 +1966,6 @@ components:
                 - string
                 - "null"
             - $ref: "#/components/schemas/Image"
-        lead:
-          description: A short summary of the content
-          type: string
         description:
           type:
             - object
@@ -2033,9 +2047,7 @@ components:
             - published
       required:
         - id
-        - title
         - slug
-        - lead
         - updatedAt
         - createdAt
     AlbumQueryOperations:
@@ -2128,6 +2140,21 @@ components:
               type: string
               format: date-time
         url:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        lead:
           type: object
           properties:
             equals:
@@ -2331,6 +2358,21 @@ components:
             less_than_equal:
               type: string
               format: date-time
+        lead:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
         updatedAt:
           type: object
           properties:
@@ -3278,6 +3320,21 @@ components:
             less_than_equal:
               type: string
               format: date-time
+        lead:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
         updatedAt:
           type: object
           properties:
@@ -3408,7 +3465,37 @@ components:
       title: Show query operations
       type: object
       properties:
+        id:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
         title:
+          type: object
+          properties:
+            equals:
+              type: string
+            not_equals:
+              type: string
+            in:
+              type: string
+            not_in:
+              type: string
+            like:
+              type: string
+            contains:
+              type: string
+        lead:
           type: object
           properties:
             equals:
@@ -4283,7 +4370,9 @@ components:
         id:
           type: string
         title:
-          type: string
+          type:
+            - string
+            - "null"
         slug:
           description: Created automatically, but can be changed
           type: string
@@ -4295,7 +4384,6 @@ components:
             - $ref: "#/components/schemas/Image"
       required:
         - id
-        - title
         - slug
     AlbumSelect:
       type: object
@@ -4505,7 +4593,11 @@ components:
       type: object
       additionalProperties: false
       properties:
+        id:
+          type: boolean
         title:
+          type: boolean
+        lead:
           type: boolean
         slug:
           type: boolean
@@ -4516,8 +4608,6 @@ components:
         hosts:
           type: boolean
         cover:
-          type: boolean
-        lead:
           type: boolean
         description:
           type: boolean
@@ -4645,6 +4735,8 @@ components:
                     - -previousSlugs
                     - publishedAt
                     - -publishedAt
+                    - lead
+                    - -lead
                     - updatedAt
                     - -updatedAt
                     - createdAt
@@ -4684,6 +4776,8 @@ components:
                     - -publishedAt
                     - url
                     - -url
+                    - lead
+                    - -lead
                     - updatedAt
                     - -updatedAt
                     - createdAt
@@ -4711,8 +4805,12 @@ components:
                 sort:
                   type: string
                   enum:
+                    - id
+                    - -id
                     - title
                     - -title
+                    - lead
+                    - -lead
                     - slug
                     - -slug
                     - previousSlugs
@@ -4756,6 +4854,8 @@ components:
                     - -previousSlugs
                     - publishedAt
                     - -publishedAt
+                    - lead
+                    - -lead
                     - updatedAt
                     - -updatedAt
                     - createdAt
@@ -5932,8 +6032,17 @@ components:
             additionalProperties: false
             title: Show
             properties:
-              title:
+              id:
                 type: string
+              title:
+                type:
+                  - string
+                  - "null"
+              lead:
+                description: A short summary of the content
+                type:
+                  - string
+                  - "null"
               slug:
                 description: Created automatically, but can be changed
                 type: string
@@ -5957,9 +6066,6 @@ components:
                       - string
                       - "null"
                   - $ref: "#/components/schemas/Image"
-              lead:
-                description: A short summary of the content
-                type: string
               description:
                 type:
                   - object
@@ -6022,9 +6128,8 @@ components:
                   - draft
                   - published
             required:
-              - title
+              - id
               - slug
-              - lead
     ShowPatchRequestBody:
       description: Show
       content:
@@ -6035,7 +6140,14 @@ components:
             title: Show
             properties:
               title:
-                type: string
+                type:
+                  - string
+                  - "null"
+              lead:
+                description: A short summary of the content
+                type:
+                  - string
+                  - "null"
               slug:
                 description: Created automatically, but can be changed
                 type: string
@@ -6059,9 +6171,6 @@ components:
                       - string
                       - "null"
                   - $ref: "#/components/schemas/Image"
-              lead:
-                description: A short summary of the content
-                type: string
               description:
                 type:
                   - object

@@ -38,7 +38,7 @@ export function RecordingPlayButton({
     playback.setRecording({
       cover: cover ? `/api/images/${cover.id}` : undefined,
       show: show
-        ? { id: show.id, slug: show.slug, title: show.title }
+        ? { id: show.id, slug: show.slug, title: show.title ?? undefined }
         : undefined,
       slug: recording.slug,
       title: recording.title,

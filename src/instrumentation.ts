@@ -1,5 +1,7 @@
 import { stringify } from "qs-esm";
 
+import { createClient as createBeaverClient } from "./common/apis/beaver/client";
+import { Sdk as BeaverSDK } from "./common/apis/beaver/sdk";
 import { createClient as createICanHazDadJokeClient } from "./common/apis/icanhazdadjoke/client";
 import { Sdk as ICanHazDadJokeSDK } from "./common/apis/icanhazdadjoke/sdk";
 import { createClient as createPeonyClient } from "./common/apis/peony/client";
@@ -12,6 +14,21 @@ export async function register() {
   const { config } = await loadConfig();
 
   const apis = {
+    beaver: new BeaverSDK({
+      client: createBeaverClient({
+        baseUrl: createUrl({
+          host: config.apis.beaver.host,
+          path: config.apis.beaver.path,
+          port: config.apis.beaver.port,
+          scheme: config.apis.beaver.scheme,
+        }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
+      }),
+    }),
+
     icanhazdadjoke: new ICanHazDadJokeSDK({
       client: createICanHazDadJokeClient({
         baseUrl: createUrl({

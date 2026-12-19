@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import { Poster } from "@radio-aktywne/ui";
+import { Cover, Poster } from "@radio-aktywne/ui";
 
 import type { DefaultPosterInput } from "./types";
 
@@ -11,7 +11,14 @@ export function DefaultPoster({}: DefaultPosterInput) {
   const { localization } = useLocalization();
 
   return (
-    <Poster cover={<LivePlayButton />} size="sm">
+    <Poster
+      cover={
+        <Cover color="ra-red">
+          <LivePlayButton size="100%" />
+        </Cover>
+      }
+      size="sm"
+    >
       <PosterTitle>
         {localization.localize(msg({ message: "Radio Aktywne" }))}
       </PosterTitle>

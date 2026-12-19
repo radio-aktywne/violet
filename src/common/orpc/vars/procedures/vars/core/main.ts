@@ -9,6 +9,7 @@ import { listAlbums } from "./vars/list-albums";
 import { listArticles } from "./vars/list-articles";
 import { listAuthors } from "./vars/list-authors";
 import { listHosts } from "./vars/list-hosts";
+import { listInstances } from "./vars/list-instances";
 import { listMembers } from "./vars/list-members";
 import { listPartners } from "./vars/list-partners";
 import { listRecordedShows } from "./vars/list-recorded-shows";
@@ -29,6 +30,7 @@ export const core = {
   listArticles: listArticles,
   listAuthors: listAuthors,
   listHosts: listHosts,
+  listInstances: listInstances,
   listMembers: listMembers,
   listPartners: listPartners,
   listRecordedShows: listRecordedShows,

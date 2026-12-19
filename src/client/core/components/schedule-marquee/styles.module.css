@@ -1,0 +1,33 @@
+.part {
+  animation: marquee calc(var(--schedule-marquee-count) * 8s) linear infinite;
+  flex-shrink: 0;
+  min-width: 100%;
+  padding-right: calc(4 * var(--mantine-spacing-xl));
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &:last-child {
+      display: none;
+    }
+  }
+}
+
+.root {
+  overflow: hidden;
+  white-space: pre;
+}
+
+.root:hover .part {
+  animation-play-state: paused;
+}
+
+.track {
+  display: flex;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}

@@ -126,6 +126,16 @@ export const AlbumQueryOperationsSchema = z.object({
       contains: z.string().optional(),
     })
     .optional(),
+  lead: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
   updatedAt: z
     .object({
       equals: z.iso.datetime({ offset: true, local: true }).optional(),
@@ -226,6 +236,16 @@ export const ArticleQueryOperationsSchema = z.object({
         .optional(),
       less_than: z.iso.datetime({ offset: true, local: true }).optional(),
       less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
+    })
+    .optional(),
+  lead: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
     })
     .optional(),
   updatedAt: z
@@ -768,6 +788,16 @@ export const RecordingQueryOperationsSchema = z.object({
       less_than_equal: z.iso.datetime({ offset: true, local: true }).optional(),
     })
     .optional(),
+  lead: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
   updatedAt: z
     .object({
       equals: z.iso.datetime({ offset: true, local: true }).optional(),
@@ -834,7 +864,27 @@ export const RecordingQueryOperationsSchema = z.object({
  * Show query operations
  */
 export const ShowQueryOperationsSchema = z.object({
+  id: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
   title: z
+    .object({
+      equals: z.string().optional(),
+      not_equals: z.string().optional(),
+      in: z.string().optional(),
+      not_in: z.string().optional(),
+      like: z.string().optional(),
+      contains: z.string().optional(),
+    })
+    .optional(),
+  lead: z
     .object({
       equals: z.string().optional(),
       not_equals: z.string().optional(),
@@ -1257,7 +1307,8 @@ export const RecordingReferenceSchema = z.object({
  */
 export const ShowSchema = z.object({
   id: z.string(),
-  title: z.string(),
+  title: z.string().nullish(),
+  lead: z.string().nullish(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
@@ -1265,9 +1316,6 @@ export const ShowSchema = z.object({
   ended: z.boolean().nullish(),
   hosts: z.array(z.union([z.string(), MemberReferenceSchema])).nullish(),
   cover: z.union([z.string(), ImageSchema]).nullish(),
-  lead: z.string().register(z.globalRegistry, {
-    description: "A short summary of the content",
-  }),
   description: z
     .object({
       root: z.object({
@@ -1310,7 +1358,7 @@ export const ShowSchema = z.object({
  */
 export const ShowReferenceSchema = z.object({
   id: z.string(),
-  title: z.string(),
+  title: z.string().nullish(),
   slug: z.string().register(z.globalRegistry, {
     description: "Created automatically, but can be changed",
   }),
@@ -1546,13 +1594,14 @@ export const RecordingSelectSchema = z.object({
 });
 
 export const ShowSelectSchema = z.object({
+  id: z.boolean().optional(),
   title: z.boolean().optional(),
+  lead: z.boolean().optional(),
   slug: z.boolean().optional(),
   previousSlugs: z.boolean().optional(),
   ended: z.boolean().optional(),
   hosts: z.boolean().optional(),
   cover: z.boolean().optional(),
-  lead: z.boolean().optional(),
   description: z.boolean().optional(),
   recordings: z.boolean().optional(),
   updatedAt: z.boolean().optional(),
@@ -1837,6 +1886,8 @@ export const MemberJoinsSchema = z.object({
             "-previousSlugs",
             "publishedAt",
             "-publishedAt",
+            "lead",
+            "-lead",
             "updatedAt",
             "-updatedAt",
             "createdAt",
@@ -1877,6 +1928,8 @@ export const MemberJoinsSchema = z.object({
             "-publishedAt",
             "url",
             "-url",
+            "lead",
+            "-lead",
             "updatedAt",
             "-updatedAt",
             "createdAt",
@@ -1905,8 +1958,12 @@ export const MemberJoinsSchema = z.object({
         page: z.number().optional(),
         sort: z
           .enum([
+            "id",
+            "-id",
             "title",
             "-title",
+            "lead",
+            "-lead",
             "slug",
             "-slug",
             "previousSlugs",
@@ -1950,6 +2007,8 @@ export const ShowJoinsSchema = z.object({
             "-previousSlugs",
             "publishedAt",
             "-publishedAt",
+            "lead",
+            "-lead",
             "updatedAt",
             "-updatedAt",
             "createdAt",
@@ -2545,7 +2604,9 @@ export const RecordingPatchRequestBodySchema = z
  */
 export const ShowRequestBodySchema = z
   .object({
-    title: z.string(),
+    id: z.string(),
+    title: z.string().nullish(),
+    lead: z.string().nullish(),
     slug: z.string().register(z.globalRegistry, {
       description: "Created automatically, but can be changed",
     }),
@@ -2558,9 +2619,6 @@ export const ShowRequestBodySchema = z
       })
       .optional(),
     cover: z.union([z.string(), ImageSchema]).nullish(),
-    lead: z.string().register(z.globalRegistry, {
-      description: "A short summary of the content",
-    }),
     description: z
       .object({
         root: z.object({
@@ -2599,7 +2657,8 @@ export const ShowRequestBodySchema = z
  */
 export const ShowPatchRequestBodySchema = z
   .object({
-    title: z.string().optional(),
+    title: z.string().nullish(),
+    lead: z.string().nullish(),
     slug: z
       .string()
       .register(z.globalRegistry, {
@@ -2615,12 +2674,6 @@ export const ShowPatchRequestBodySchema = z
       })
       .optional(),
     cover: z.union([z.string(), ImageSchema]).nullish(),
-    lead: z
-      .string()
-      .register(z.globalRegistry, {
-        description: "A short summary of the content",
-      })
-      .optional(),
     description: z
       .object({
         root: z.object({
@@ -3292,6 +3345,8 @@ export const ZListAlbumsQuery = z.object({
       "-publishedAt",
       "url",
       "-url",
+      "lead",
+      "-lead",
       "updatedAt",
       "-updatedAt",
       "createdAt",
@@ -3348,6 +3403,8 @@ export const ZListArticlesQuery = z.object({
       "-previousSlugs",
       "publishedAt",
       "-publishedAt",
+      "lead",
+      "-lead",
       "updatedAt",
       "-updatedAt",
       "createdAt",
@@ -3627,6 +3684,8 @@ export const ZListRecordingsQuery = z.object({
       "-previousSlugs",
       "publishedAt",
       "-publishedAt",
+      "lead",
+      "-lead",
       "updatedAt",
       "-updatedAt",
       "createdAt",
@@ -3675,8 +3734,12 @@ export const ZListShowsQuery = z.object({
   "fallback-locale": z.string().optional(),
   sort: z
     .enum([
+      "id",
+      "-id",
       "title",
       "-title",
+      "lead",
+      "-lead",
       "slug",
       "-slug",
       "previousSlugs",
