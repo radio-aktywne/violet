@@ -1,6 +1,7 @@
 export type UseAudioProgress = {
   duration: number;
   position: number;
+  rate: number;
 };
 
 export type UseAudioAudio = {

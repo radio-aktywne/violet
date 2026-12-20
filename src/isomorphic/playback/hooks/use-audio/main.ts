@@ -25,20 +25,44 @@ export function useAudio({}: UseAudioInput = {}): UseAudioOutput {
     [elements.file],
   );
 
-  const subscribePosition = useCallback((notify: () => void) => {
-    const controller = new AbortController();
+  const subscribePosition = useCallback(
+    (notify: () => void) => {
+      const controller = new AbortController();
 
-    const tick = () => {
-      if (controller.signal.aborted) return;
+      elements.file?.addEventListener("emptied", notify, {
+        signal: controller.signal,
+      });
 
-      notify();
-      window.requestAnimationFrame(tick);
-    };
+      elements.file?.addEventListener("timeupdate", notify, {
+        signal: controller.signal,
+      });
 
-    window.requestAnimationFrame(tick);
+      return () => controller.abort();
+    },
+    [elements.file],
+  );
 
-    return () => controller.abort();
-  }, []);
+  const subscribeRate = useCallback(
+    (notify: () => void) => {
+      const controller = new AbortController();
+
+      for (const event of [
+        "emptied",
+        "pause",
+        "playing",
+        "ratechange",
+        "seeked",
+        "seeking",
+        "waiting",
+      ])
+        elements.file?.addEventListener(event, notify, {
+          signal: controller.signal,
+        });
+
+      return () => controller.abort();
+    },
+    [elements.file],
+  );
 
   const duration = useSyncExternalStore(
     subscribeDuration,
@@ -52,12 +76,24 @@ export function useAudio({}: UseAudioInput = {}): UseAudioOutput {
     () => undefined,
   );
 
+  const rate = useSyncExternalStore(
+    subscribeRate,
+    () =>
+      elements.file === null ||
+      elements.file.paused ||
+      elements.file.seeking ||
+      elements.file.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+        ? 0
+        : elements.file.playbackRate,
+    () => 0,
+  );
+
   const progress = useMemo(() => {
     if (duration === undefined || position === undefined) return undefined;
     if (!Number.isFinite(duration)) return undefined;
 
-    return { duration: duration, position: position };
-  }, [duration, position]);
+    return { duration: duration, position: position, rate: rate };
+  }, [duration, position, rate]);
 
   const seek = useCallback(
     (time: number) => {

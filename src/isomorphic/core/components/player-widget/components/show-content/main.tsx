@@ -40,6 +40,8 @@ export function ShowContent({ show }: ShowContentInput) {
       <Player.Progress
         disabled={true}
         max={progress?.duration}
+        rate={progress ? 1 : 0}
+        timestamp={progress && progress.timestamp * 1000}
         value={progress?.position ?? 0}
       />
       <Player.Cover>
