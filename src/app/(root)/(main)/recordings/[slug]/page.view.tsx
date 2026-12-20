@@ -38,7 +38,7 @@ export async function RecordingsSlugPageView({
 
   const show = typeof recording.show === "object" ? recording.show : null;
 
-  void queryClient.prefetchQuery(
+  await queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listRecordings.queryOptions({
       input: { page: 1, show: show?.slug },
     }),

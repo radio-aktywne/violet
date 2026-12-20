@@ -36,7 +36,7 @@ export async function ShowsSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
-  void queryClient.prefetchQuery(
+  await queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listRecordings.queryOptions({
       input: { page: 1, show: pathParameters.slug },
     }),

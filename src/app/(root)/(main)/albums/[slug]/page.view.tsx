@@ -36,7 +36,7 @@ export async function AlbumsSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
-  void queryClient.prefetchQuery(
+  await queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listAlbums.queryOptions({
       input: { page: 1 },
     }),
