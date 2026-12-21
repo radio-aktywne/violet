@@ -36,7 +36,7 @@ export async function ArticlesSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
-  void queryClient.prefetchQuery(
+  await queryClient.prefetchQuery(
     orpcServerSideQueryClient.core.listArticles.queryOptions({
       input: { page: 1 },
     }),

@@ -36,23 +36,23 @@ export async function MembersSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
-  void queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.listAlbums.queryOptions({
-      input: { page: 1, reviewer: pathParameters.slug },
-    }),
-  );
-
-  void queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.listArticles.queryOptions({
-      input: { author: pathParameters.slug, page: 1 },
-    }),
-  );
-
-  void queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.listShows.queryOptions({
-      input: { host: pathParameters.slug },
-    }),
-  );
+  await Promise.all([
+    queryClient.prefetchQuery(
+      orpcServerSideQueryClient.core.listAlbums.queryOptions({
+        input: { page: 1, reviewer: pathParameters.slug },
+      }),
+    ),
+    queryClient.prefetchQuery(
+      orpcServerSideQueryClient.core.listArticles.queryOptions({
+        input: { author: pathParameters.slug, page: 1 },
+      }),
+    ),
+    queryClient.prefetchQuery(
+      orpcServerSideQueryClient.core.listShows.queryOptions({
+        input: { host: pathParameters.slug },
+      }),
+    ),
+  ]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
