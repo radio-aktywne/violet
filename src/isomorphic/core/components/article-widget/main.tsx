@@ -64,28 +64,12 @@ export function ArticleWidget({ slug, url }: ArticleWidgetInput) {
             {localization.localize(msg({ message: "Articles" }))}
           </Text>
           {article.publishedAt && (
-            <>
+            <Hydrated>
               {" · "}
-              <Hydrated
-                fallback={
-                  <Text
-                    aria-hidden={true}
-                    component="span"
-                    inherit={true}
-                    opacity={0}
-                  >
-                    {dayjs
-                      .utc(article.publishedAt)
-                      .locale(localization.locale)
-                      .format("LL")}
-                  </Text>
-                }
-              >
-                {dayjs(article.publishedAt)
-                  .locale(localization.locale)
-                  .format("LL")}
-              </Hydrated>
-            </>
+              {dayjs(article.publishedAt)
+                .locale(localization.locale)
+                .format("LL")}
+            </Hydrated>
           )}
         </Kicker>
         <Title>{article.title}</Title>
