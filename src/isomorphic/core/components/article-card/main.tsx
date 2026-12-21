@@ -21,16 +21,7 @@ export function ArticleCard({ article }: ArticleCardInput) {
       href={`/articles/${article.slug}`}
       kicker={
         article.publishedAt && (
-          <Hydrated
-            fallback={
-              <Text aria-hidden={true} opacity={0} variant="meta">
-                {dayjs
-                  .utc(article.publishedAt)
-                  .locale(localization.locale)
-                  .format("LL")}
-              </Text>
-            }
-          >
+          <Hydrated fallback={<Text variant="meta">{"\u00a0"}</Text>}>
             <Text variant="meta">
               {dayjs(article.publishedAt)
                 .locale(localization.locale)
