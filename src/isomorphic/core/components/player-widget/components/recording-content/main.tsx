@@ -36,6 +36,7 @@ export function RecordingContent({ recording }: RecordingContentInput) {
         max={audio.progress?.duration}
         onChange={setSeeking}
         onChangeEnd={handleSeek}
+        rate={audio.progress?.rate}
         thumbLabel={localization.localize(msg({ message: "Progress" }))}
         value={position}
       />
