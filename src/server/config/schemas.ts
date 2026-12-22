@@ -8,6 +8,19 @@ export const ConfigSchemas = {
     .object({
       apis: z
         .object({
+          beaver: z
+            .object({
+              host: z.string().default("localhost"),
+              path: z.string().nullish(),
+              port: z.coerce
+                .number()
+                .min(0)
+                .max(65535)
+                .nullish()
+                .default(10500),
+              scheme: z.string().default("http"),
+            })
+            .prefault({}),
           icanhazdadjoke: z
             .object({
               host: z.string().default("icanhazdadjoke.com"),

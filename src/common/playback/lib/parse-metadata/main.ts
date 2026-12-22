@@ -13,6 +13,7 @@ export function parseMetadata({
       return {
         item: {
           event: fields.event_type,
+          id: fields.show_id,
           name: fields.show_name,
           timing: getTiming(fields.start, fields.end),
           title: fields.title,

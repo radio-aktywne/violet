@@ -10,6 +10,7 @@ export const Schemas = {
         z.object({
           end: z.iso.datetime().optional(),
           event_type: z.enum(["live", "prerecorded", "replay"]).optional(),
+          show_id: z.string().optional(),
           show_name: z.string().optional(),
           start: z.iso.datetime().optional(),
           title: z.string().optional(),

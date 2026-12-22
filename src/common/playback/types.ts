@@ -13,6 +13,7 @@ export type PlaybackSong = {
 
 export type PlaybackShow = {
   event?: "live" | "prerecorded" | "replay";
+  id?: string;
   name?: string;
   timing?: PlaybackTiming;
   title?: string;
@@ -24,7 +25,7 @@ export type PlaybackItem = PlaybackShow | PlaybackSong;
 export type PlaybackRecordingShow = {
   id: string;
   slug: string;
-  title: string;
+  title?: string;
 };
 
 export type PlaybackRecording = {

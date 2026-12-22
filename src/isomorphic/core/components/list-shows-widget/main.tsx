@@ -138,7 +138,7 @@ export function ListShowsWidget({ host, query }: ListShowsWidgetInput) {
               <LinkGrid
                 links={endedShows.map((show) => ({
                   href: `/shows/${show.slug}`,
-                  label: show.title,
+                  label: show.title ?? show.slug,
                 }))}
               />
             </Section>

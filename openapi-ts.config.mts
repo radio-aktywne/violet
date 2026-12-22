@@ -5,6 +5,9 @@ import { defineConfig } from "@hey-api/openapi-ts";
 export default defineConfig(
   [
     {
+      name: "beaver",
+    },
+    {
       name: "icanhazdadjoke",
     },
     {

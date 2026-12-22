@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { PageViewInput } from "../../../../types";
 import type { Schemas } from "./schemas";
 
+import { dayjs } from "../../../../../common/dates/vars/dayjs";
 import { isOrpcDefinedError } from "../../../../../common/orpc/lib/is-orpc-defined-error";
 import { ShowWidget } from "../../../../../isomorphic/core/components/show-widget";
 import { getOriginalRequestUrl } from "../../../../../server/generic/lib/get-original-request-url";
@@ -36,15 +37,32 @@ export async function ShowsSlugPageView({
 
   const { originalRequestUrl } = await getOriginalRequestUrl();
 
-  await queryClient.prefetchQuery(
-    orpcServerSideQueryClient.core.listRecordings.queryOptions({
-      input: { page: 1, show: pathParameters.slug },
-    }),
-  );
+  const now = dayjs();
+  const schedule = {
+    end: now.add(1, "month").toISOString(),
+    start: now.toISOString(),
+  };
+
+  await Promise.all([
+    queryClient.prefetchQuery(
+      orpcServerSideQueryClient.core.listInstances.queryOptions({
+        input: { end: schedule.end, show: show.id, start: schedule.start },
+      }),
+    ),
+    queryClient.prefetchQuery(
+      orpcServerSideQueryClient.core.listRecordings.queryOptions({
+        input: { page: 1, show: pathParameters.slug },
+      }),
+    ),
+  ]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <ShowWidget slug={pathParameters.slug} url={originalRequestUrl} />
+      <ShowWidget
+        schedule={schedule}
+        slug={pathParameters.slug}
+        url={originalRequestUrl}
+      />
     </HydrationBoundary>
   );
 }

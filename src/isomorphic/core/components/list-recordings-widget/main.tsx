@@ -99,7 +99,7 @@ export function ListRecordingsWidget({
             aria-label={localization.localize(msg({ message: "Show" }))}
             clearable={true}
             data={recordedShowsListQuery.data.docs.map((show) => ({
-              label: show.title,
+              label: show.title ?? show.slug,
               value: show.slug,
             }))}
             defaultValue={show}

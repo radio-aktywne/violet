@@ -9,9 +9,14 @@ export function formatTiming({
   const start = dayjs.unix(timing.start).locale(locale);
   const end = dayjs.unix(timing.end).locale(locale);
 
-  const format = end.isSame(start, "day") ? "LT" : "dd LT";
+  const format = "dd, D MMM, LT";
 
-  const formatted = `${start.format(format)} – ${end.format(format)}`;
+  const midnight = start.add(1, "day").startOf("day");
+
+  const formatted =
+    end.isAfter(midnight) || !end.isBefore(start.add(1, "day"))
+      ? `${start.format(format)} – ${end.format(format)}`
+      : `${start.format("LT")}\u00a0–\u2060\u00a0${end.format("LT")}`;
 
   return { formatted: formatted };
 }

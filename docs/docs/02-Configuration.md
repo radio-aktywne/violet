@@ -7,6 +7,18 @@ title: Configuration
 
 You can configure the app at runtime using various environment variables:
 
+- `VIOLET__APIS__BEAVER__HOST` -
+  host of the beaver API
+  (default: `localhost`)
+- `VIOLET__APIS__BEAVER__PATH` -
+  path of the beaver API
+  (default: ``)
+- `VIOLET__APIS__BEAVER__PORT` -
+  port of the beaver API
+  (default: `10500`)
+- `VIOLET__APIS__BEAVER__SCHEME` -
+  scheme of the beaver API
+  (default: `http`)
 - `VIOLET__APIS__ICANHAZDADJOKE__HOST` -
   host of the icanhazdadjoke API
   (default: `icanhazdadjoke.com`)

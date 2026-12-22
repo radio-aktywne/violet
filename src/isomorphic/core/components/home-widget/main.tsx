@@ -23,6 +23,7 @@ import { LocalizedLink } from "../../../routing/components/localized-link";
 import { AlbumCover } from "../album-cover";
 import { ArticleCard } from "../article-card";
 import { RecordingCard } from "../recording-card";
+import { ScheduleTicker } from "../schedule-ticker";
 import { DefaultPoster } from "./components/default-poster";
 import { ShowPoster } from "./components/show-poster";
 import { SongPoster } from "./components/song-poster";
@@ -61,6 +62,7 @@ export function HomeWidget({}: HomeWidgetInput) {
       {!playback.item && <DefaultPoster />}
       {playback.item?.type === "show" && <ShowPoster show={playback.item} />}
       {playback.item?.type === "song" && <SongPoster song={playback.item} />}
+      <ScheduleTicker />
       {album && (
         <Theme theme={{ primaryColor: "ra-purple" }}>
           <Section>

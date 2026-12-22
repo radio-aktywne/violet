@@ -1,0 +1,21 @@
+.marquee {
+  flex: 1;
+  mask-image: linear-gradient(
+    to right,
+    black calc(100% - var(--mantine-spacing-xl)),
+    transparent
+  );
+  min-width: 0;
+}
+
+.root {
+  --mantine-color-dimmed: var(--mantine-color-black);
+  --mantine-color-text: var(--mantine-color-black);
+  --mantine-primary-color-filled: var(--mantine-color-white);
+
+  align-items: center;
+  background-color: var(--mantine-color-ra-green-filled);
+  display: flex;
+  gap: var(--mantine-spacing-xl);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-xl);
+}

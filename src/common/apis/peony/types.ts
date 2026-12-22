@@ -239,7 +239,11 @@ export type Recording = {
  */
 export type Show = {
   id: string;
-  title: string;
+  title?: string | null;
+  /**
+   * A short summary of the content
+   */
+  lead?: string | null;
   /**
    * Created automatically, but can be changed
    */
@@ -251,10 +255,6 @@ export type Show = {
   ended?: boolean | null;
   hosts?: Array<string | MemberReference> | null;
   cover?: string | null | Image;
-  /**
-   * A short summary of the content
-   */
-  lead: string;
   description?: {
     root: {
       type: string;
@@ -326,6 +326,14 @@ export type AlbumQueryOperations = {
     less_than_equal?: string;
   };
   url?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  lead?: {
     equals?: string;
     not_equals?: string;
     in?: string;
@@ -428,6 +436,14 @@ export type ArticleQueryOperations = {
     greater_than_equal?: string;
     less_than?: string;
     less_than_equal?: string;
+  };
+  lead?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
   };
   updatedAt?: {
     equals?: string;
@@ -933,6 +949,14 @@ export type RecordingQueryOperations = {
     less_than?: string;
     less_than_equal?: string;
   };
+  lead?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
   updatedAt?: {
     equals?: string;
     not_equals?: string;
@@ -1005,7 +1029,23 @@ export type RecordingQueryOperationsOr = {
  * Show query operations
  */
 export type ShowQueryOperations = {
+  id?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
   title?: {
+    equals?: string;
+    not_equals?: string;
+    in?: string;
+    not_in?: string;
+    like?: string;
+    contains?: string;
+  };
+  lead?: {
     equals?: string;
     not_equals?: string;
     in?: string;
@@ -1281,7 +1321,7 @@ export type RecordingReference = {
  */
 export type ShowReference = {
   id: string;
-  title: string;
+  title?: string | null;
   /**
    * Created automatically, but can be changed
    */
@@ -1400,13 +1440,14 @@ export type RecordingSelect = {
 };
 
 export type ShowSelect = {
+  id?: boolean;
   title?: boolean;
+  lead?: boolean;
   slug?: boolean;
   previousSlugs?: boolean;
   ended?: boolean;
   hosts?: boolean;
   cover?: boolean;
-  lead?: boolean;
   description?: boolean;
   recordings?: boolean;
   updatedAt?: boolean;
@@ -1482,6 +1523,8 @@ export type MemberJoins = {
           | "-previousSlugs"
           | "publishedAt"
           | "-publishedAt"
+          | "lead"
+          | "-lead"
           | "updatedAt"
           | "-updatedAt"
           | "createdAt"
@@ -1513,6 +1556,8 @@ export type MemberJoins = {
           | "-publishedAt"
           | "url"
           | "-url"
+          | "lead"
+          | "-lead"
           | "updatedAt"
           | "-updatedAt"
           | "createdAt"
@@ -1532,8 +1577,12 @@ export type MemberJoins = {
         limit?: number;
         page?: number;
         sort?:
+          | "id"
+          | "-id"
           | "title"
           | "-title"
+          | "lead"
+          | "-lead"
           | "slug"
           | "-slug"
           | "previousSlugs"
@@ -1566,6 +1615,8 @@ export type ShowJoins = {
           | "-previousSlugs"
           | "publishedAt"
           | "-publishedAt"
+          | "lead"
+          | "-lead"
           | "updatedAt"
           | "-updatedAt"
           | "createdAt"
@@ -2032,7 +2083,12 @@ export type RecordingPatchRequestBody = {
  * Show
  */
 export type ShowRequestBody = {
-  title: string;
+  id: string;
+  title?: string | null;
+  /**
+   * A short summary of the content
+   */
+  lead?: string | null;
   /**
    * Created automatically, but can be changed
    */
@@ -2047,10 +2103,6 @@ export type ShowRequestBody = {
    */
   hosts?: string;
   cover?: string | null | Image;
-  /**
-   * A short summary of the content
-   */
-  lead: string;
   description?: {
     root: {
       type: string;
@@ -2074,7 +2126,11 @@ export type ShowRequestBody = {
  * Show
  */
 export type ShowPatchRequestBody = {
-  title?: string;
+  title?: string | null;
+  /**
+   * A short summary of the content
+   */
+  lead?: string | null;
   /**
    * Created automatically, but can be changed
    */
@@ -2089,10 +2145,6 @@ export type ShowPatchRequestBody = {
    */
   hosts?: string;
   cover?: string | null | Image;
-  /**
-   * A short summary of the content
-   */
-  lead?: string;
   description?: {
     root: {
       type: string;
@@ -2142,6 +2194,8 @@ export type ListAlbumsRequest = {
       | "-publishedAt"
       | "url"
       | "-url"
+      | "lead"
+      | "-lead"
       | "updatedAt"
       | "-updatedAt"
       | "createdAt"
@@ -2322,6 +2376,8 @@ export type ListArticlesRequest = {
       | "-previousSlugs"
       | "publishedAt"
       | "-publishedAt"
+      | "lead"
+      | "-lead"
       | "updatedAt"
       | "-updatedAt"
       | "createdAt"
@@ -3082,6 +3138,8 @@ export type ListRecordingsRequest = {
       | "-previousSlugs"
       | "publishedAt"
       | "-publishedAt"
+      | "lead"
+      | "-lead"
       | "updatedAt"
       | "-updatedAt"
       | "createdAt"
@@ -3257,8 +3315,12 @@ export type ListShowsRequest = {
     locale?: string;
     "fallback-locale"?: string;
     sort?:
+      | "id"
+      | "-id"
       | "title"
       | "-title"
+      | "lead"
+      | "-lead"
       | "slug"
       | "-slug"
       | "previousSlugs"
