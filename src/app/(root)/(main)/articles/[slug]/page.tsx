@@ -10,7 +10,6 @@ import type {
 import type { Keys } from "./types";
 
 import { isOrpcDefinedError } from "../../../../../common/orpc/lib/is-orpc-defined-error";
-import { Metadata } from "../../../../../isomorphic/metadata/components/metadata";
 import { createMetadata } from "../../../../../server/metadata/lib/create-metadata";
 import { orpcServerSideQueryClient } from "../../../../../server/orpc/vars/clients";
 import { getQueryClient } from "../../../../../server/query/lib/get-query-client";
@@ -63,10 +62,5 @@ export default async function ArticlesSlugPage({
 
   const pathParameters = await Schemas.Path.parseAsync(await params);
 
-  return (
-    <>
-      <Metadata title={await getTitle({ pathParameters: pathParameters })} />
-      <ArticlesSlugPageView pathParameters={pathParameters} />
-    </>
-  );
+  return <ArticlesSlugPageView pathParameters={pathParameters} />;
 }

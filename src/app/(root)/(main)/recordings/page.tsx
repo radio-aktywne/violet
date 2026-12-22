@@ -8,7 +8,6 @@ import type {
 } from "../../../types";
 import type { Keys } from "./types";
 
-import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
 import { RecordingsPageView } from "./page.view";
 import { Schemas } from "./schemas";
@@ -37,10 +36,5 @@ export default async function RecordingsPage({
 
   const queryParameters = await Schemas.Query.parseAsync(await searchParams);
 
-  return (
-    <>
-      <Metadata title={await getTitle({ queryParameters: queryParameters })} />
-      <RecordingsPageView queryParameters={queryParameters} />
-    </>
-  );
+  return <RecordingsPageView queryParameters={queryParameters} />;
 }

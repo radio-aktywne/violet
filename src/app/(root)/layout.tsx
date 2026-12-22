@@ -16,7 +16,6 @@ import type { Keys } from "./types";
 import { ThemeScript } from "../../common/theme/components/theme-script";
 import { HistoryProvider } from "../../isomorphic/generic/components/history-provider";
 import { LocalizationProvider } from "../../isomorphic/localization/components/localization-provider";
-import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { MetadataProvider } from "../../isomorphic/metadata/components/metadata-provider";
 import { PlaybackProvider } from "../../isomorphic/playback/components/playback-provider";
 import { QueryProvider } from "../../isomorphic/query/components/query-provider";
@@ -114,10 +113,6 @@ export default async function RootLayout({
                           primaryColor={constants.colors.primary.name}
                           primaryShade={constants.colors.primary.shade}
                         >
-                          <Metadata
-                            description={await getDescription()}
-                            title={await getTitle()}
-                          />
                           <RootLayoutView>{children}</RootLayoutView>
                         </ThemeProvider>
                       </PlaybackProvider>

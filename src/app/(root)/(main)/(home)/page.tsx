@@ -9,7 +9,6 @@ import type {
 import type { Schemas } from "./schemas";
 import type { Keys } from "./types";
 
-import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
 import { HomePageView } from "./page.view";
 
@@ -32,10 +31,5 @@ export async function generateMetadata({}: PageMetadataInput<
 export default async function HomePage({}: PageInput<Keys.Path, Keys.Query>) {
   await connection();
 
-  return (
-    <>
-      <Metadata title={await getTitle({})} />
-      <HomePageView />
-    </>
-  );
+  return <HomePageView />;
 }
